@@ -1,0 +1,345 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{dsfont}
+\usepackage{physics}
+\usepackage{siunitx}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{quantikz2}
+\usepackage[backend=biber,style=phys,eprint=true]{biblatex}
+\addbibresource{refs.bib}
+\usepackage{hyperref}
+\usepackage[capitalise]{cleveref}
+
+\sisetup{group-minimum-digits=4, group-digits=integer, separate-uncertainty=true}
+\graphicspath{{figures/}}
+
+\title{Qiskit practice -- SWAP test}
+\author{\textbf{Leo Vidal Martín}} % TODO: author name(s)
+\date{\today}
+
+\begin{document}
+\maketitle
+
+
+\section{Analytical derivations}
+
+\subsubsection*{a) Premeasurement state.}
+We write $\ket{\psi\phi}\equiv\ket{\psi}\otimes\ket{\phi}$ and use
+\begin{equation}
+  \mathrm{SWAP}\ket{\psi\phi} = \ket{\phi\psi},
+  \qquad
+  H\ket{0} = \tfrac{1}{\sqrt2}(\ket{0}+\ket{1}),
+  \qquad
+  H\ket{1} = \tfrac{1}{\sqrt2}(\ket{0}-\ket{1}).
+  \label{eq:rules}
+\end{equation}
+Then,
+\begin{align}
+  \ket{\Psi} = \ket{0}\ket{\psi\phi}
+  &\xrightarrow{\;H\;} \tfrac{1}{\sqrt2}\big(\ket{0}+\ket{1}\big)\ket{\psi\phi} \nonumber\\
+  &\xrightarrow{\text{CSWAP}} \tfrac{1}{\sqrt2}\big(\ket{0}\ket{\psi\phi}+\ket{1}\ket{\phi\psi}\big) \nonumber\\
+  &\xrightarrow{\;H\;} \tfrac12\big[(\ket{0}+\ket{1})\ket{\psi\phi}+(\ket{0}-\ket{1})\ket{\phi\psi}\big],
+\end{align}
+so that, grouping by the ancilla state,
+\begin{equation}
+  \boxed{\;
+  \ket{\Psi'} = \tfrac12\,\ket{0}\big(\ket{\psi\phi}+\ket{\phi\psi}\big)
+              + \tfrac12\,\ket{1}\big(\ket{\psi\phi}-\ket{\phi\psi}\big)
+  \;}
+  \label{eq:premeas}
+\end{equation}
+
+\subsubsection*{b) Probability of $\ket{0}$.}
+Since $E_0 = \ketbra{0}{0}\otimes\mathds{1}\otimes\mathds{1}$ keeps only the first term of
+\cref{eq:premeas},
+\begin{align}
+  p_1(\ket{0}) = \expval{E_0}{\Psi'}
+  &= \tfrac14\big(\bra{\psi\phi}+\bra{\phi\psi}\big)\big(\ket{\psi\phi}+\ket{\phi\psi}\big) \nonumber\\
+  &= \tfrac14\big(\underbrace{\braket{\psi\phi}{\psi\phi}}_{1}
+     + \underbrace{\braket{\phi\psi}{\phi\psi}}_{1}
+     + \underbrace{\braket{\psi}{\phi}\braket{\phi}{\psi}}_{\abs{\braket{\psi}{\phi}}^2}
+     + \underbrace{\braket{\phi}{\psi}\braket{\psi}{\phi}}_{\abs{\braket{\psi}{\phi}}^2}\big),
+\end{align}
+and therefore, with $\alpha\equiv\abs{\braket{\psi}{\phi}}^2$,
+\begin{equation}
+  \boxed{\;p_1(\ket{0}) = \frac{1+\alpha}{2}\;}
+  \qquad\Longrightarrow\qquad
+  \alpha = 2\,p_1(\ket{0}) - 1 .
+  \label{eq:p0}
+\end{equation}
+
+\subsubsection*{c) Limiting cases and application.}
+\begin{align*}
+  \text{(i)}\;\; \ket{\psi}=\ket{\phi}:&\quad \alpha = 1 \;\Rightarrow\; p_1(\ket{0}) = 1\\
+  \text{(ii)}\;\; \ket{\psi}\perp\ket{\phi}:&\quad \alpha = 0 \;\Rightarrow\; p_1(\ket{0}) = \tfrac12
+\end{align*}
+Hence the circuit can be applied to estimate the overlap of two unknown states by measuring a single
+qubit, without tomography.
+
+% ---------------------------------------------------------------------------
+\vspace{1cm}
+\section{Preliminary analysis with IBM composer}
+
+\subsubsection*{d) Circuit for $\abs{\braket{+}{+}}^2$.}
+With $\ket{\psi}=\ket{\phi}=H\ket{0}=\ket{+}$ (\cref{fig:composer}, left), \cref{eq:p0} gives
+\begin{equation}
+  \alpha = \abs{\braket{+}{+}}^2 = 1
+  \quad\Longrightarrow\quad
+  p_1(\ket{0}) = 1, \qquad p_1(\ket{1}) = 0,
+\end{equation}
+in agreement with the histogram of IBM composer (\cref{fig:composer}, right) where all 1024 simulated
+shots give $0$.
+
+\begin{figure}[h]
+  \centering
+  \begin{minipage}[c]{0.43\textwidth}
+    \includegraphics[width=\linewidth]{composer_circuit_d.png}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.55\textwidth}
+    \includegraphics[width=\linewidth]{composer_histogram_d.png}
+  \end{minipage}
+  \caption{IBM composer. Left: SWAP test for $\abs{\braket{+}{+}}^2$. Right: simulated ancilla
+  histogram (1024 shots).}
+  \label{fig:composer}
+\end{figure}
+
+\subsubsection*{e) Run on real hardware.}
+Running the circuit on \texttt{ibm\_marrakesh} with $N=4096$ shots (\cref{fig:hw,tab:counts}), we get:
+\begin{equation}
+  \hat p_1(\ket{0}) = \frac{3932}{4096} = \num{0.960}
+  \quad\Longrightarrow\quad
+  \abs{\braket{+}{+}}^2_{\text{exp}} = 2\hat p_1(\ket{0}) - 1 = \num{0.920} .
+\end{equation}
+Then, using \cref{eq:p0},
+\begin{equation}
+  \varepsilon = 1 - \abs{\braket{+}{+}}^2_{\text{exp}}
+  = 1 - \big(2p_1(\ket{0}) - 1\big)
+  = \boxed{\,2\big(1 - p_1(\ket{0})\big) = 2\,p_1(\ket{1})\,}
+  = \num{0.080} .
+  \label{eq:eps}
+\end{equation}
+
+\begin{figure}[h]
+  \centering
+  \begin{minipage}[c]{0.54\textwidth}
+    \includegraphics[width=\linewidth]{hist_ibm_platform_e.png}
+    \caption{Ancilla counts on \texttt{ibm\_marrakesh} for $\ket{\psi}=\ket{\phi}=\ket{+}$,
+    $N=4096$.}
+    \label{fig:hw}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.45\textwidth}
+    \centering
+    \captionsetup{justification=centering}
+    \captionof{table}{Result of the run on \texttt{ibm\_marrakesh}.}
+    \label{tab:counts}
+    \begin{tabular}{cccc}
+      \toprule
+      Counts $\ket{0}$ & Counts $\ket{1}$ & $p(0)$ & Error, $\varepsilon$ \\
+      \midrule
+      3932 & 164 & 0.960 & 0.080 \\
+      \bottomrule
+    \end{tabular}
+  \end{minipage}
+\end{figure}
+
+Ideally $\varepsilon = 0$, whereas the hardware gives $\ket{1}$ in 164 shots. This difference may be due togate errors
+as each gate is imperfect, especially the two-qubit ones, and the CSWAP is decomposed into many of them.
+Also, during the circuit the qubits can relax with rate $T_1$ or lose their phase with rate $T_2$, which affects the
+interference produced by the second $H$. Finally, the readout is not perfect, so some $\ket{0}$ are misidentified as
+$\ket{1}$ and vice versa.
+
+\subsubsection*{f) Transpiled circuit.}
+The transpiled circuit (\cref{fig:transpiled}) contains 11 CZ gates, which all come from the
+CSWAP. The CSWAP itself only needs 7 CNOTs. The extra 4 are
+needed because the ancilla and $\ket{\psi}$ are not directly coupled, so their interaction is mediated
+by the intermediate qubit ($\ket{\phi}$, qubit 6).
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{transpiled_ibm_platform_2rows.png}
+  \caption{Transpiled circuit run on \texttt{ibm\_marrakesh}, as shown in IBM Quantum Platform
+  (continued in the second row), native gates $R_Z$, $\sqrt{X}$, CZ.
+  Virtual qubits $q_0$ (ancilla), $q_1$ ($\ket{\psi}$), $q_2$ ($\ket{\phi}$) on physical qubits 7, 5, 6.}
+  \label{fig:transpiled}
+\end{figure}
+
+\subsubsection*{g) Physical qubits.}
+The circuit ran on physical qubits $q_0\to7$, $q_1\to5$, $q_2\to6$, which form the path
+$7 - 6 - 5$ on the lattice. Since the CSWAP couples the three qubits, the best option in this lattice is a
+connected path, where the CZ gates act only on $7{-}6$ and $6{-}5$ (\cref{fig:transpiled}).
+
+\begin{table}[h]
+  \centering
+  \caption{Calibration data of the chosen qubits (\texttt{ibm\_marrakesh}, on November 21st).}
+  \label{tab:qubits}
+  \begin{tabular}{c l S[table-format=3.0] S[table-format=3.0] S[table-format=1.4]}
+    \toprule
+    {Qubit} & {Role} & {$T_1$ (\si{\micro\second})} & {$T_2$ (\si{\micro\second})} & {Readout error} \\
+    \midrule
+    7 & ancilla          & 275 & 157 & 0.0244 \\
+    5 & $\ket{\psi}$     & 310 & 205 & 0.0059 \\
+    6 & $\ket{\phi}$     & 337 & 366 & 0.0070 \\
+    \bottomrule
+  \end{tabular}
+  \qquad
+  \begin{tabular}{c S[table-format=1.4]}
+    \toprule
+    {Pair} & {CZ error} \\
+    \midrule
+    $7{-}6$ & 0.0016 \\
+    $6{-}5$ & 0.0012 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsubsection*{h) Circuit for $\abs{\braket{{+}{+}}{\beta_{00}}}^2$.}
+We prepare $\ket{\psi}=\ket{{+}{+}}$ with $H$ on $q_1,q_2$, and $\ket{\phi}=\ket{\beta_{00}}$ with $H$ on
+$q_3$ followed by a CNOT from $q_3$ to $q_4$ (\cref{fig:composer-h}, left). Since SWAP of two-qubit registers
+is the product of the swaps of each pair of qubits, the CSWAP is applied twice, on $(q_1,q_3)$ and
+$(q_2,q_4)$, so that \cref{eq:p0} still holds. The overlap is
+\begin{equation}
+  \braket{{+}{+}}{\beta_{00}}
+  = \tfrac12\big(\bra{00}+\bra{01}+\bra{10}+\bra{11}\big)\,\tfrac{1}{\sqrt2}\big(\ket{00}+\ket{11}\big)
+  = \tfrac{1}{\sqrt2},
+\end{equation}
+and therefore
+\begin{equation}
+  \alpha = \abs{\braket{{+}{+}}{\beta_{00}}}^2 = \tfrac12
+  \quad\Longrightarrow\quad
+  p_1(\ket{0}) = \frac{1+\alpha}{2} = \tfrac34, \qquad p_1(\ket{1}) = \tfrac14,
+\end{equation}
+in agreement with the histogram of IBM composer (\cref{fig:composer-h}, right), which gives
+approximately $75\%$ and $25\%$ of the 1024 simulated shots.
+
+\begin{figure}[h]
+  \centering
+  \begin{minipage}[c]{0.45\textwidth}
+    \includegraphics[width=\linewidth]{composer_circuit_h.png}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.53\textwidth}
+    \includegraphics[width=\linewidth]{composer_histogram_h.png}
+  \end{minipage}
+  \caption{IBM composer. Left: SWAP test for $\abs{\braket{{+}{+}}{\beta_{00}}}^2$, with $\ket{{+}{+}}$
+  on $q_1,q_2$ and $\ket{\beta_{00}}$ on $q_3,q_4$. Right: simulated ancilla histogram (1024 shots).}
+  \label{fig:composer-h}
+\end{figure}
+
+\vspace{1cm}
+\section{Detailed analysis using the notebook}
+
+\subsubsection*{i) Distant third qubit.}
+\noindent Keeping the ancilla and $\ket{\psi}$ on qubits 7 and 5, qubit 24 is the only one at a grid distance
+of 5 from both (\cref{fig:lattice}), so we use \texttt{initial\_layout=[7, 5, 24]}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{lattice_far_qubit.pdf}
+  \caption{Rows 0--2 of the \texttt{ibm\_marrakesh} lattice. Only qubit 24 is at distance 5 from both 7 and 5.}
+  \label{fig:lattice}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[c]{0.46\textwidth}
+    \includegraphics[width=\linewidth]{counts_i.pdf}
+    \caption{Ancilla counts for the optimal and distant mappings (4096 shots each).}
+    \label{fig:counts-i}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.5\textwidth}
+    \centering
+    \captionsetup{justification=centering}
+    \captionof{table}{Transpiled circuit and error for both mappings.}
+    \label{tab:far}
+    \begin{tabular}{lccc}
+      \toprule
+      Qubits & Depth & CZ & $\varepsilon$ \\
+      \midrule
+      7, 5, 6  & 50 & 11 & 0.145 \\
+      7, 5, 24 & 73 & 35 & 0.462 \\
+      \bottomrule
+    \end{tabular}
+  \end{minipage}
+\end{figure}
+
+\noindent The error triples (\cref{fig:counts-i,tab:far}): since qubit 24 is not coupled to 7 or 5, the
+transpiler adds SWAP gates (3 CZ each), giving 35 CZ instead of 11 and a deeper circuit, and qubit 24
+is also worse ($T_2 = \SI{100}{\micro\second}$ vs.\ $\SI{230}{\micro\second}$ for qubit 6).
+
+\subsubsection*{j) Waiting time $\tau = \SI{20}{\micro\second}$.}
+\noindent With the optimal mapping and \texttt{delay(20, qreg\_q, unit='us')} after preparing $\ket{+}\ket{+}$
+(still 11 CZ), the error grows from $0.125$ to (\cref{fig:counts-j})
+\begin{equation}
+  \varepsilon(\tau = \SI{20}{\micro\second}) = 2\Big(1 - \frac{2828}{4096}\Big) = 0.619 .
+\end{equation}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.48\textwidth]{counts_j.pdf}
+  \caption{Ancilla counts without and with a delay of $\SI{20}{\micro\second}$ (optimal mapping, 4096 shots each).}
+  \label{fig:counts-j}
+\end{figure}
+
+\noindent The order of magnitude is reasonable: $\tau$ is $\sim20$ times the duration of the circuit
+($\sim\SI{1}{\micro\second}$) but shorter than $T_1, T_2 \sim \SI{200}{\micro\second}$.
+
+\subsubsection*{k) Error as a function of $\tau$.}
+\noindent All delays were run in a single job, so that every point has the same calibration (\cref{tab:delay}).
+
+\begin{table}[H]
+  \centering
+  \caption{SWAP test for $\abs{\braket{+}{+}}^2$ with a delay $\tau$ before the CSWAP. Backend
+  \texttt{ibm\_marrakesh}, physical qubits 7, 5, 6, job \texttt{dc21i2ds2omc738b8ia0}, 4096 shots.}
+  \label{tab:delay}
+  \begin{tabular}{ccccc}
+    \toprule
+    $\tau$ / \si{\micro\second} & Counts 0 & Counts 1 & $p(0)$ & $\varepsilon$ \\
+    \midrule
+    0  & 3840 & 256  & 0.938 & 0.125 \\
+    4  & 3753 & 343  & 0.916 & 0.168 \\
+    8  & 3562 & 534  & 0.870 & 0.261 \\
+    12 & 3318 & 778  & 0.810 & 0.380 \\
+    16 & 3135 & 961  & 0.765 & 0.469 \\
+    20 & 2828 & 1268 & 0.690 & 0.619 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\noindent Fitting $\varepsilon = \sin^2(a\tau + b)$ (\cref{fig:eps-tau}) gives
+\begin{equation}
+  a = \SI{0.0282}{\per\micro\second}, \qquad b = 0.323,
+\end{equation}
+\noindent where $\sin^2 b \approx 0.10$ is the error without waiting (gates and readout).
+To check whether $a$ is reasonable, we consider a phase $\varphi$ accumulated by one of the states,
+$\ket{+_\varphi} = \tfrac{1}{\sqrt2}(\ket{0} + e^{i\varphi}\ket{1})$:
+\begin{equation}
+  \braket{+}{+_\varphi} = \frac{1 + e^{i\varphi}}{2}
+  \quad\Longrightarrow\quad
+  \varepsilon_\varphi = 1 - \abs{\braket{+}{+_\varphi}}^2 = 1 - \cos^2\frac{\varphi}{2} = \sin^2\frac{\varphi}{2} .
+\end{equation}
+\noindent With $\varphi \sim \tau/T_2$, this gives $a \sim 1/(2T_2) \approx \SI{0.002}{\per\micro\second}$ for
+$T_2 \approx \SI{220}{\micro\second}$ (qubits 5 and 6). The fitted $a$ is about 13 times larger, i.e.\ the
+states lose their relative phase as if $T_2$ were $1/(2a) \approx \SI{18}{\micro\second}$.
+Hence $T_2$ alone does not explain the result. A possible reason is that the reported $T_2$ is measured
+with an echo sequence, which cancels slow frequency fluctuations, while during a free delay the qubits
+can also acquire a coherent relative phase, e.g.\ from a small frequency difference between qubits 5 and 6
+or couplings to neighbouring qubits. Such a phase grows linearly in $\tau$, which agrees with the
+$\sin^2$ shape of the data.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.62\textwidth]{eps_vs_tau.pdf}
+  \caption{Error $\varepsilon$ as a function of the delay $\tau$ (\cref{tab:delay}) and fit
+  $\sin^2(a\tau + b)$.}
+  \label{fig:eps-tau}
+\end{figure}
+
+
+\end{document}

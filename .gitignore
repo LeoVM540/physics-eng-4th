@@ -11,6 +11,9 @@
 *.lot
 *.bbl
 *.blg
+*.bcf
+*.run.xml
+*-SAVE-ERROR
 _minted*/
 
 # ---------- Own repos (linked from README) ----------
@@ -27,6 +30,7 @@ nanotech/Exercises_v4.pdf
 physflu/exams/*.pdf
 physflu/labs/**/*.pdf
 qtech/notes/
+qtech/qiskit/practice/qiskit_2026.pdf
 simcon/Projects_lists_2026.pdf
 simcon/projects/
 
