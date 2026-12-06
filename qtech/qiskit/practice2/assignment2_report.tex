@@ -1,0 +1,197 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{physics}
+\usepackage{siunitx}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{pdfpages}
+\usepackage{hyperref}
+\usepackage[capitalise]{cleveref}
+
+\sisetup{group-minimum-digits=4, group-digits=integer, separate-uncertainty=true}
+\graphicspath{{figures/}}
+
+% Handwritten derivations of Section 1, exported from GoodNotes as PDF.
+\newcommand{\partonepdf}{Assignment 2.pdf}
+
+\title{Assignment 2 -- Calibrating protocols\\[2pt] \large QTECH 2026}
+\author{\textbf{Leo Vidal Martín}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+% ============================================================================
+\section{Analytical derivations}\label{sec:part1}
+The derivations of parts a)--f) were done by hand and are included in the following pages.
+
+\IfFileExists{\partonepdf}{%
+  % Each handwritten page is scaled to the text area, so it keeps the same margins and page numbering as
+  % the typed pages. To enlarge the handwriting, cut the white border of the exported pages with e.g.
+  % trim=1cm 1cm 1cm 1cm, clip
+  \includepdf[pages=-, trim=20pt 45pt 6pt 26pt, clip,   % cut the blank border of the GoodNotes pages (l b r t)
+              width=\textwidth, height=\textheight, keepaspectratio,
+              pagecommand={\thispagestyle{plain}}]{\partonepdf}%
+}{%
+  \bigskip\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+    \textbf{[TODO: export the GoodNotes derivations as \texttt{part1/part1\_derivations.pdf}]}}}%
+  \clearpage
+}
+
+% ============================================================================
+\setlength{\parskip}{0.6em plus 0.2em}   % extra space between paragraphs in Section 2
+\section{Implementation with real hardware}\label{sec:hardware}
+
+We chose qubit 2 of \texttt{ibm\_marrakesh}. On the day of the measurement (6 December 2026) IBM reported
+$T_1 = \SI{225}{\micro\second}$ and $T_2 = \SI{196}{\micro\second}$ for it, measured in their calibration of
+01:11 that night. Our jobs ran between 10:56 and 11:09, about ten hours later. Each job contains one circuit
+per delay $\tau$, with $N = 200$ shots each. The delay is the \texttt{delay} instruction of Qiskit, rounded to
+the time step of the device ($dt = \SI{4}{\nano\second}$).
+
+Each measured probability $P_1$ (fraction of shots with outcome 1) has a statistical shot-noise error
+$\sigma = \sqrt{P_1(1-P_1)/N}$, from the binomial distribution. We fit each model with weighted least squares
+(\texttt{scipy.optimize.curve\_fit} with these $\sigma$). These are the statistical errors of a single run, they do not include the
+changes of the qubit between runs.
+
+% ----------------------------------------------------------------------------
+\subsection{Protocol A: measurement of \texorpdfstring{$T_1$}{T1}}\label{sec:A}
+
+\subsubsection*{g) Extraction of \texorpdfstring{$T_1$}{T1}}
+From part e), the ideal probability of measuring $\ket{1}$ at the end of protocol A is
+$P_{e,A}(\tau) = e^{-\tau/T_1}$. On the real device the $\pi$-pulse and the readout are not perfect, so
+$P_1(0)$ is a bit smaller than 1 and $P_1(\tau\to\infty)$ a bit larger than 0. We therefore fit
+\begin{equation}
+  P_1(\tau) = A\,e^{-\tau/T_1} + B,
+  \label{eq:fitA}
+\end{equation}
+with $A$, $T_1$ and $B$ free (ideally $A = 1$ and $B = 0$). We measured 25 delays between 0 and
+\SI{400}{\micro\second}. A first run up to $5T_1^{\text{IBM}} \approx \SI{1.1}{\milli\second}$ had most of its
+points already on the floor $P_1 \approx 0$, so we made a second run and reduced the range to have more points
+in the decay. The fit (\cref{fig:T1}) gives
+\begin{equation*}
+  A = \num{0.918(21)}, \qquad B = \num{0.040(8)}, \qquad
+  T_1 = \SI{60(5)}{\micro\second}
+\end{equation*}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\textwidth]{T1_fit.pdf}
+  \caption{Probability $P_1$ measured after protocol A as a function of the delay $\tau$, with shot-noise error
+  bars (200 shots per point), and fit of \cref{eq:fitA}, which gives $T_1 = \SI{60(5)}{\micro\second}$.}
+  \label{fig:T1}
+\end{figure}
+
+The data show the exponential decay expected from part e): $P_1$ goes from 0.975 at $\tau = 0$ down to the
+floor $B \approx 0.04$ after about \SI{250}{\micro\second}, while the ideal simulation of the notebook gives
+$P_1 = 1$ for every $\tau$, so the decay comes only from the hardware. $A$ and $B$ differ from the ideal 1 and
+0 by a few per cent, the same order as the \SI{3}{\percent} readout error that IBM reports for this qubit, so
+these offsets are mainly measurement errors. The fit is good but not perfect: the points with
+$\tau \lesssim \SI{50}{\micro\second}$ lie below the curve and those between 100 and \SI{250}{\micro\second}
+above it, so the decay may not exactly be a single exponential with one constant $\Gamma_1$.
+
+Our $T_1 = \SI{60(5)}{\micro\second}$ is almost four times smaller than the \SI{225}{\micro\second} reported by
+IBM, a difference much larger than our error bar. We do not think the protocol is wrong, because the shape of the
+curve is the one predicted by the Bloch equations. The difference comes from the fact that $T_1$ is not a fixed
+number of the qubit: it depends on the environment the qubit couples to, which changes in time, and the IBM
+value was measured ten hours before our job. We saw this change ourselves. The first run (up to
+\SI{1.1}{\milli\second}), taken only five minutes earlier, gave $T_1 = \SI{82(5)}{\micro\second}$, which does
+not agree with \SI{60(5)}{\micro\second} either. So the value reported by IBM is useful to choose a good qubit,
+but if an experiment depends on $T_1$, it has to be measured right before it.
+
+% ----------------------------------------------------------------------------
+\subsection{Protocol B: measurement of \texorpdfstring{$T_2$}{T2} and \texorpdfstring{$\Delta$}{Delta}}\label{sec:B}
+
+\subsubsection*{h) Extraction of \texorpdfstring{$T_2$}{T2}, \texorpdfstring{$\Delta$}{Delta} and
+\texorpdfstring{$\Gamma_\phi$}{Gamma phi}}
+We implemented protocol B in the notebook by adding a \texttt{qc.rx(np.pi/2, 0)} gate before and after the delay.
+From part f), $P_{e,B}(\tau) = \tfrac12\left[1 + e^{-\tau/T_2}\cos(\Delta\tau)\right]$ and as in protocol A, we let the amplitude and the offset free and fit
+\begin{equation}
+  P_1(\tau) = A\,e^{-\tau/T_2}\cos(\Delta\tau) + B,
+  \label{eq:fitB}
+\end{equation}
+with ideally $A = B = \tfrac12$. We then measured 81 delays between 0 and
+\SI{40}{\micro\second}, in steps of \SI{0.5}{\micro\second}, which can resolve detunings up to
+$\Delta/2\pi = \SI{1}{\mega\hertz}$. The fit (\cref{fig:T2}) gives
+\begin{gather*}
+  A = \num{0.439(9)}, \qquad B = \num{0.541(4)}, \qquad T_2 = \SI{11.9(7)}{\micro\second}, \\
+  \Delta = \SI{0.169(4)}{\radian\per\micro\second}
+  \quad\Rightarrow\quad \frac{\Delta}{2\pi} = \SI{26.9(6)}{\kilo\hertz},
+\end{gather*}
+Finally, since the decoherence rate is
+$\Gamma_2 = \Gamma_1/2 + \Gamma_\phi$, the dephasing rate is
+\begin{equation}
+  \Gamma_\phi = \frac{1}{T_2} - \frac{1}{2T_1} = \SI{0.076(5)}{\per\micro\second}
+  \qquad (1/\Gamma_\phi \approx \SI{13}{\micro\second}),
+  \label{eq:gphi}
+\end{equation}
+with $T_1$ from protocol A.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\textwidth]{T2_fit.pdf}
+  \caption{Probability $P_1$ measured after protocol B as a function of the delay $\tau$, with shot-noise error
+  bars (200 shots per point), and fit of \cref{eq:fitB}, which gives $T_2 = \SI{11.9(7)}{\micro\second}$ and
+  $\Delta/2\pi = \SI{26.9(6)}{\kilo\hertz}$.}
+  \label{fig:T2}
+\end{figure}
+
+The data show the damped oscillation predicted in part f). $P_1$ starts at 0.975 (since two $\pi/2$ pulses make
+a $\pi$ pulse), reaches a minimum at $\tau \approx \SI{16}{\micro\second}$ and comes back up, with a period
+$2\pi/\Delta \approx \SI{37}{\micro\second}$. Since $T_2$ is shorter than this period, we only see about one
+oscillation. The detuning $\Delta/2\pi = \SI{26.9(6)}{\kilo\hertz}$ is tiny compared with the qubit frequency
+(a few GHz), but it is not zero, while IBM drives the qubit at the frequency found in its calibration, i.e.\ it
+assumes $\Delta = 0$. So the frequency of the qubit has moved since the calibration. Even this small detuning
+matters: after $\tau = \pi/(2\Delta) \approx \SI{9}{\micro\second}$ the qubit has a phase error of $\pi/2$. This
+is the same kind of error appearing in the SWAP-test data in the Qiskit practice. Finally, our $T_2 = \SI{11.9(7)}{\micro\second}$ is about 16 times smaller than the
+\SI{196}{\micro\second} of IBM, an even larger difference than for $T_1$.
+
+\Cref{eq:gphi} gives $\Gamma_\phi = \SI{0.076(5)}{\per\micro\second}$, nine times larger than
+$\Gamma_1/2 = \SI{0.008}{\per\micro\second}$. The loss of coherence of this qubit is therefore dominated by pure
+dephasing and not by energy relaxation, which is why $T_2 \ll 2T_1$. With the IBM values, the same formula gives
+$\Gamma_\phi = \SI{0.003}{\per\micro\second}$, 25 times smaller. A simple explanation of our short $T_2$ is the
+same frequency drift that gives $\Delta \neq 0$. Each point is an average over 200 shots taken at different
+moments, and if the qubit frequency changes slightly between shots, each shot accumulates a different phase
+$\Delta\tau$. The cosines then get out of step, and their average decays faster than a single one would. In
+agreement with this, the first run (up to \SI{300}{\micro\second}), taken only 45 seconds before, does not agree
+within errors with the second one at the delays they have in common. As for $T_1$, our values describe the qubit
+at the moment we measured it, not at the time of IBM's calibration.
+
+% ----------------------------------------------------------------------------
+\subsection{Summary of results}\label{sec:summary}
+\begin{table}[H]
+  \centering
+  \caption{Parameters of qubit 2 of \texttt{ibm\_marrakesh} extracted with protocols A and B (6 December 2026),
+  compared with the values reported by IBM.}
+  \label{tab:summary}
+  \begin{tabular}{llccc}
+    \toprule
+    Backend & Qubit & Parameter & Extracted & Reported by IBM \\
+    \midrule
+    \multirow{4}{*}{\texttt{ibm\_marrakesh}} & \multirow{4}{*}{2}
+      & $T_1$ (\si{\micro\second})            & \num{60(5)}         & 225 \\
+    & & $T_2$ (\si{\micro\second})            & \num{11.9(7)}       & 196 \\
+    & & $\Delta/2\pi$ (\si{\mega\hertz})      & \num{0.0269(6)}     & 0\textsuperscript{a} \\
+    & & $\Gamma_\phi$ (\si{\per\micro\second}) & \num{0.076(5)}      & 0.003\textsuperscript{b} \\
+    \bottomrule
+  \end{tabular}
+
+  \smallskip
+  {\footnotesize
+  \textsuperscript{a}\,IBM drives the qubit at its calibrated frequency assuming $\Delta = 0$.\\
+  \textsuperscript{b}\,Computed from the IBM values of $T_1$ and $T_2$ with \cref{eq:gphi}.\par}
+\end{table}
+
+% ============================================================================
+\section*{Use of AI tools}
+% TODO: check that this statement describes how you used AI.
+I used Claude (Anthropic) to help integrate the results of Section 2 from the notebook to the LaTeX syntax.
+The derivations of Section 1 and the arguments of Section 2 were done without AI.
+
+\end{document}

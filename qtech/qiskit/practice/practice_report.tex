@@ -150,9 +150,10 @@ Then, using \cref{eq:p0},
   \end{minipage}
 \end{figure}
 
-Ideally $\varepsilon = 0$, whereas the hardware gives $\ket{1}$ in 164 shots. This difference may be due togate errors
+Ideally $\varepsilon = 0$, whereas the hardware gives $\ket{1}$ in 164 shots. This difference may be due to gate errors,
 as each gate is imperfect, especially the two-qubit ones, and the CSWAP is decomposed into many of them.
-Also, during the circuit the qubits can relax with rate $T_1$ or lose their phase with rate $T_2$, which affects the
+Also, during the circuit the qubits can relax on a time scale $T_1$ or lose their phase coherence on a time scale
+$T_2$, which affects the
 interference produced by the second $H$. Finally, the readout is not perfect, so some $\ket{0}$ are misidentified as
 $\ket{1}$ and vice versa.
 
@@ -312,32 +313,43 @@ is also worse ($T_2 = \SI{100}{\micro\second}$ vs.\ $\SI{230}{\micro\second}$ fo
   \end{tabular}
 \end{table}
 
-\noindent Fitting $\varepsilon = \sin^2(a\tau + b)$ (\cref{fig:eps-tau}) gives
+\noindent Two mechanisms act on the qubits during the delay. Dephasing ($T_2$) gives the relative phase a
+random value in each shot, so the averaged states become mixed: their Bloch vectors $\vec r$, $\vec s$
+shrink towards the centre. Averaging \cref{eq:p0} over shots gives $\varepsilon = (1 - \vec r\cdot\vec s)/2$,
+so dephasing (and also relaxation, which pulls both vectors towards $\ket{0}$) can at most bring
+$\varepsilon$ to $\tfrac12$, the value for two completely random states. Instead, a detuning
+$\tfrac{\hbar\Delta}{2}Z$ left by an imperfect calibration rotates the states coherently around $z$,
+$\ket{+} \to (\ket{0} + e^{i\Delta\tau}\ket{1})/\sqrt2$, which gives $\varepsilon = \sin^2(\Delta\tau/2)$
+and can reach 1. Including the error $\varepsilon_0 \approx 0.12$ already present at $\tau = 0$, without
+detuning $\varepsilon \leq (1 + \varepsilon_0)/2 = 0.56$, while we measure
+$\varepsilon(\SI{20}{\micro\second}) = 0.619(14)$, and the calibrated $T_2$ alone would only give $0.19$.
+Hence a detuning must be present.
+
+To compare both effects, we fit the ansatz
 \begin{equation}
-  a = \SI{0.0282}{\per\micro\second}, \qquad b = 0.323,
+  \varepsilon(\tau) = 1 - (1 - \varepsilon_0)\cos^2(a\tau)\,e^{-b\tau},
+  \qquad a = \Delta/2,
 \end{equation}
-\noindent where $\sin^2 b \approx 0.10$ is the error without waiting (gates and readout).
-To check whether $a$ is reasonable, we consider a phase $\varphi$ accumulated by one of the states,
-$\ket{+_\varphi} = \tfrac{1}{\sqrt2}(\ket{0} + e^{i\varphi}\ket{1})$:
-\begin{equation}
-  \braket{+}{+_\varphi} = \frac{1 + e^{i\varphi}}{2}
-  \quad\Longrightarrow\quad
-  \varepsilon_\varphi = 1 - \abs{\braket{+}{+_\varphi}}^2 = 1 - \cos^2\frac{\varphi}{2} = \sin^2\frac{\varphi}{2} .
-\end{equation}
-\noindent With $\varphi \sim \tau/T_2$, this gives $a \sim 1/(2T_2) \approx \SI{0.002}{\per\micro\second}$ for
-$T_2 \approx \SI{220}{\micro\second}$ (qubits 5 and 6). The fitted $a$ is about 13 times larger, i.e.\ the
-states lose their relative phase as if $T_2$ were $1/(2a) \approx \SI{18}{\micro\second}$.
-Hence $T_2$ alone does not explain the result. A possible reason is that the reported $T_2$ is measured
-with an echo sequence, which cancels slow frequency fluctuations, while during a free delay the qubits
-can also acquire a coherent relative phase, e.g.\ from a small frequency difference between qubits 5 and 6
-or couplings to neighbouring qubits. Such a phase grows linearly in $\tau$, which agrees with the
-$\sin^2$ shape of the data.
+weighted by the shot noise $\sigma_\varepsilon = 2\sqrt{p(0)[1 - p(0)]/N}$ (\cref{fig:eps-tau}). It gives
+$a = \SI{0.0377(18)}{\radian\per\micro\second}$, $b = \SI{0.0093(26)}{\per\micro\second}$ and
+$\varepsilon_0 = 0.123(7)$, so a relative detuning $\Delta/2\pi = \SI{12.0(6)}{\kilo\hertz}$ and a damping
+rate that agrees with $1/T_{2,5} + 1/T_{2,6} = \SI{0.0076}{\per\micro\second}$ from the calibration
+(\cref{tab:qubits}). The two limits of the ansatz describe the data worse. With decay only ($a = 0$), the
+fit needs $b = \SI{0.033}{\per\micro\second}$, a coherence time of about \SI{30}{\micro\second}, four times
+shorter than the calibrated one. Moreover, an exponential grows fastest at the beginning, while the data
+grow slowly at first and then faster, as $\sin^2$ does. With detuning only ($b = 0$), the shape is correct
+and $\Delta/2\pi = \SI{13.7(2)}{\kilo\hertz}$, close to the combined fit, but the pure $\cos^2$ curve is too
+curved and misses the data by about $2\sigma$ at $\tau = 0$ and around \SI{10}{\micro\second}. The small
+damping adds the extra growth, roughly linear in $\tau$, that the data need. Hence the calibration error dominates
+($1/\Delta \approx \SI{13}{\micro\second}$) and decoherence only adds a weak damping
+($1/b \approx \SI{110}{\micro\second}$). We only see the rising part of the oscillation, which would reach its
+maximum at $\pi/(2a) \approx \SI{42}{\micro\second}$.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.62\textwidth]{eps_vs_tau.pdf}
-  \caption{Error $\varepsilon$ as a function of the delay $\tau$ (\cref{tab:delay}) and fit
-  $\sin^2(a\tau + b)$.}
+  \includegraphics[width=0.6\textwidth]{eps_vs_tau.pdf}
+  \caption{Error $\varepsilon$ as a function of the delay $\tau$ (\cref{tab:delay}) with shot-noise error
+  bars, and fit of the ansatz.}
   \label{fig:eps-tau}
 \end{figure}
 
