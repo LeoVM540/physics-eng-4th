@@ -1,0 +1,45 @@
+% The picture behind every device: two contacts, states between them, a window. Right: the three knobs
+\begin{tikzpicture}
+\newcommand{\qbadge}[2]{\node[circle, fill=keyc, text=white, inner sep=1.2pt, font=\scriptsize\bfseries] at (#1) {#2};}
+\fill[windc!16] (1.4,1.45) rectangle (5.1,2.85);
+\electrode{0}{2.85}{1.4}{2.85} \electrode{5.1}{1.45}{1.4}{1.45}
+\draw[guide] (1.4,2.85) -- (6.5,2.85) (0,1.45) -- (5.1,1.45);
+\fill[elecc!30] (2.6,0.35) -- plot[domain=0.35:1.45, samples=30, variable=\y] ({2.6+1.3*exp(-((\y-2.15)*(\y-2.15))/0.72)},{\y}) -- (2.6,1.45) -- cycle;
+\fill[windc!85] (2.6,1.45) -- plot[domain=1.45:2.85, samples=40, variable=\y] ({2.6+1.3*exp(-((\y-2.15)*(\y-2.15))/0.72)},{\y}) -- (2.6,2.85) -- cycle;
+\draw[dos] plot[domain=0.35:3.95, samples=60, variable=\y] ({2.6+1.3*exp(-((\y-2.15)*(\y-2.15))/0.72)},{\y}); \draw[ax, gray] (2.6,0.2) -- (2.6,4.15);
+\node[tiny lbl, dosc!75!black, anchor=west] at (2.75,4.0) {$g(E)$};
+\draw[flow] (1.25,2.42) -- (2.52,2.42); \draw[flow] (1.25,2.05) -- (2.52,2.05); \draw[flow] (3.98,2.25) -- (5.35,2.25); \elec{1.05,2.42} \elec{1.05,2.05} \elec{5.55,2.25}
+\node[tiny lbl] at (1.95,2.65) {fills}; \node[tiny lbl] at (4.55,2.46) {empties};
+\node[lbl, anchor=east] at (-0.03,2.85) {$\mu_1$}; \node[lbl, anchor=west] at (6.52,1.45) {$\mu_2$};
+\draw[<->, line width=0.6pt] (6.2,1.47) -- (6.2,2.83); \node[lbl, anchor=west] at (6.24,2.15) {$qV$};
+\node[tiny lbl, anchor=west] at (3.02,3.25) {empty: no one}; \node[tiny lbl, anchor=west] at (3.22,1.12) {full: no room};
+\node[lbl] at (0.7,3.08) {\textbf{contact 1}}; \node[lbl] at (5.8,3.08) {\textbf{contact 2}};
+\qbadge{0.7,1.2}{1} \qbadge{5.8,0.7}{1} \qbadge{2.32,3.75}{2} \qbadge{4.75,1.74}{3}
+\draw[line width=0.7pt] (0.7,0.05) -- (0.7,-0.35) -- (3.1,-0.35) (3.32,-0.35) -- (5.8,-0.35) -- (5.8,0.05); \draw[line width=1.4pt] (3.1,-0.52) -- (3.1,-0.18); \draw[line width=0.7pt] (3.32,-0.65) -- (3.32,-0.05);
+\node[tiny lbl] at (2.88,-0.18) {$-$}; \node[tiny lbl] at (3.55,-0.18) {$+$}; \node[tiny lbl, anchor=west] at (3.6,-0.55) {the $+$ side goes \emph{down}};
+\draw[ax] (-0.55,0.2) -- (-0.55,4.1); \node[tiny lbl, rotate=90] at (-0.75,2.1) {electron energy};
+% ---- knobs
+\begin{scope}[shift={(7.6,0.55)}]
+  \node[lbl] at (1.0,3.35) {\textbf{Battery}};
+  \electrode{0}{1.95}{0.65}{1.75} \electrode{1.35}{0.95}{0.65}{0.75} \draw[guide] (-0.1,1.45) -- (2.1,1.45); \draw[->, elecc, line width=0.9pt] (0.32,1.5) -- (0.32,1.9); \draw[->, elecc, line width=0.9pt] (1.67,1.4) -- (1.67,1.0);
+  \node[tiny lbl, align=center, anchor=north] at (1.0,0.05) {separates\\$\mu_1$ and $\mu_2$};
+\end{scope}
+\begin{scope}[shift={(10.0,0.55)}]
+  \node[lbl] at (1.0,3.35) {\textbf{Gate}};
+  \fill[windc!16] (0,1.1) rectangle (2.0,1.75); \draw[guide] (0,1.1) -- (2.0,1.1) (0,1.75) -- (2.0,1.75);
+  \draw[dosc!45, line width=0.8pt, dash pattern=on 2pt off 1.5pt] plot[domain=2.1:3.0, samples=25, variable=\y] ({0.35+1.35*sqrt(\y-2.1)},{\y});
+  \fill[windc!85] (0.35,1.1) -- plot[domain=1.1:1.75, samples=25, variable=\y] ({0.35+1.35*sqrt(\y-0.95)},{\y}) -- (0.35,1.75) -- cycle;
+  \fill[elecc!30] (0.35,0.95) -- plot[domain=0.95:1.1, samples=10, variable=\y] ({0.35+1.35*sqrt(\y-0.95)},{\y}) -- (0.35,1.1) -- cycle;
+  \draw[dos] plot[domain=0.95:2.05, samples=30, variable=\y] ({0.35+1.35*sqrt(\y-0.95)},{\y}); \draw[gray, line width=0.5pt] (0.35,0.5) -- (0.35,3.0); \draw[->, elecc, line width=0.9pt] (0.12,2.1) -- (0.12,1.0);
+  \node[tiny lbl, align=center, anchor=north] at (1.0,0.05) {moves the\\states};
+\end{scope}
+\begin{scope}[shift={(12.65,0.55)}]
+  \node[lbl] at (1.0,3.35) {\textbf{Light}};
+  \draw[lvl, dosc] (0.1,2.55) -- (1.9,2.55) (0.1,0.55) -- (1.9,0.55); \draw[guide] (0.1,1.55) -- (0.75,1.55);
+  \draw[elecc, dash pattern=on 3pt off 1.5pt, line width=0.8pt] (0.95,2.2) -- (1.9,2.2); \draw[holec, dash pattern=on 3pt off 1.5pt, line width=0.8pt] (0.95,0.9) -- (1.9,0.9);
+  \draw[gray, line width=0.4pt] (0.75,1.55) -- (0.95,2.2) (0.75,1.55) -- (0.95,0.9);
+  \node[tiny lbl, anchor=west] at (1.92,2.2) {$E_{Fn}$}; \node[tiny lbl, anchor=west] at (1.92,0.9) {$E_{Fp}$};
+  \draw[photon] (-0.35,1.05) -- (0.32,1.75); \elec{0.42,2.72} \hole{0.42,0.38}
+  \node[tiny lbl, align=center, anchor=north] at (1.0,0.05) {splits $\mu$ into\\two, inside};
+\end{scope}
+\end{tikzpicture}

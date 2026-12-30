@@ -1,0 +1,21 @@
+% Undoped semiconductor between a high- and a low-work-function contact
+\begin{tikzpicture}[xscale=0.92]
+\newcommand{\diodebands}[3]{% mu1, mu2, title
+  \electrode{0}{#1}{0.75}{1.3} \electrode{3.05}{#2}{0.75}{1.3} \draw[lvl, dosc] (0.75,{#1-0.15}) -- (0.75,{#1+1.45}) -- (3.05,{#2+0.15}) -- (3.05,{#2-1.45}) -- cycle;
+  \node[lbl] at (1.9,4.55) {#3}; \node[lbl, anchor=east] at (-0.02,#1) {$\mu_1$}; \node[lbl, anchor=west] at (3.82,#2) {$\mu_2$};}
+\begin{scope} \diodebands{1.95}{1.95}{\textbf{a. $V=0$}} \draw[guide] (0.75,1.95) -- (3.05,1.95);
+  \elec{2.72,2.42} \draw[flow, <->] (2.0,2.98) -- (2.55,2.70); \hole{1.05,1.5} \draw[hflow, <->] (1.22,1.27) -- (1.8,0.99); \node[tiny lbl, align=center, anchor=north] at (1.9,0.05) {few climb: $j_\mathrm{rec}=j_0$\\net current zero};
+\end{scope}
+\begin{scope}[shift={(5.4,0)}] \diodebands{1.4}{2.5}{\textbf{b. Forward, $V>0$}} \draw[<->, line width=0.6pt] (-0.28,1.55) -- (-0.28,2.48); \draw[guide] (-0.35,2.5) -- (3.05,2.5); \node[tiny lbl, anchor=east] at (-0.3,2.02) {$qV$};
+  \elec{2.85,2.88} \elec{2.45,2.90} \draw[flow] (2.28,2.92) -- (1.75,2.95); \hole{0.95,1.05} \hole{1.32,1.02} \draw[hflow] (1.5,1.0) -- (1.95,0.97); \draw[photon] (1.30,2.80) -- (1.30,1.32); \node[tiny lbl, anchor=west] at (1.42,2.0) {recombine};
+  \node[tiny lbl, align=center, anchor=north] at (1.9,0.05) {both contacts supply the\\carrier they are good at};
+\end{scope}
+\begin{scope}[shift={(10.25,0)}] \diodebands{2.35}{1.6}{\textbf{c. Reverse, $V<0$}}
+  \elec{0.42,2.55} \draw[flow] (0.5,2.75) .. controls (0.55,3.3) .. (0.5,3.6); \blocked{0.5,3.85}{elecc} \hole{3.4,1.4} \draw[hflow] (3.35,1.2) .. controls (3.3,0.7) .. (3.35,0.42); \blocked{3.35,0.2}{holec}
+  \node[tiny lbl, align=center, anchor=north] at (1.9,0.05) {window open, but the carriers\\stand at the wrong door};
+\end{scope}
+\begin{scope}[shift={(15.75,1.35)}]
+  \draw[ax] (-0.95,0) -- (1.15,0) node[anchor=north, tiny lbl] {$V$}; \draw[ax] (0,-0.6) -- (0,2.7) node[anchor=west, tiny lbl] {$j$}; \draw[elecc, line width=1pt] plot[domain=-0.95:0.86, samples=60, variable=\x] ({\x},{0.075*(exp(4*\x)-1)});
+  \fill (0,0) circle (1.4pt); \node[tiny lbl, anchor=north east] at (0,-0.02) {a}; \fill (0.7,1.16) circle (1.4pt); \node[tiny lbl, anchor=west] at (0.76,1.13) {b}; \fill (-0.65,-0.07) circle (1.4pt); \node[tiny lbl, anchor=north] at (-0.65,-0.12) {c}; \node[tiny lbl] at (-0.45,0.17) {$-j_0$};
+\end{scope}
+\end{tikzpicture}

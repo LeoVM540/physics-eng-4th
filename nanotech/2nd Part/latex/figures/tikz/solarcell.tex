@@ -1,0 +1,21 @@
+% The same cell at short circuit and at open circuit
+\begin{tikzpicture}[xscale=0.96]
+\newcommand{\layers}[1]{\node[lbl] at (3.55,4.65) {#1}; \foreach \x/\t in {0.4/anode,1.35/HTL,3.55/absorber,5.75/ETL,6.7/cathode} \node[tiny lbl] at (\x,-0.62) {\t};}
+\begin{scope}
+  \layers{\textbf{Short circuit}: $\mu_1=\mu_2$, all the current leaves}
+  \fill[proc!12] (0.8,1.6) rectangle (1.9,3.95); \fill[proc!12] (5.2,-0.3) rectangle (6.3,2.05); \electrode{0}{1.8}{0.8}{1.5} \electrode{6.3}{1.8}{0.8}{1.5}
+  \draw[lvl, dosc] (0.8,3.95) -- (1.9,3.95) -- (1.9,3.0) -- (5.2,2.2) -- (5.2,2.05) -- (6.3,2.05); \draw[lvl, dosc] (0.8,1.6) -- (1.9,1.6) -- (1.9,1.5) -- (5.2,0.7) -- (5.2,-0.3) -- (6.3,-0.3);
+  \draw[elecc, dash pattern=on 3pt off 1.5pt, line width=0.9pt] (1.9,2.22) .. controls (3.4,2.2) and (4.4,2.12) .. (5.2,2.0) .. controls (5.6,1.93) and (5.9,1.84) .. (6.3,1.8); \draw[holec, dash pattern=on 3pt off 1.5pt, line width=0.9pt] (5.2,1.28) .. controls (3.7,1.3) and (2.7,1.42) .. (1.9,1.58) .. controls (1.5,1.66) and (1.2,1.76) .. (0.8,1.8);
+  \node[tiny lbl, elecc, anchor=north] at (3.0,2.18) {$E_{Fn}$}; \node[tiny lbl, holec, anchor=south] at (4.1,1.32) {$E_{Fp}$};
+  \draw[photon] (2.55,3.95) -- (3.05,2.95); \elec{3.2,2.88} \hole{3.2,1.0} \draw[flow] (3.4,2.86) -- (4.6,2.56); \draw[flow] (5.3,2.28) -- (6.55,2.0); \draw[hflow] (3.0,1.03) -- (2.0,1.28); \draw[hflow] (1.75,1.42) -- (0.6,1.62); 
+  \draw[elecc, line width=0.7pt, ->] (2.75,3.3) -- (2.2,3.42); \blocked{2.02,3.46}{elecc} \draw[holec, line width=0.7pt, ->] (4.35,0.62) -- (4.85,0.5); \blocked{5.03,0.46}{holec}
+\end{scope}
+\begin{scope}[shift={(8.75,0)}]
+  \layers{\textbf{Open circuit}: flat levels, nothing leaves}
+  \fill[proc!12] (0.8,1.0) rectangle (1.9,3.35); \fill[proc!12] (5.2,0.1) rectangle (6.3,2.42); \electrode{0}{1.2}{0.8}{1.3} \electrode{6.3}{2.25}{0.8}{1.5}
+  \draw[lvl, dosc] (0.8,3.35) -- (1.9,3.35) -- (1.9,2.52) -- (5.2,2.52) -- (5.2,2.42) -- (6.3,2.42); \draw[lvl, dosc] (0.8,1.0) -- (1.9,1.0) -- (1.9,0.92) -- (5.2,0.92) -- (5.2,0.1) -- (6.3,0.1);
+  \draw[elecc, dash pattern=on 3pt off 1.5pt, line width=0.9pt] (1.9,2.25) -- (6.3,2.25); \draw[holec, dash pattern=on 3pt off 1.5pt, line width=0.9pt] (0.8,1.2) -- (5.2,1.2); \node[tiny lbl, elecc, anchor=north] at (2.35,2.22) {$E_{Fn}$}; \node[tiny lbl, holec, anchor=south] at (4.75,1.22) {$E_{Fp}$};
+  \draw[photon] (2.45,3.6) -- (2.95,2.8); \elec{3.1,2.7} \hole{3.1,0.72} \foreach \x in {3.6,4.1} {\elec{\x,2.7} \hole{\x,0.72} \draw[gray, line width=0.7pt, ->] (\x,2.5) -- (\x,0.92);} \node[tiny lbl, anchor=west, align=left] at (4.2,1.78) {recombine};
+  \draw[guide] (7.1,2.25) -- (7.45,2.25) (0.8,1.2) -- (7.45,1.2); \draw[<->, line width=0.6pt] (7.32,1.22) -- (7.32,2.23); \node[tiny lbl, anchor=west] at (7.35,1.72) {$qV_{oc}$}; \node[lbl, anchor=east] at (-0.02,1.2) {$\mu_1$}; \node[lbl, anchor=south] at (6.7,2.27) {$\mu_2$};
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,38 @@
+\section{Formula sheet and reference data}
+\label{sec:formulas}
+{\small\renewcommand{\arraystretch}{1.36}\setlength{\LTpre}{4pt}\setlength{\LTpost}{0pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.75cm}>{\centering\arraybackslash}p{6.35cm}>{\raggedright\arraybackslash}p{6.6cm}@{}}
+\toprule
+Topic & Formula & Notes (constants: \cref{sec:numbers})\\\midrule\endhead
+\bottomrule\endfoot
+\multicolumn{3}{@{}l}{\textbf{\textcolor{recc}{Techniques}}}\\
+Resist contrast & $\gamma=1/\log_{10}(D_f/D_0)$ & dose = intensity $\times$ time (\cref{eq:contrast})\\
+Contact, proximity & $W_\mathrm{min}\approx0.7\sqrt{\lambda Z}$ & near field, Fresnel; $Z$: gap (\cref{eq:prox})\\
+Projection & $R=\dfrac P2=k_1\dfrac{\lambda}{\mathrm{NA}}$, \ $\mathrm{NA}=n\sin\theta$ & $k_1=0.61$ Rayleigh; limit 0.25\extra{} (\cref{eq:rayleigh})\\
+Depth of focus & $\mathrm{DOF}=k_2\,\lambda/\mathrm{NA}^2$ & $\mathrm{NA}\leq0.5$; above, \cref{eq:dof}\\
+Photon, electron & $E=\dfrac{hc}{\lambda}$, \quad $\lambda_e=\dfrac{h}{\sqrt{2meV}}=\dfrac{\SI{1.226}{nm}}{\sqrt{V}}$ & $V$ in volts; 5\,\% too long at \SI{100}{kV}\extra\\
+EUV mirror & $d\approx\lambda/2$ & Bragg, normal incidence; 70\,\% at best\\
+Mean free path & $\ell=k_BT/(\sqrt2\,\pi d^2p)$ & \SI{70}{m} at \SI{e-6}{mbar}; \SI{5}{mm} at \SI{10}{mTorr}\extra\\
+Evaporation & flux $\propto\cos\theta/r^2$ & Knudsen's cosine law\\\midrule
+\multicolumn{3}{@{}l}{\textbf{\textcolor{keyc}{Why electrons flow}}}\\
+Electrochemical & $\tilde\mu=(\partial G/\partial n)_{p,T}=\mu_\mathrm{chem}-q\varphi$ & \Ptag{2} $=E_F$; only differences count (\cref{eq:mu})\\
+Occupation & $f=\dfrac{1}{1+e^{(E-\mu)/kT}}$ & \Ptag{2} equilibrium; $f(\mu)=\frac12$\\
+Carriers & $n=\int g(E)f(E)\,dE$ & \Ptag{1} \Ptag{2} always\\
+\quad crystal & $n=N_Ce^{-(E_C-\mu)/kT}$, \ $np=n_i^2$ & equilibrium; $\mu$ at more than $3kT$ from the band\\
+\quad exponential tail & $n=N_te^{-(E_L-\mu)/E_t}$ & $E_t>kT$ (\cref{eq:ndis})\\
+Voltage & $\mu_1-\mu_2=qV$ & \Ptag{4} the $+$ electrode goes down\\
+Current, short & $I=\dfrac{2q}{h}\displaystyle\int M\,T\,(f_1-f_2)\,dE$ & \Ptag{4} Landauer\extra\\
+Current, long & $J_n=n\,\mu_n\,\dfrac{dE_{Fn}}{dx}$ & \Ptag{4} includes drift and diffusion\\
+Barriers & $\phi_{Bn}=\phi_m-\chi$, \ $\phi_{Bp}=E_g-\phi_{Bn}$ & \Ptag{5} ideal (Schottky--Mott), without pinning\\
+Over a barrier & $J=A^*T^2e^{-\phi_{Bn}/kT}\left(e^{qV/kT}-1\right)$ & \Ptag{5} thermionic emission\\\midrule
+\multicolumn{3}{@{}l}{\textbf{\textcolor{classc}{Devices}}}\\
+Diode & $j=j_0\left(e^{qV/nkT}-1\right)$ & $n=1$ ideal; $\times10$ every \SI{60}{mV} at \SI{300}{K}\\
+Solar cell & $J=J_0\left(e^{qV/nkT}-1\right)-J_{ph}$ & the diode, moved down by the light\\
+ & $V_{oc}=\dfrac{E_{Fn}-E_{Fp}}{q}=\dfrac{nkT}{q}\ln\left(\dfrac{J_{ph}}{J_0}+1\right)$ & $\times10$ in $J_0$ costs \SI{59}{mV}\\
+ & $\mathrm{FF}=\dfrac{P_\mathrm{max}}{V_{oc}J_{sc}}$, \ $\eta=\dfrac{V_{oc}J_{sc}\mathrm{FF}}{P_\mathrm{light}}$ & $P_\mathrm{light}=\SI{100}{mW/cm^2}$\\
+TFT, linear & $I_D=\dfrac WL\mu C_i\left[(V_G-V_\mathrm{Th})V_D-\dfrac{V_D^2}{2}\right]$ & $V_D<V_G-V_\mathrm{Th}$; ohmic contacts\\
+TFT, saturation & $I_D=\dfrac{W}{2L}\mu C_i(V_G-V_\mathrm{Th})^2$ & $V_D\geq V_G-V_\mathrm{Th}$\\
+Mobility & $\mu_\mathrm{sat}=\dfrac{2L}{WC_i}\left(\dfrac{\partial\sqrt{I_D}}{\partial V_G}\right)^{\!2}$ & from the line $\sqrt{I_D}(V_G)$; $C_i=\varepsilon_0\varepsilon_r/d$\\
+SET & $U=\dfrac{e^2}{2C}=\dfrac{\SI{1.44}{eV.nm}}{d}\gg kT$ & sphere in vacuum; period $\Delta V_G=e/C_G$\\
+Graphene\extra & $E=\pm\hbar v_F|k|$, \ $g=\dfrac{2|E|}{\pi(\hbar v_F)^2}$ & near the Dirac point; $v_F\approx\SI{e6}{m/s}$\\
+\end{longtable}}

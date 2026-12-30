@@ -1,0 +1,28 @@
+% Three ways of printing: thermal imprint, UV imprint, soft lithography
+\begin{tikzpicture}
+\def\nilw{2.45}
+\newcommand{\nilsub}{\fill[subsc] (0,0) rectangle (\nilw,-0.3);}
+% mould: teeth at 0.35-0.75, 1.03-1.43, 1.71-2.11; argument = height of the tooth ends, colour
+\newcommand{\nilmould}[2]{\fill[#2] (0.1,{#1+0.32}) rectangle (2.35,{#1+0.62}); \fill[#2] (0.35,#1) rectangle (0.75,{#1+0.33}) (1.03,#1) rectangle (1.43,{#1+0.33}) (1.71,#1) rectangle (2.11,{#1+0.33});}
+\newcommand{\nilprint}[1]{\fill[#1] (0,0) rectangle (\nilw,0.09); \fill[#1] (0,0.09) rectangle (0.35,0.4) (0.75,0.09) rectangle (1.03,0.4) (1.43,0.09) rectangle (1.71,0.4) (2.11,0.09) rectangle (\nilw,0.4);}
+\newcommand{\nilclear}[1]{\fill[#1] (0,0) rectangle (0.35,0.32) (0.75,0) rectangle (1.03,0.32) (1.43,0) rectangle (1.71,0.32) (2.11,0) rectangle (\nilw,0.32);}
+% ---- thermal
+\begin{scope}[shift={(0,0)}]    \nilsub \fill[resistc] (0,0) rectangle (\nilw,0.24); \nilmould{0.55}{filmc} \node[tiny lbl, white] at (1.22,1.02) {hard mould}; \end{scope}
+\begin{scope}[shift={(2.85,0)}] \nilsub \nilprint{resistc} \nilmould{0.09}{filmc} \foreach \x in {0.55,1.22,1.90} \draw[->, line width=0.8pt] (\x,1.12) -- (\x,0.74); \end{scope}
+\begin{scope}[shift={(5.7,0)}]  \nilsub \nilprint{resistc} \nilmould{0.62}{filmc} \end{scope}
+\begin{scope}[shift={(8.55,0)}] \nilsub \nilclear{resistc} \foreach \x in {0.55,1.23,1.91} \draw[->, elecc, line width=0.7pt] (\x,0.95) -- (\x,0.12); \end{scope}
+\foreach \i/\t in {0/{heat above $T_g$},1/{press},2/{cool, release},3/{RIE of the residual layer}} \node[tiny lbl] at ({2.85*\i+1.22},-0.47) {\t};
+% ---- UV
+\begin{scope}[shift={(0,-2.25)}]    \nilsub \fill[resistc!55] (0,0) rectangle (\nilw,0.24); \nilmould{0.55}{defc!22} \node[tiny lbl] at (1.22,1.02) {transparent mould}; \end{scope}
+\begin{scope}[shift={(2.85,-2.25)}] \nilsub \nilprint{resistc} \nilmould{0.09}{defc!22} \foreach \x in {0.55,1.22,1.90} \draw[ray] (\x,1.2) -- (\x,0.5); \end{scope}
+\begin{scope}[shift={(5.7,-2.25)}]  \nilsub \nilprint{resistc} \nilmould{0.62}{defc!22} \end{scope}
+\begin{scope}[shift={(8.55,-2.25)}] \nilsub \nilclear{resistc} \foreach \x in {0.55,1.23,1.91} \draw[->, elecc, line width=0.7pt] (\x,0.95) -- (\x,0.12); \end{scope}
+\foreach \i/\t in {0/{liquid resist, room $T$},1/{touch + UV cure},2/{release},3/{RIE of the residual layer}} \node[tiny lbl] at ({2.85*\i+1.22},-2.72) {\t};
+% ---- soft lithography
+\begin{scope}[shift={(0,-4.5)}]    \nilsub \nilmould{0.55}{proc!35} \foreach \a/\b in {0.35/0.75,1.03/1.43,1.71/2.11} \fill[conc] (\a,0.47) rectangle (\b,0.55); \node[tiny lbl] at (1.22,1.02) {PDMS stamp}; \node[tiny lbl, conc] at (0.72,0.24) {ink}; \end{scope}
+\begin{scope}[shift={(2.85,-4.5)}] \nilsub \nilmould{0.08}{proc!35} \foreach \a/\b in {0.35/0.75,1.03/1.43,1.71/2.11} \fill[conc] (\a,0) rectangle (\b,0.08); \end{scope}
+\begin{scope}[shift={(5.7,-4.5)}]  \nilsub \nilmould{0.62}{proc!35} \foreach \a/\b in {0.35/0.75,1.03/1.43,1.71/2.11} \fill[conc] (\a,0) rectangle (\b,0.08); \end{scope}
+\begin{scope}[shift={(8.55,-4.5)}] \fill[subsc] (0,-0.12) rectangle (\nilw,-0.3) (0.35,0) rectangle (0.75,-0.13) (1.03,0) rectangle (1.43,-0.13) (1.71,0) rectangle (2.11,-0.13); \foreach \a/\b in {0.35/0.75,1.03/1.43,1.71/2.11} \fill[conc] (\a,0) rectangle (\b,0.08); \end{scope}
+\foreach \i/\t in {0/{ink the soft stamp},1/{gentle contact},2/{a monolayer stays},3/{etch, or grow cells\ldots}} \node[tiny lbl] at ({2.85*\i+1.22},-4.97) {\t};
+\node[rotate=90, font=\footnotesize\bfseries] at (-0.28,0.35) {Thermal}; \node[rotate=90, font=\footnotesize\bfseries] at (-0.28,-1.9) {UV}; \node[rotate=90, font=\footnotesize\bfseries] at (-0.28,-4.15) {Soft};
+\end{tikzpicture}

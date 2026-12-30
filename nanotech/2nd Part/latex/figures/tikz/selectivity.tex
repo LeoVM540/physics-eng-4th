@@ -1,0 +1,21 @@
+% Three ways of building selective contacts
+\begin{tikzpicture}[xscale=0.98]
+\newcommand{\carriers}[4]{\elec{2.05,#1} \draw[flow] (2.2,#1) -- (2.85,#2); \hole{2.05,#3} \draw[hflow] (1.9,#3) -- (1.25,#4);}
+\begin{scope} \node[lbl] at (2.05,4.45) {\textbf{by doping} (p--n)};
+  \draw[lvl, dosc] (0,3.3) -- (0.9,3.3) .. controls (1.4,3.3) and (2.7,2.2) .. (3.2,2.2) -- (4.1,2.2); \draw[lvl, dosc] (0,1.9) -- (0.9,1.9) .. controls (1.4,1.9) and (2.7,0.8) .. (3.2,0.8) -- (4.1,0.8); \draw[guide, elecc] (0,2.05) -- (4.1,2.05);
+  \elec{2.05,2.95} \draw[flow] (2.2,2.9) -- (3.0,2.42); \hole{2.05,1.16} \draw[hflow] (1.9,1.2) -- (1.1,1.68); \draw[elecc, line width=0.7pt, ->] (1.88,3.0) -- (1.45,3.25); \blocked{1.25,3.38}{elecc} \draw[holec, line width=0.7pt, ->] (2.2,1.1) -- (2.65,0.86); \blocked{2.85,0.7}{holec}
+  \node[tiny lbl] at (0.45,0.2) {p$^+$}; \node[tiny lbl] at (3.65,0.2) {n$^+$}; \node[tiny lbl] at (2.05,0.2) {absorber};
+\end{scope}
+\begin{scope}[shift={(5.9,0)}] \node[lbl] at (2.05,4.45) {\textbf{by work function} (metal--semic.)};
+  \electrode{0}{2.05}{0.75}{1.2} \electrode{3.35}{2.05}{0.75}{1.2} \draw[guide, elecc] (0.75,2.05) -- (3.35,2.05);
+  \draw[lvl, dosc] (0.75,1.9) -- (0.75,3.3) -- (3.35,2.2) -- (3.35,0.8) -- cycle;
+  \elec{2.05,2.95} \draw[flow] (2.2,2.88) -- (3.15,2.47); \hole{2.05,1.14} \draw[hflow] (1.9,1.2) -- (0.95,1.6); \draw[elecc, line width=0.7pt, ->] (1.88,3.03) -- (1.2,3.3); \blocked{0.95,3.42}{elecc} \draw[holec, line width=0.7pt, ->] (2.2,1.08) -- (2.9,0.78); \blocked{3.1,0.66}{holec}
+  \node[tiny lbl] at (0.38,0.2) {high $\phi$}; \node[tiny lbl] at (3.72,0.2) {low $\phi$}; \node[tiny lbl] at (2.05,0.2) {absorber};
+\end{scope}
+\begin{scope}[shift={(11.8,0)}] \node[lbl] at (2.05,4.45) {\textbf{by band offsets} (heterojunction)};
+  \fill[proc!14] (0,1.55) rectangle (1.05,3.85); \fill[proc!14] (3.05,0.25) rectangle (4.1,2.45);
+  \draw[lvl, dosc] (0,3.85) -- (1.05,3.85) -- (1.05,2.65) -- (3.05,2.65) -- (3.05,2.45) -- (4.1,2.45); \draw[lvl, dosc] (0,1.55) -- (1.05,1.55) -- (1.05,1.35) -- (3.05,1.35) -- (3.05,0.25) -- (4.1,0.25);
+  \elec{2.05,2.85} \draw[flow] (2.2,2.85) -- (3.5,2.68); \hole{2.05,1.15} \draw[hflow] (1.9,1.15) -- (0.6,1.33); \draw[elecc, line width=0.7pt, ->] (1.88,2.9) -- (1.4,2.9); \blocked{1.22,2.9}{elecc} \draw[holec, line width=0.7pt, ->] (2.2,1.1) -- (2.7,1.1); \blocked{2.88,1.1}{holec}
+  \node[tiny lbl] at (0.52,3.55) {HTL}; \node[tiny lbl] at (3.57,0.5) {ETL}; \node[tiny lbl] at (0.5,0.02) {blocks e$^-$}; \node[tiny lbl] at (3.6,0.02) {blocks h$^+$}; \node[tiny lbl] at (2.05,0.02) {absorber};
+\end{scope}
+\end{tikzpicture}

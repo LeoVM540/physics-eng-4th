@@ -1,0 +1,34 @@
+% Electron-beam column and the two scanning strategies
+\begin{tikzpicture}
+% beam
+\fill[elecc!22] (0,5.35) -- (-0.32,4.05) -- (-0.32,3.75) -- (0,2.75) -- (-0.36,1.65) -- (-0.30,1.45) -- (0,0.42) -- (0.30,1.45) -- (0.36,1.65) -- (0,2.75) -- (0.32,3.75) -- (0.32,4.05) -- cycle;
+\draw[elecc, line width=0.8pt, ->] (0,5.35) -- (0,0.42);
+% gun
+\fill[black!65] (-0.10,5.75) -- (0.10,5.75) -- (0,5.38) -- cycle; \draw[line width=0.6pt] (0,5.75) -- (0,5.95);
+\fill[black!40] (-0.8,4.83) rectangle (-0.16,4.93) (0.16,4.83) rectangle (0.8,4.93);
+\newcommand{\coil}[2]{\foreach \s in {-1,1} {\draw[fill=metalc!55, line width=0.4pt] ({\s*0.72-0.2},#1) rectangle ({\s*0.72+0.2},#2); \draw[line width=0.4pt] ({\s*0.72-0.2},#1) -- ({\s*0.72+0.2},#2) ({\s*0.72-0.2},#2) -- ({\s*0.72+0.2},#1);}}
+\coil{3.70}{4.10} \coil{1.35}{1.75}
+\fill[black!55] (-0.30,2.95) rectangle (-0.22,3.25) (0.22,2.95) rectangle (0.30,3.25);
+\fill[defc!60] (-0.62,2.15) rectangle (-0.44,2.5) (0.44,2.15) rectangle (0.62,2.5);
+\fill[subsc] (-1.1,0) rectangle (1.1,0.28); \fill[resistc] (-1.1,0.28) rectangle (1.1,0.41);
+\foreach \y/\t in {5.58/{gun: W, LaB$_6$ or field emission},4.88/{anode, 10--100 kV},3.90/{magnetic lens},3.10/{beam blanker},2.33/{deflection coils},1.55/{final lens},0.34/{resist (PMMA)},0.08/{stage}}
+  \node[tiny lbl, anchor=west] at (1.18,\y) {\t};
+\draw[decorate, decoration={brace, amplitude=3pt, mirror}, line width=0.5pt] (-1.25,5.95) -- node[left=4pt, tiny lbl, rotate=90, anchor=south] {high vacuum, $10^{-6}$--$10^{-9}$ Torr} (-1.25,0);
+% scans
+\begin{scope}[shift={(5.9,3.72)}]
+  \draw[line width=0.5pt] (0,0) rectangle (1.8,1.8);
+  \foreach \i in {0,...,6} {\pgfmathsetmacro\y{1.65-0.25*\i} \draw[gray!60, line width=0.5pt] (0.08,\y) -- (1.72,\y);}
+  \foreach \y in {1.40,1.15} \draw[elecc, line width=1.6pt, line cap=butt] (0.3,\y) -- (0.8,\y);
+  \foreach \y in {0.65,0.40} \draw[elecc, line width=1.6pt, line cap=butt] (1.0,\y) -- (1.5,\y);
+  \node[lbl, anchor=south] at (0.9,1.84) {\textbf{Raster scan}};
+  \node[tiny lbl, anchor=north, align=center] at (0.9,-0.03) {visits every pixel, beam\\blanked where not needed};
+\end{scope}
+\begin{scope}[shift={(5.9,0.42)}]
+  \draw[line width=0.5pt] (0,0) rectangle (1.8,1.8);
+  \draw[elecc, line width=1.6pt] (0.3,1.5) -- (0.8,1.5) -- (0.8,1.32) -- (0.3,1.32) -- (0.3,1.14) -- (0.8,1.14);
+  \draw[elecc, line width=1.6pt] (1.0,0.70) -- (1.5,0.70) -- (1.5,0.52) -- (1.0,0.52) -- (1.0,0.34) -- (1.5,0.34);
+  \draw[gray, ->, dash pattern=on 2pt off 1.5pt, line width=0.6pt] (0.84,1.10) -- (0.98,0.76);
+  \node[lbl, anchor=south] at (0.9,1.84) {\textbf{Vector scan}};
+  \node[tiny lbl, anchor=north] at (0.9,-0.03) {jumps from shape to shape};
+\end{scope}
+\end{tikzpicture}

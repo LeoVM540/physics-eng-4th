@@ -1,0 +1,314 @@
+\section{The same principle in five devices}
+\label{sec:devices}
+Now we use the picture of \cref{fig:master} five times. Each device changes \textbf{one single thing} with respect to the previous one, and we always read it in the
+same order: contacts, states, window.
+
+\begin{figure}[H]\centering\input{figures/tikz/roadmap}
+\caption{The path. In purple, the principles that carry most of the weight in each device.}\label{fig:roadmap}\end{figure}
+
+% ================================================================================================
+\subsection{The diode: two different contacts}
+\label{sec:diode}
+\textbf{What is new:} nothing but the contacts. Take a semiconductor and two metals, without gate and without light. If the two contacts are equal, the
+device is symmetric and the current is the same in both directions. If they are different, one direction works and the other does not \slide{WHY 31--32}. All the
+behaviour comes from \Ptag{5}.
+
+\paragraph{One contact first.} Put a metal on an n-type semiconductor. What matters is who had the higher $\mu$ before touching (\cref{fig:schottky}):
+\begin{itemize}
+ \item $\phi_m>\phi_s$: the electrons of the semiconductor were higher, so they go to the metal (\Ptag{3}). They leave behind a layer without electrons
+       (\emph{depletion}), the bands bend up and a barrier $\phi_B=\phi_m-\chi$ stands at the door. The contact \textbf{rectifies}: the voltage lowers the
+       hill seen from the semiconductor, but not the wall seen from the metal.
+ \item $\phi_m<\phi_s$: the electrons go the other way and pile up at the interface (\emph{accumulation}). There is no barrier: an \textbf{ohmic} contact for
+       electrons.
+\end{itemize}
+
+\begin{figure}[H]\centering\input{figures/tikz/schottky}
+\caption{Metal on an n-type semiconductor \slide{CH}. The metal decides whether the door is a wall or an open door for the electrons. For a p-type semiconductor and
+holes, everything is the other way round.}\label{fig:schottky}\end{figure}
+
+\paragraph{Now two contacts.} On the left a metal with high work function, whose $\mu$ is next to $E_V$: a door for holes. On the right one with low work
+function, next to $E_C$: a door for electrons (\cref{fig:diode}).
+
+\begin{figure}[!htb]\centering\input{figures/tikz/diode}
+\caption{The diode \slide{SOL 16--20}. \textbf{a.} Flat $\mu$: no net current, even though the bands are tilted (there is a field!). \textbf{b.} Each contact offers the
+carrier it is good at; both enter and recombine inside. \textbf{c.} The window is open too, but the electrons are at the hole door and the holes at the
+electron door.}\label{fig:diode}\end{figure}
+
+\paragraph{The diode equation in three lines} \slide{SOL 16--22}. In equilibrium, heat creates some pairs (current $j_0$) and the same number recombine ($j_\mathrm{rec}$):
+they cancel. A forward voltage lowers the barrier by $qV$. By Boltzmann, the probability of climbing a barrier $\varepsilon_B$ goes as $e^{-\varepsilon_B/kT}$, so
+the recombination grows by $e^{qV/kT}$ while $j_0$ does not change:
+\begin{equation}
+ j_\mathrm{rec}(V)=j_0\,e^{qV/kT}\quad\Rightarrow\quad \boxed{\;j=j_\mathrm{rec}-j_0=j_0\left(e^{qV/nkT}-1\right)\;} \label{eq:diode}
+\end{equation}
+$n$ is the ideality factor (1 in the ideal case; it grows when there is recombination through defects\extra). In reverse the exponential dies and only $-j_0$ is left.
+The famous exponential of the diode is just the tail of the Fermi function (\Ptag{2}) looking over a barrier.
+
+\readdevice{$\mu_1$ next to $E_V$ (holes), $\mu_2$ next to $E_C$ (electrons). They are different on purpose.}
+{two bands and a gap; almost empty of carriers, which have to be injected.}
+{the battery opens it in both directions, but it is only useful in the one where each contact offers its own carrier.}
+{exponential in forward, only $j_0$ in reverse. It rectifies because of the \emph{contacts}, not because of the field.}
+
+\begin{numbers}[: how steep is a diode?]
+Each \SI{59.5}{mV} multiplies the current by 10 (at \SI{300}{K}, $n=1$). From 0.4 to \SI{0.6}{V} it grows $e^{0.2/0.02585}\approx2300$ times.
+\end{numbers}
+
+\noindent\textbf{Made with:} metals by thermal or e-beam evaporation and lift-off (\cref{sec:pvd,tab:etchlift}); a \SI{1}{nm} interlayer by ALD if the barrier is
+pinned.
+
+% ================================================================================================
+\subsection{The solar cell: light opens the window}
+\label{sec:solar}
+\textbf{What is new:} we keep the two different contacts of the diode and remove the battery. Now the light does the work, and it does it \emph{from inside}.
+
+\paragraph{What light does.} A photon with $h\nu>E_g$ takes an electron from the valence band to the conduction band. There are now more electrons above and more holes
+below than in equilibrium, and a single $\mu$ cannot describe both. Each band gets its own: the \textbf{quasi-Fermi levels} $E_{Fn}$ (electrons) and $E_{Fp}$ (holes)
+\slide{SOL 6}. It is \Ptag{2} applied twice: $E_{Fn}$ rises towards $E_C$ and $E_{Fp}$ sinks towards $E_V$. The light has made the disagreement that the battery used to
+make.
+
+\begin{defbox}[: solar cell \slide{SI 1, SOL 1, 4}]
+\textbf{Absorber + two selective contacts.} Three steps: (1) a photon creates an electron high up and a hole low down; (2) a \textbf{driving force}, the slope of $E_{Fn}$ and
+$E_{Fp}$, takes them to the contacts; (3) each contact accepts \textbf{only one carrier}. The hole contact (HTL) also blocks electrons, and the electron contact (ETL)
+also blocks holes.
+\end{defbox}
+
+\begin{figure}[H]\centering\input{figures/tikz/selectivity}
+\caption{Three ways to make a contact selective \slide{SOL 9--13}: different doping, different work function, or different gap. They can be combined. All of them do the
+same: an open door for one carrier and a wall for the other (\Ptag{5}).}\label{fig:selectivity}\end{figure}
+
+\paragraph{The two questions of the slides} \slide{SOL 5--7}. The answers are in \cref{fig:solar}.
+\begin{itemize}
+ \item \emph{Why do electrons flow at $V=0$?} With the contacts short-circuited $\mu_1=\mu_2$, so from outside there is no window. But inside there are two populations.
+       $E_{Fn}$ has to end at the $\mu$ of the cathode and $E_{Fp}$ at the $\mu$ of the anode, so \textbf{both have a slope}. That is \cref{eq:local} twice: electrons go
+       down to the ETL and holes go to the HTL. The current is $J_{sc}$.
+ \item \emph{Where does the voltage come from?} With the circuit open there is no way out, so there is no current and the slopes disappear. Each contact takes the
+       level of the carrier it accepts:
+\end{itemize}
+\begin{equation}
+ qV_{oc}=E_{Fn}-E_{Fp}. \label{eq:voc}
+\end{equation}
+
+\begin{figure}[H]\centering\input{figures/tikz/solarcell}
+\caption{The same illuminated cell in its two extremes. \textbf{Left}: contacts level, quasi-Fermi levels with slope, all the current leaves. \textbf{Right}: quasi-Fermi levels
+flat, contacts separated by $qV_{oc}$, and everything that light creates recombines. The cell works in between, where there are both current and voltage.}
+\label{fig:solar}\end{figure}
+
+\paragraph{The curve.} It is that of the diode, shifted down by the light \slide{SI 2--3, SOL 21}:
+\begin{gather}
+ J=J_0\left(e^{qV/nkT}-1\right)-J_{ph},\qquad V_{oc}=\frac{nkT}{q}\ln\!\left(\frac{J_{ph}}{J_0}+1\right)\ \text{(added: solve } J=0), \label{eq:solar}\\
+ \mathrm{FF}=\frac{P_\mathrm{max}}{V_{oc}\,J_{sc}},\qquad \eta=\frac{P_\mathrm{max}}{P_\mathrm{light}}=\frac{V_{oc}\,J_{sc}\,\mathrm{FF}}{\SI{100}{mW/cm^2}}. \label{eq:eta}
+\end{gather}
+$J_{ph}$: photocurrent; $J_0$: how much recombines in the dark; FF: how square the curve is. Series resistance and leakage make it less square: they are read from the slopes
+$R_{oc}=dV/dJ|_{oc}$ and $R_{sc}=dV/dJ|_{sc}$. All recombination (states in the gap, bare interfaces, a contact that lets both carriers in) enters through $J_0$ and lowers $V_{oc}$.
+
+\begin{figure}[H]\centering\includegraphics{plots/solar_jv.pdf}
+\caption{Left: curve of a silicon cell without any doping, only with MoO$_3$ and LiF contacts, computed with one diode from its published values (Bullock \emph{et al.},
+Nature Energy 1, 15031 (2016)) \slide{SOL 26}. Right: what a \emph{contact} does. The same a-Si:H cell without and with MoO$_3$ as hole contact \slide{SOL 28}: the current hardly
+changes, because light is the same, but the \textbf{voltage doubles}. The efficiency goes from 2.35 to 6.98\,\%.}\label{fig:jv}\end{figure}
+
+\begin{pitfall}[: ``the field of the p--n junction separates the charges'']
+It is the usual explanation, and the chapter takes it apart: in a wafer of 200--\SI{300}{\micro m} the field region is some tens of nm, so most pairs are born where there is no field.
+There are excellent cells without a p--n junction \slide{SOL 14, CH 2}. The field is \emph{one way} to make selective contacts. What is needed is that the two contacts be different:
+with two equal ones there is no preferred direction, and with only one selective contact you get half the current, even in an ideal absorber \slide{CH 9}.
+\end{pitfall}
+
+\begin{figure}[H]\centering\input{figures/tikz/cells}
+\caption{Real contacts, to scale (eV below vacuum). In the first cell the oxide is n-type and yet it is the \emph{hole} contact: its conduction band is so low that its electrons
+fall into the holes of the silicon. Taking out a hole and putting in an electron are the same thing.}\label{fig:cells}\end{figure}
+
+\begin{table}[!htb]\centering\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\slide{SOL} & Absorber & Hole contact & Electron contact & What makes it selective\\\midrule
+25 & c-Si & p-type Si & n-type Si & doping. The best studied, not the only one\\
+26 & c-Si & MoO$_3$ & LiF/Al & work function. $V_{oc}=\SI{716}{mV}$, $\eta=19.4\,\%$\\
+27 & a-Si:H & p layer (wider gap) & n layer & doping + gap\\
+28 & a-Si:H & MoO$_3$ & LiF/Al & work function. $2.35\to6.98\,\%$\\
+29 & c-Si & p-type a-Si:H & n-type a-Si:H & doping + gap + an interface without defects (HIT): \textbf{the best so far}\\
+30 & \ce{CH3NH3PbI3} & spiro-OMeTAD & CdSe dots or TiO$_2$ & gap (offsets)\\
+31--32 & PbS dots & MoO$_3$, or \emph{missing} & TiO$_2$ & without the hole contact it loses efficiency\\
+33 & CIGS (\SI{1.2}{eV}) & MoSe$_2$/Mo & CdS/ZnO (\SI{2.4}{eV}) & gap\\
+34 & Cu$_2$O & Au (no HTL) & ZnO & only one good contact: room to improve\\\bottomrule
+\end{tabularx}
+\caption{The examples of the slides, read as ``absorber + two contacts''. When the contacts are good, the metal on top no longer matters \slide{SOL 14}.}\label{tab:cells}
+\end{table}
+
+\readdevice{different on purpose, as in the diode: one only for holes (HTL), one only for electrons (ETL).}
+{the two bands of the absorber. Here we do want a gap: it decides which photons are absorbed.}
+{light opens it from inside by splitting $\mu$ into $E_{Fn}$ and $E_{Fp}$. The load decides how much of it is spent as slope (current) and how much is left as difference between
+contacts (voltage).}
+{at $V=0$ all slope: $J_{sc}$. At $V_{oc}$ all difference: no current. Power is in the middle.}
+
+\begin{numbers}[: the dopant-free silicon cell \slide{SOL 26}]
+$J_{sc}=\SI{37.07}{mA/cm^2}$, $V_{oc}=\SI{0.7164}{V}$, $\mathrm{FF}=73.15\,\%$. Then $P_\mathrm{max}=37.07\times0.7164\times0.7315=\SI{19.4}{mW/cm^2}$ of the 100 that arrive:
+$\eta=19.4\,\%$. From \cref{eq:solar} with $n=1$ at \SI{25}{\celsius}, $J_0=J_{ph}\,e^{-qV_{oc}/kT}=\SI{2.9e-11}{mA/cm^2}$. If recombination were 10 times higher, the cell would lose
+\SI{59}{mV}: the same number as in \cref{eq:np}, seen from outside.
+\end{numbers}
+
+\noindent\textbf{Made with:} a-Si:H and SiN by PECVD; MoO$_3$ and LiF by thermal evaporation; TiO$_x$ and AlO$_x$ by ALD; transparent electrodes (ITO, ZnO) by sputtering
+(\cref{sec:cvd,sec:pvd}). The cross-section in \cref{fig:fib} was cut with a FIB.
+
+% ================================================================================================
+\subsection{The transistor: the gate moves the states}
+\label{sec:tft}
+\textbf{What is new:} until now the states stayed still, and we played with the contacts and the light. Now we do the opposite. The two contacts (source and drain) are equal and
+let electrons through easily. A third electrode, the \textbf{gate}, touches nothing: there is an insulator in between. It only moves the states of the channel up and
+down. Thin-film transistors (TFT) and MOSFETs work the same way \slide{TFT 8, 20--34}.
+
+\begin{figure}[!htb]\centering\input{figures/tikz/tft}
+\caption{Thin-film transistor, n-channel, $\mu_1$ at the source \slide{TFT 8, 23--34}. The four cases are those of \cref{fig:window}, now under our control: $V_G$ decides \emph{whether there are
+states}, $V_D$ decides \emph{whether there is a difference}.}\label{fig:tft}\end{figure}
+
+\paragraph{The gate} \slide{TFT 23--26}. A positive gate lowers the energy of the electrons in the channel: the usual rule, the $+$ side goes down. The whole density of states
+slides down (\Ptag{1}). While its lower edge is above $\mu_1$, there is nothing to fill: transistor \textbf{off}. The voltage that brings the edge down to $\mu_1$ is the \textbf{threshold}
+$V_\mathrm{Th}$. Beyond it the source fills the channel (\Ptag{2}), and the insulator, which is a capacitor of capacitance $C_i$ per unit area, sets how much:
+$Q=C_i(V_G-V_\mathrm{Th})$.
+
+\paragraph{The drain} \slide{TFT 26--42}. $V_D$ lowers $\mu_2$ and opens the window (\Ptag{4}). At first, more $V_D$ means more states in the window: \textbf{linear} region. When $\mu_2$ goes below the
+edge of the band there are no more states to add, however much the window grows: \textbf{saturation}. In the channel this happens first at the drain end, which is left without
+carriers: the \textbf{pinch-off} point, at $V_D=V_G-V_\mathrm{Th}$ (\cref{fig:channel}).
+\begin{equation}
+ I_D=\frac{W}{L}\,\mu\,C_i\left[(V_G-V_\mathrm{Th})V_D-\frac{V_D^2}{2}\right]\ \text{(linear)},\qquad
+ I_D=\frac{W}{2L}\,\mu\,C_i\,(V_G-V_\mathrm{Th})^2\ \text{(saturation)}. \label{eq:tft}
+\end{equation}
+$W,L$: width and length of the channel; here $\mu$ is the \emph{mobility}. \textbf{Where it comes from}\extra: at a point where the channel is at $V(x)$, the charge is
+$C_i(V_G-V_\mathrm{Th}-V)$, and \cref{eq:local} says $I_D=W\mu\,C_i(V_G-V_\mathrm{Th}-V)\,dV/dx$. Integrate from $x=0$ to $L$, with $V$ from 0 to $V_D$: that is the
+linear formula. Put $V_D=V_G-V_\mathrm{Th}$ and you get the other one.
+
+\begin{figure}[H]\centering\includegraphics{plots/tft_channel.pdf}
+\caption{The channel from source to drain, computed from \cref{eq:tft} \slide{TFT 35--42}. The red thickness is the filled part of the band. In saturation it is used up at the pinch-off point, and
+beyond it the extra voltage falls in an empty region that adds no carriers.}\label{fig:channel}\end{figure}
+
+\paragraph{The transfer curve is a photograph of $g(E)$} \slide{TFT 44--47, 88}. In \cref{fig:tftcurves}, right, the gate slides the density of states past $\mu_1$ and the current tells what it finds. With clean edges, each \SI{60}{mV} of gate give a factor 10 (the
+\SI{59.5}{mV} of \Ptag{2} again). With tails, as in \cref{eq:gdis}, the first electrons fall into traps and do not move: here \SI{507}{mV} are needed per decade. For the same reason
+the current of these materials \textbf{rises with temperature} (300--\SI{390}{K} in \slide{TFT 50}): heat takes electrons out of the traps.
+
+\begin{figure}[!htb]\centering\includegraphics{plots/tft_curves.pdf}
+\caption{What is measured. Left, \textbf{output} curves: $V_D$ opens the window until there are no more states ($W/L=10$, $\mu=\SI{0.5}{cm^2/Vs}$, $C_i=\SI{20}{nF/cm^2}$,
+$V_\mathrm{Th}=\SI{2}{V}$). Right, \textbf{transfer} curves in logarithmic scale for two materials: with many tail states, the transistor switches on slowly.}\label{fig:tftcurves}\end{figure}
+
+\paragraph{How to get the mobility} \slide{TFT 13--16}. From the slope of the transfer curve in the linear region; or, in saturation, from the line that $\sqrt{I_D}$
+draws against $V_G$, which also gives $V_\mathrm{Th}$ where it crosses the axis:
+\begin{equation}
+ \mu_\mathrm{lin}=\frac{L}{W C_i V_D}\,\frac{\partial I_D}{\partial V_G},\qquad \mu_\mathrm{sat}=\frac{2L}{W C_i}\left(\frac{\partial\sqrt{I_D}}{\partial V_G}\right)^{\!2}. \label{eq:mobility}
+\end{equation}
+Typical values: a-Si:H 0.5--\SI{1}{cm^2/Vs}, good pentacene 1--5 \slide{TFT 59--64}.
+
+\paragraph{Everything happens at the surface} \slide{TFT 66--73}. The gate only fills the first nanometres on the insulator, so that surface rules. Covering it with a self-assembled monolayer (SAM: HMDS or OTS on
+SiO$_2$) makes the organic molecules grow better ordered: in one example \slide{TFT 68} the mobility rises from $10^{-4}$ to \SI{e-2}{cm^2/Vs}, and \cref{fig:pentacene} shows the same order in pentacene. A SAM of \SI{2.5}{nm} can even be the whole
+insulator: a larger $C_i$, and the transistor works below \SI{3}{V}.
+
+\begin{figure}[H]\centering
+\scalephoto{0.27\linewidth}{pentacene-sio2}{0.17}{1 \textmu m}{Pentacene on bare SiO$_2$: small grains, many boundaries}\hspace{0.08\linewidth}
+\scalephoto{0.27\linewidth}{pentacene-sam}{0.17}{1 \textmu m}{Pentacene on SiO$_2$ + SAM: large grains}
+\caption{The same molecule on two surfaces, by AFM \slide{TFT 73}. Each grain boundary is a place with states in the gap: a trap in the way.}\label{fig:pentacene}\end{figure}
+
+\noindent\textbf{p-channel:} the same upside down \slide{TFT 43}. A negative gate raises the states until the valence band meets $\mu$, and holes carry the current. For that the contacts must have high
+work function (\Ptag{5}). Most organic semiconductors work this way.
+
+\readdevice{equal and ohmic: both talk to the same band. The device is symmetric; which one is the source depends on the voltage.}
+{the band of the channel. The gate brings it down to $\mu_1$, and $C_i$ counts how many electrons enter.}
+{$V_D$ opens it. It stops being useful when $\mu_2$ goes below the edge of the band.}
+{$V_G$ decides how much current there can be, and $V_D$ whether it flows. That is a switch, and also an amplifier.}
+
+\begin{numbers}[: the transistor of \cref{fig:tftcurves}]
+At $V_G=\SI{20}{V}$: $n=C_i(V_G-V_\mathrm{Th})/q=\SI{2.3e12}{cm^{-2}}$, and in saturation (from $V_D=\SI{18}{V}$)
+$I_D=\frac{10}{2}\times0.5\times2\times10^{-8}\times18^2=\SI{16.2}{\micro A}$. At $V_G=\SI{12}{V}$ only \SI{5.0}{\micro A}.
+\end{numbers}
+
+\noindent\textbf{Made with:} a-Si:H and the SiN insulator by PECVD on glass; metals by sputtering; pentacene by thermal evaporation; each layer shaped by optical lithography. This is the back of every
+flat screen \slide{TFT 2--12}.
+
+% ================================================================================================
+\subsection{The single-electron transistor: states you can count}
+\label{sec:set}
+\textbf{What is new:} it is the same transistor, but the channel is a nanoparticle (the \emph{island}), separated from source and drain by two very thin insulators that electrons cross by tunnelling. A normal
+transistor moves 1000--\num{10000} electrons each time it switches; this one moves them \textbf{one by one} \slide{TFT 75--81}.
+
+\paragraph{Why one by one?} Remember what $\mu$ is: \emph{the cost of adding one more electron} (\Ptag{2}). In a large piece of material that cost does not change if you add one. In a tiny one it does, because the electron
+already inside repels the next. That cost is the \textbf{charging energy}, that of a small capacitor:
+\begin{equation}
+ C=4\pi\varepsilon_0 r,\qquad \boxed{\;U=\frac{e^2}{2C}=\frac{e^2}{4\pi\varepsilon_0\,d}=\frac{\SI{1.44}{eV.nm}}{d}\;} \label{eq:charging}
+\end{equation}
+for a sphere of radius $r$ and diameter $d=2r$. It moves the first empty state up, away from the $\mu$ of the contacts. There is a hole in the density of states exactly at the window, and that is why
+there is no current: \textbf{Coulomb blockade}.
+
+\begin{figure}[H]\centering\input{figures/tikz/set}
+\caption{Single-electron transistor \slide{TFT 79--81}. \textbf{Blocked}: the next state is $e^2/2C$ above $\mu$. \textbf{Gate}: with $V_G=e/2C$ the state comes down to the window and the electrons
+pass one at a time: one enters, and until it leaves no other can come in. \textbf{Large $V_{DS}$}: the window reaches the state without help from the gate. That is not the normal use, because then the gate does not
+control anything.}\label{fig:set}\end{figure}
+
+It only works if heat cannot pay that price:
+\begin{equation}
+ kT\ll\frac{e^2}{2C}. \label{eq:setcond}
+\end{equation}
+At room temperature this means islands smaller than about \SI{20}{nm} \slide{TFT 78}. Larger ones need cooling.
+
+\begin{numbers}[: how small? \slide{TFT 78}]
+For $d=\SI{10}{nm}$, $U=1.44/10=\SI{0.144}{eV}=\SI{2.3e-20}{J}$, which is 5.6 times $kT$ at \SI{300}{K}. For $d=\SI{20}{nm}$, \SI{72}{meV}: 2.8 times $kT$, the practical limit. For \SI{3}{nm}, \SI{480}{meV}: it works at room
+temperature without trouble.
+\end{numbers}
+
+\begin{figure}[!htb]\centering\includegraphics{plots/set_curves.pdf}
+\caption{Left: the price of one electron against the size of the island. Centre: the current rises and falls as the gate passes the states one by one past the window, a peak every $e/C_G$. At \SI{300}{K} the
+\SI{60}{nm} island notices nothing, and the \SI{3}{nm} one switches off completely. Right: with $V_{DS}$ the current goes up in \textbf{steps}, one for each new state that enters the window \slide{TFT 83}. Computed with the
+orthodox theory of the SET\extra.}\label{fig:setcurves}\end{figure}
+
+\readdevice{equal, and weakly linked to the island through two tunnel barriers. If the link were good, the electron would spread out and could not be counted.}
+{so few that they are separate levels (the 0D case of \cref{fig:dosdim}), with an additional gap due to the repulsion between electrons.}
+{$V_{DS}$ opens a small one. The gate places, or not, one level inside.}
+{it switches on and off periodically with $V_G$, with one more electron in the island in each period. The staircase is the density of states read with a ruler.}
+
+\noindent\textbf{Made with:} the finest lithography there is. In one example \slide{TFT 84}, gold wires less than \SI{200}{nm} wide are drawn with \textbf{EBL} on SiO$_2$, and then a strong current breaks them
+(electromigration) and leaves a gap where one molecule fits. The \SI{5}{nm} nanoimprinted gap of \cref{fig:nil} looks for the same.
+
+% ================================================================================================
+\subsection{Graphene: states at every energy}
+\label{sec:graphene}
+\textbf{What is new:} the opposite extreme. In the SET there was a hole in the density of states; in graphene there is \textbf{no gap}. The two bands touch at one point, the \textbf{Dirac point}, and
+around it the energy is a cone\extra:
+\begin{equation}
+ E=\pm\hbar v_F|k|,\qquad g(E)=\frac{2|E|}{\pi(\hbar v_F)^2},\qquad v_F\approx\SI{e6}{m/s}. \label{eq:graphene}
+\end{equation}
+
+\begin{figure}[!htb]\centering
+\begin{minipage}[c]{0.56\linewidth}\centering\resizebox{\linewidth}{!}{\input{figures/tikz/graphene}}\end{minipage}\hfill
+\begin{minipage}[c]{0.42\linewidth}\centering\includegraphics[width=\linewidth]{plots/graphene_transfer.pdf}\end{minipage}
+\caption{Left: the gate moves the cone with respect to $\mu$ (in green, the window). Right: the current that results, computed for a device like that of \slide{TFT 82}. It has a V shape: electrons on the right, holes
+on the left, and a minimum that is not zero.}\label{fig:graphene}\end{figure}
+
+\noindent The gate does the same as in the TFT (\cref{fig:graphene}, left), but there are always states in the window. With $V_G$ above the Dirac point, electrons carry the current; below it, holes; and exactly at the point there are few states but
+the current never reaches zero (charged impurities and heat always leave some carriers\extra). It is an excellent conductor and a \textbf{bad switch}.
+
+\readdevice{equal. Any metal works more or less well: there is always a band next to $\mu$, for electrons and for holes.}
+{at all energies, growing on both sides of a point.}
+{$V_D$ opens it, and it is never empty: the gate can only choose \emph{how many} states there are and of which type.}
+{V-shaped and symmetric. On/off is only 5.8; a good transistor reaches $10^6$\extra.}
+
+\begin{numbers}[: the curve of \cref{fig:graphene}\extra]
+\SI{300}{nm} of SiO$_2$ give $C_G=\SI{1.15e-8}{F/cm^2}$. At \SI{40}{V} from the Dirac point, $n=C_GV/q=\SI{2.9e12}{cm^{-2}}$, $\mu$ is \SI{0.20}{eV} inside the
+cone and the current has gone from 2.4 to \SI{14}{\micro A}.
+\end{numbers}
+
+\noindent\textbf{Made with:} CVD on copper and transfer to the wafer\extra. To open a gap you can cut it into ribbons: if they are narrow enough, the 1D confinement of \cref{fig:dosdim} separates the bands\extra. Ribbons below
+\SI{20}{nm} have been printed with nanoimprinted graphite stamps \slide{NIL 11}.
+
+% ================================================================================================
+\subsection{One principle, five devices}
+\label{sec:closing}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{3.35cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Device & 1. Contacts & 2. States & 3. Opened by & What you see\\\midrule
+Diode & different: holes / electrons & two bands, empty & battery & exponential in one direction\\
+Solar cell & different and selective & two bands, filled by light & \textbf{light}: $\mu\to E_{Fn},E_{Fp}$ & a diode moved down: power\\
+TFT, MOSFET & equal, ohmic & one band, \textbf{moved by the gate} & battery ($V_D$) & switch; linear and saturation\\
+SET & equal, weak (tunnel) & \textbf{separate levels}, moved by the gate & battery ($V_{DS}$), small & peaks and steps, one by one\\
+Graphene & equal & \textbf{no gap}, moved by the gate & battery ($V_D$) & V shape, never off\\\bottomrule
+\end{tabularx}
+\caption{The thread in one table. In bold, what makes each device special.}\label{tab:closing}
+\end{table}
+
+\begin{keybox}[: how to explain any device in the exam]
+``There are contacts with $\mu_1$ and $\mu_2$. Between them there are these states. The battery (or the light) separates the levels, the gate moves the states, and current flows
+\textbf{only through the states that stay in the window, if each contact accepts that carrier}.'' Change the nouns and you have the diode, the cell, the transistor, the SET and graphene.
+\end{keybox}

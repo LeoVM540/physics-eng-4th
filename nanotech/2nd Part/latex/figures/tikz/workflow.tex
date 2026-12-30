@@ -1,0 +1,29 @@
+% Direct etch against lift-off: same mask, same positive resist, opposite pattern
+\begin{tikzpicture}
+\def\pw{2.72}
+\newcommand{\base}{\fill[subsc] (0,0) rectangle (\pw,-0.40);}
+\newcommand{\outside}[3]{\fill[#1] (0,#2) rectangle (0.55,#3) (1.05,#2) rectangle (1.67,#3) (2.17,#2) rectangle (\pw,#3);}
+\newcommand{\inside}[3]{\fill[#1] (0.55,#2) rectangle (1.05,#3) (1.67,#2) rectangle (2.17,#3);}
+\newcommand{\all}[3]{\fill[#1] (0,#2) rectangle (\pw,#3);}
+\newcommand{\light}{%
+  \fill[defc!12] (0,1.12) rectangle (\pw,1.26);
+  \fill[maskc] (0,1.04) rectangle (0.55,1.12) (1.05,1.04) rectangle (1.67,1.12) (2.17,1.04) rectangle (\pw,1.12);
+  \foreach \x in {0.68,0.92,1.80,2.04} \draw[ray] (\x,1.75) -- (\x,0.66);}
+% ---- row 1: direct etch
+\begin{scope}[shift={(0,0)}]   \base \all{filmc}{0}{0.22} \all{resistc}{0.22}{0.60} \node[tiny lbl] at (1.36,0.41) {resist}; \node[white, font=\tiny, inner sep=0pt] at (1.36,0.11) {film}; \node[tiny lbl] at (1.36,-0.2) {substrate}; \end{scope}
+\begin{scope}[shift={(3.2,0)}] \base \all{filmc}{0}{0.22} \outside{resistc}{0.22}{0.60} \inside{resistc!40}{0.22}{0.60} \light \node[tiny lbl, anchor=west] at (1.02,1.52) {UV}; \end{scope}
+\begin{scope}[shift={(6.4,0)}] \base \all{filmc}{0}{0.22} \outside{resistc}{0.22}{0.60} \end{scope}
+\begin{scope}[shift={(9.6,0)}] \base \outside{filmc}{0}{0.22} \outside{resistc}{0.22}{0.54} \foreach \x in {0.8,1.92} \draw[->, elecc, line width=0.8pt] (\x,1.05) -- (\x,0.12); \node[tiny lbl, elecc] at (1.36,1.0) {ions}; \end{scope}
+\begin{scope}[shift={(12.8,0)}]\base \outside{filmc}{0}{0.22} \end{scope}
+% ---- row 2: lift-off
+\begin{scope}[shift={(0,-3.05)}]   \base \all{resistc}{0}{0.40} \end{scope}
+\begin{scope}[shift={(3.2,-3.05)}] \base \outside{resistc}{0}{0.40} \inside{resistc!40}{0}{0.40} \begin{scope}[yshift=-0.18cm]\light\end{scope} \node[tiny lbl, anchor=east] at (0.52,1.32) {mask}; \end{scope}
+\begin{scope}[shift={(6.4,-3.05)}] \base \outside{resistc}{0}{0.40} \end{scope}
+\begin{scope}[shift={(9.6,-3.05)}] \base \outside{resistc}{0}{0.40} \outside{metalc}{0.40}{0.56} \inside{metalc}{0}{0.16} \foreach \x in {0.27,0.8,1.36,1.92,2.44} \draw[->, metalc!70!black, line width=0.8pt] (\x,1.1) -- (\x,0.64); \end{scope}
+\begin{scope}[shift={(12.8,-3.05)}]\base \inside{metalc}{0}{0.16} \end{scope}
+% ---- labels
+\foreach \i/\a/\b in {0/1. Coat + soft bake/1. Coat + soft bake,1/2. Expose/2. Expose,2/3. Develop/3. Develop,3/4. Etch the film/4. Deposit the film,4/5. Strip the resist/5. Lift the resist off}
+  {\node[lbl] at ({3.2*\i+1.36},-0.62) {\a}; \node[lbl] at ({3.2*\i+1.36},-3.67) {\b};}
+\node[rotate=90, font=\footnotesize\bfseries] at (-0.32,0.1) {Direct etch};
+\node[rotate=90, font=\footnotesize\bfseries] at (-0.32,-2.95) {Lift-off};
+\end{tikzpicture}

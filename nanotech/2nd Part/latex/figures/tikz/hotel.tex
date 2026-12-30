@@ -1,0 +1,20 @@
+% Exact analogy for fermions: two hotels (contacts) joined by walkways (states of the channel)
+\begin{tikzpicture}
+\def\fh{0.46}
+\newcommand{\hotel}[2]{\begin{scope}[shift={(#1,0)}]
+  \fill[black!4] (0,0) rectangle (2.5,{8*\fh}); \fill[black!14] (0,0) rectangle (2.5,{#2*\fh});
+  \foreach \f in {1,...,7} \draw[black!25, line width=0.4pt] (0,{\f*\fh}) -- (2.5,{\f*\fh});
+  \foreach \f in {1,...,8} \foreach \r in {0,...,4} {\ifnum\f>#2 \draw[black!35, line width=0.4pt] ({0.25+0.5*\r},{(\f-0.5)*\fh}) circle (0.10); \else \fill[elecc] ({0.25+0.5*\r},{(\f-0.5)*\fh}) circle (0.10); \fi}
+  \draw[line width=0.7pt] (0,0) rectangle (2.5,{8*\fh}); \end{scope}}
+\hotel{0}{6} \hotel{5.7}{3}
+\foreach \f/\c in {2/elecc!18,4/windc!45,5/windc!45,8/white} {\fill[\c] (2.5,{(\f-0.88)*\fh}) rectangle (5.7,{(\f-0.12)*\fh}); \draw[dosc, line width=0.9pt] (2.5,{(\f-0.88)*\fh}) -- (5.7,{(\f-0.88)*\fh}) (2.5,{(\f-0.12)*\fh}) -- (5.7,{(\f-0.12)*\fh});}
+\foreach \f in {4,5} {\foreach \x in {3.0,4.3} {\fill[elecc] (\x,{(\f-0.5)*\fh}) circle (0.10); \draw[flow] ({\x+0.18},{(\f-0.5)*\fh}) -- ({\x+0.75},{(\f-0.5)*\fh});}}
+\foreach \x in {3.0,3.7,4.4,5.1} \fill[elecc] (\x,{1.5*\fh}) circle (0.10);
+\draw[line width=1.3pt] (-0.35,{6*\fh}) -- (2.5,{6*\fh}); \node[lbl, anchor=east] at (-0.38,{6*\fh}) {$\mu_1$};
+\draw[line width=1.3pt] (5.7,{3*\fh}) -- (8.45,{3*\fh}); \node[lbl, anchor=west] at (8.45,{3*\fh}) {$\mu_2$};
+\node[lbl] at (1.25,{8*\fh+0.22}) {\textbf{hotel 1 = contact 1}}; \node[lbl] at (6.95,{8*\fh+0.22}) {\textbf{hotel 2 = contact 2}}; \node[lbl, dosc!80!black] at (4.1,{6.45*\fh}) {walkways = states};
+\node[lbl, anchor=west, align=left] at (9.15,{7.5*\fh}) {\textbf{both empty}: nobody there to cross};
+\node[lbl, anchor=west, align=left, windc!55!black] at (9.15,{4.55*\fh}) {\textbf{full on the left, free on the right}:\\guests cross, and only on these floors};
+\node[lbl, anchor=west, align=left] at (9.15,{1.5*\fh}) {\textbf{both full}: no free room to move into\\(Pauli)};
+\draw[->, line width=0.8pt, recc] (6.95,-0.08) -- (6.95,-0.42) -- (1.25,-0.42) -- (1.25,-0.08); \node[lbl, fill=white, text=recc] at (4.1,-0.42) {the battery walks them back};
+\end{tikzpicture}

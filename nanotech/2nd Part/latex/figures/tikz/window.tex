@@ -1,0 +1,11 @@
+% States and a difference in mu: only the last case carries current
+\begin{tikzpicture}[xscale=0.97]
+\newcommand{\wincase}[4]{% mu1, mu2, energy of the states (centre), title
+  \electrode{0}{#1}{0.8}{1.45} \electrode{2.35}{#2}{0.8}{1.45} \node[lbl] at (1.57,3.75) {#4};
+  \draw[guide] (0.8,#1) -- (2.35,#1) (0.8,#2) -- (2.35,#2); \node[lbl, anchor=east] at (0,#1) {$\mu_1$}; \node[lbl, anchor=west] at (3.15,#2) {$\mu_2$};}
+\newcommand{\blob}[2]{\path[fill=#2] (1.2,{#1-0.42}) -- plot[domain=-0.42:0.42, samples=25, variable=\y] ({1.2+0.8*exp(-((\y)*(\y))/0.045)},{#1+\y}) -- cycle; \draw[dos] plot[domain=-0.42:0.42, samples=40, variable=\y] ({1.2+0.8*exp(-((\y)*(\y))/0.045)},{#1+\y}); \draw[gray, line width=0.5pt] (1.2,0.35) -- (1.2,3.4);}
+\begin{scope} \fill[windc!16] (0.8,1.45) rectangle (2.35,2.35); \wincase{2.35}{1.45}{2.85}{\textbf{States too high}} \blob{2.88}{white} \node[tiny lbl, align=center, anchor=north] at (1.57,-0.1) {battery, but the states\\are empty: $I=0$}; \end{scope}
+\begin{scope}[shift={(4.15,0)}] \fill[windc!16] (0.8,1.45) rectangle (2.35,2.35); \wincase{2.35}{1.45}{0.9}{\textbf{States too low}} \blob{0.92}{elecc!30} \node[tiny lbl, align=center, anchor=north] at (1.57,-0.1) {battery, but the states\\are full: $I=0$}; \end{scope}
+\begin{scope}[shift={(8.3,0)}] \wincase{1.9}{1.9}{1.9}{\textbf{No difference in $\mu$}} \fill[elecc!30] (1.2,1.48) -- plot[domain=-0.42:0, samples=20, variable=\y] ({1.2+0.8*exp(-((\y)*(\y))/0.045)},{1.9+\y}) -- (1.2,1.9) -- cycle; \blob{1.9}{none} \draw[flow] (0.55,2.12) -- (1.13,2.12); \draw[flow] (1.13,1.72) -- (0.55,1.72); \draw[flow] (2.72,2.12) -- (2.1,2.12); \draw[flow] (2.1,1.72) -- (2.72,1.72); \node[tiny lbl, align=center, anchor=north] at (1.57,-0.1) {states, but as many go\\right as left: $I=0$}; \end{scope}
+\begin{scope}[shift={(12.45,0)}] \fill[windc!16] (0.8,1.45) rectangle (2.35,2.35); \wincase{2.35}{1.45}{1.9}{\textbf{States in the window}} \blob{1.9}{windc!85} \draw[flow] (0.5,1.9) -- (1.13,1.9); \draw[flow] (2.05,1.9) -- (2.8,1.9); \node[tiny lbl, align=center, anchor=north, windc!55!black] at (1.57,-0.1) {\textbf{both: current}\\source fills, drain empties}; \end{scope}
+\end{tikzpicture}

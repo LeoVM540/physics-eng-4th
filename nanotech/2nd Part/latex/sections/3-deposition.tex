@@ -1,0 +1,137 @@
+\section{Thin-film deposition: adding the material}
+\label{sec:depo}
+Lithography says \emph{where}; deposition says \emph{what} and \emph{how much}. The two families differ in how the atoms arrive
+\slide{DEP 2--3, 14}:
+\begin{itemize}
+ \item \textbf{CVD, chemical:} they come as a gas and a \emph{reaction on the surface} leaves the solid. The gas goes round corners, so the
+       film grows on every wall: it is \textbf{conformal}.
+ \item \textbf{PVD, physical:} they leave a solid or a molten source by heat or by impact and \emph{fly} to the wafer. There is no reaction.
+       They fly straight, so what the source cannot see is not covered: \textbf{line of sight}.
+\end{itemize}
+Both control the thickness down to a few \aa ngstr\"oms.
+
+% ------------------------------------------------------------------------------------------------
+\subsection{Chemical vapour deposition: CVD, PECVD, ALD}
+\label{sec:cvd}
+\begin{figure}[H]\centering\input{figures/tikz/cvd}
+\caption{Left, the steps of CVD \slide{DEP 6}: \textbf{1} the gas arrives; \textbf{2} it reacts in the gas phase; \textbf{3} the fragments
+travel to the surface; \textbf{4} they adsorb and diffuse; \textbf{5} they react and the film grows; \textbf{6} the by-products desorb;
+\textbf{7} they are pumped away. The slowest step sets the growth rate. Right, ALD separates the reaction into two halves that never meet.}
+\label{fig:cvd}\end{figure}
+
+\tech{Chemical vapour deposition (CVD) \slide{DEP 4--6, 12}}
+{A volatile compound of the material reacts with other gases and leaves a non-volatile solid on the hot substrate.}
+{Heat activates the reaction. The versions are named after the pressure or the energy source: atmospheric (APCVD), low pressure (LPCVD), plasma
+(PECVD). When the surface reaction is the slow step, all the walls grow at the same rate and the film is conformal; when the arrival of gas is
+the slow step, the entrance of a hole grows faster than its bottom\extra.}
+{conformal: it covers holes and slots without rotating the wafer; no unusual electrical power.}
+{gases that can be toxic, flammable, pyrophoric or corrosive, and difficult waste; in many cases high temperature, which plastics or
+finished devices do not stand.}
+{oxides, nitrides, polysilicon, and also the carbon nanotubes and graphene of the 1st part.}
+
+\tech{Plasma-enhanced CVD (PECVD) \slide{DEP 7--9}}
+{CVD in which a plasma breaks the molecules instead of heat.}
+{A radiofrequency field (\SI{13.56}{MHz}) in a gas at \SI{50}{mTorr}--\SI{5}{Torr} accelerates the electrons to 1--\SI{10}{eV}. That is enough to
+break \ce{SiH4} into reactive fragments, while the gas and the wafer stay cool: the electrons are hot, the atoms are not.}
+{low temperature: glass, plastic and finished devices are safe; large areas.}
+{the film is less ordered and keeps hydrogen\extra; the plasma can damage the surface\extra.}
+{amorphous silicon (a-Si:H) for solar cells and display transistors, silicon nitride; hardening metals.}
+
+\tech{Atomic layer deposition (ALD) \slide{DEP 10--11}}
+{CVD cut into two half-reactions that enter by turns, with a purge between them.}
+{Each half-reaction only happens with the groups left by the previous one, and stops when they run out: it is \textbf{self-limiting}. One cycle
+always adds the same, $\approx\SI{0.1}{nm}$\extra, so the thickness is the \emph{number of cycles}. For alumina, trimethylaluminium (TMA)
+reacts with the --OH of the surface, and water then replaces the --CH$_3$ with new --OH: \ce{2 Al(CH3)3 + 3 H2O -> Al2O3 + 6 CH4}.}
+{perfectly conformal, even in deep trenches; thickness exact to one layer; low temperature possible.}
+{slow: \SI{10}{nm} need about 100 cycles of several seconds\extra; it needs a pair of gases that react this way.}
+{gate insulators (Al$_2$O$_3$, HfO$_2$\extra), passivation of silicon, TiO$_x$/AlO$_x$ contact layers in solar cells (\cref{sec:solar}).}
+
+% ------------------------------------------------------------------------------------------------
+\subsection{Physical vapour deposition: evaporation and sputtering}
+\label{sec:pvd}
+\begin{figure}[H]\centering\input{figures/tikz/pvd}
+\caption{The five PVD methods differ in \textbf{what pulls the atoms out of the source}: a hot wire, an electron beam, very controlled ovens, a laser
+pulse, or the impact of ions \slide{DEP 15--27}. The wafer is always above, facing the source.}\label{fig:pvd}\end{figure}
+
+\begin{numbers}[: why evaporation needs vacuum\extra]
+An atom travels on average $\ell=k_BT/(\sqrt2\,\pi d^2p)$ before hitting a gas molecule ($d\approx\SI{0.37}{nm}$ for N$_2$). At
+\SI{e-6}{mbar}, $\ell\approx\SI{70}{m}$: the atom crosses the chamber in a straight line. In sputtering there must be gas to make the plasma; at
+\SI{10}{mTorr}, $\ell\approx\SI{5}{mm}$: it arrives after many collisions and \emph{from many directions}. This one number explains
+\cref{fig:step}.
+\end{numbers}
+
+\tech{Thermal evaporation \slide{DEP 16--17}}
+{The material is heated in vacuum by a current through a tungsten boat until it evaporates or sublimates, and it condenses on the wafer.}
+{At $10^{-5}$--\SI{e-6}{mbar} the atoms fly straight. The flux falls as $\cos\theta/r^2$ (Knudsen's cosine law), so the centre of the wafer gets
+a thicker film than the edge.}
+{simple, fast and gentle: the atoms arrive with little energy, so it does not damage organic layers\extra.}
+{materials with a high melting point; reactions with the boat; a rate that changes suddenly; uneven thickness.}
+{metal contacts and lift-off; MoO$_3$ and LiF in solar cells; pentacene and other small organic molecules.}
+
+\tech{Electron-beam evaporation \slide{DEP 20}}
+{The same, but an electron beam heats a small spot of the material.}
+{Only the centre of the source melts. The hearth is cooled with water, so the material touches only itself and does not react with the container.}
+{refractory metals and oxides; purer; higher rate; several sources in the same chamber.}
+{more complex; the beam must sweep to heat evenly; it is still line of sight.}
+{W, Ti, Pt, SiO$_2$; contacts for lift-off.}
+
+\tech{Molecular beam epitaxy (MBE) \slide{DEP 18--19}}
+{Very slow evaporation in ultra-high vacuum onto a single crystal, so that the film continues the crystal.}
+{Each element comes from its own oven (Knudsen cell) with a shutter. The atoms arrive so slowly that each one has time to find its place in the
+lattice. \emph{Homoepitaxy}: film and substrate are the same material; \emph{heteroepitaxy}: different ones.}
+{single-crystal films and interfaces sharp to one atomic layer; doping controlled layer by layer.}
+{very slow and very expensive; the substrate must be a crystal with a similar lattice.}
+{quantum wells, lasers, very fast transistors: it builds the 2D densities of states of \cref{fig:dosdim}.}
+
+\tech{Pulsed laser deposition (PLD) \slide{DEP 21}}
+{Laser pulses tear material off a target, and the plume lands on the wafer.}
+{The pulse is so short and intense that everything leaves at once, whatever its vapour pressure. That is why the film keeps the composition of the
+target.}
+{complex oxides with the right stoichiometry (YBCO superconductors); epitaxy at low temperature.}
+{the plume is very narrow, so the film is uneven; it carries droplets and defects.}
+{research on oxides.}
+
+\tech{Sputtering \slide{DEP 23--28}}
+{Ions of a plasma hit a target and knock atoms out of it, like billiard balls.}
+{Argon at some \SI{10}{mTorr} between two electrodes becomes a plasma. The Ar$^+$ ions fall on the target, which is at 1--\SI{2}{kV} negative.
+\textbf{DC} only works with conductors, since an insulator charges up and stops the ions. \textbf{RF} (\SI{13.56}{MHz}) solves it: above
+\SI{50}{kHz} the heavy ions no longer follow the field but the electrons do, so the charge is compensated in every cycle.
+\textbf{Magnetron}: magnets behind the target trap the electrons next to it; they ionise more argon and leave the wafer in peace.}
+{almost any element, alloy or compound; the best adhesion; source and wafer can be close, in a small chamber; high rate with a magnetron.}
+{the energetic atoms and the plasma can damage delicate layers\extra; some argon stays in the film\extra; better on steps than evaporation, but
+not conformal.}
+{the most used in industry: chip metals, transparent electrodes (ITO), CDs, packaging.}
+
+\begin{figure}[!htb]\centering
+\photo{0.235\linewidth}{depo-pecvd}{PECVD reactor: the glow is the plasma that breaks the gas}\hfill
+\photo{0.328\linewidth}{depo-evaporator}{Evaporator with the door open. The wafers hang above the source and see it directly}\hfill
+\photo{0.20\linewidth}{depo-pld}{PLD: the plume that leaves the target after each pulse}
+\caption{The machines behind the drawings \slide{DEP 8, 17, 21}.}\label{fig:depomachines}\end{figure}
+
+% ------------------------------------------------------------------------------------------------
+\subsection{Step coverage, and which one to choose}
+\label{sec:stepcov}
+\begin{figure}[H]\centering\includegraphics{plots/step_coverage.pdf}
+\caption{The same nominal film on two trenches (AR = depth/width), computed for atoms that stick where they land\extra. \textbf{Evaporation}: atoms from
+one direction (tilted \ang{10}); one wall is in the shade and the film breaks. \textbf{Sputtering}: from many directions; the walls are covered, but the
+bottom corners stay thin. \textbf{ALD/CVD}: the surface decides, and everything grows the same.}\label{fig:step}\end{figure}
+
+Evaporation does not give continuous films above AR = 1. Heating the wafer (atoms diffuse) and rotating it (no fixed shadow) help
+\slide{DEP 22, 29}. But the ``defect'' is sometimes what you want: \textbf{lift-off works because the evaporated film breaks at the resist
+wall}, and the solvent can enter there.
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{7.6cm}@{}}
+\toprule
+You need\ldots & Use & Because\\\midrule
+a metal contact with lift-off & evaporation & line of sight: the film breaks at the resist\\
+a refractory metal (W, Ti) & e-beam evaporation, sputtering & the boat would melt before the metal\\
+to fill or cover deep trenches & ALD, CVD & conformal\\
+an insulator of exactly \SI{2}{nm} & ALD & you count cycles\\
+a-Si:H on glass or plastic & PECVD & the plasma replaces the heat\\
+an alloy or oxide with its composition intact & sputtering, PLD & everything leaves the target at the same time\\
+a perfect crystal on another & MBE & slow arrival in ultra-high vacuum\\
+large area and good adhesion & magnetron sputtering & fast, and the atoms arrive with energy\\\bottomrule
+\end{tabularx}
+\caption{Choosing a deposition method.}\label{tab:depchoose}
+\end{table}

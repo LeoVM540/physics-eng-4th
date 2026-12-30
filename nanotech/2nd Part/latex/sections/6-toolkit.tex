@@ -1,0 +1,116 @@
+\section{Exam toolkit: recipes and self-test}
+\label{sec:toolkit}
+The slides have few exercises, so these are the calculations and drawings that they do use, one recipe each. The last part is a list of short questions to test yourself.
+
+\subsection{Techniques}
+\begin{recipe}{A. Can I print this? \slide{OPT 20--28}}
+\begin{enumerate}
+ \item \textbf{No lens} (contact, proximity, X-rays): $W_\mathrm{min}\approx0.7\sqrt{\lambda Z}$, with $\lambda$ and $Z$ in the same units.
+ \item \textbf{With a lens}, solve for $k_1=R\,\mathrm{NA}/\lambda$. Around 0.6 it is easy; between 0.6 and 0.25 you need the tricks of \cref{tab:ret}; below 0.25 it is impossible in
+       one exposure.
+ \item Check the depth of focus: it must be larger than the resist thickness plus the bumps of the wafer.
+\end{enumerate}
+\textbf{Example: lines of \SI{20}{nm}.} ArF immersion, $k_1=20\times1.35/193=0.14$: only with several masks. EUV, $k_1=20\times0.33/13.5=0.49$: one exposure.
+\end{recipe}
+
+\begin{recipe}{B. Dose, photons and time \slide{OPT 13, EUV}}
+\begin{enumerate}
+ \item Energy of one photon: $E\,[\si{eV}]=1240/\lambda\,[\si{nm}]$. Photons per area: $N=D/E$, with $E$ in joules (multiply by \num{1.6e-19}).
+ \item Noise of the edge: $1/\sqrt N$, with $N$ counted in the area that matters (\SI{1}{nm^2}, one pixel\ldots)\extra.
+ \item Time: $t=D/I$ for light of intensity $I$; $t=D\,A/i$ for a beam of current $i$ that must fill an area $A$\extra.
+\end{enumerate}
+\textbf{Example: why e-beam is slow}\extra. Typical dose of PMMA \SI{100}{\micro C/cm^2}, beam of \SI{1}{nA}: filling \SI{1}{cm^2} takes $10^{-4}/10^{-9}=\SI{e5}{s}$, 28 hours. A lamp does the whole wafer in
+seconds.
+\end{recipe}
+
+\begin{recipe}{C. From a device to its process \slide{OPT 5--8, TFT 71}}
+\begin{enumerate}
+ \item Draw the cross-section and list the layers from bottom to top.
+ \item For each layer, a deposition (\cref{tab:depchoose}). For each shape, a lithography (\cref{tab:litcompare}) and a way to transfer it: etch or lift-off (\cref{tab:etchlift}).
+ \item Order: hot and aggressive steps first, delicate materials last.
+\end{enumerate}
+\textbf{Example: pentacene transistor.} \textbf{1.} A heavily doped silicon wafer is both substrate and gate. \textbf{2.} Insulator: a self-assembled monolayer of \SI{2.5}{nm}. \textbf{3.} Channel: pentacene
+by thermal evaporation, which does not damage molecules. \textbf{4.} Source and drain: gold evaporated through a shadow mask, not with resist, because its solvents would attack the pentacene\extra. Why
+gold? High work function, next to the HOMO: it exchanges holes (\Ptag{5}).
+\end{recipe}
+
+\subsection{Electrons}
+\begin{recipe}{D. Draw the band diagram under bias \slide{WHY 13--17, CH}}
+\begin{enumerate}
+ \item \textbf{Apart.} One common vacuum level. From it, down: $\phi$ for each metal; $\chi$ and then $E_g$ for the semiconductor.
+ \item \textbf{Joined, $V=0$.} One flat line for $\mu$ (\Ptag{3}). At each contact, keep the distance between $\mu$ and the bands; in between, join the bands (straight if the layer is thin and undoped, curved
+       if it is doped).
+ \item \textbf{With voltage.} Leave one electrode still and move the $+$ one \emph{down} by $qV$ (\Ptag{4}).
+ \item Paint the window, put electrons at the contact close to $E_C$ and holes at the one close to $E_V$ (\Ptag{5}), and ask the three questions of \cref{sec:picture}.
+\end{enumerate}
+\end{recipe}
+
+\begin{recipe}{E. Is this contact a door or a wall? \slide{WHY 26--30, CH}}
+$\phi_{Bn}=\phi_m-\chi$ and $\phi_{Bp}=E_g-\phi_{Bn}$. Up to 0.2--\SI{0.3}{eV} it is a door, above \SI{0.5}{eV} a wall (factor $e^{-\phi_B/kT}$); zero or negative means no barrier.\par\smallskip
+\textbf{Example on silicon} ($\chi=4.05$, $E_g=\SI{1.12}{eV}$)\extra. Al (4.15): $\phi_{Bn}=\SI{0.10}{eV}$, electrons. Au (5.25): $\phi_{Bn}=\SI{1.20}{eV}$, larger than the gap, so there is no
+barrier for holes. That is the ideal; on real n-type silicon \emph{both} give 0.7--\SI{0.8}{eV}, because the level is pinned. This is why the good contacts put LiF or MoO$_3$ in between.
+\end{recipe}
+
+\begin{recipe}{F. A solar cell from its $J$--$V$ curve \slide{SI 2--3, SOL 21, 28}}
+\begin{enumerate}
+ \item $J_{sc}$ is the current at $V=0$; $V_{oc}$ the voltage at $J=0$. Look for the maximum of $|JV|$: $\mathrm{FF}=P_\mathrm{max}/(V_{oc}J_{sc})$ and $\eta=P_\mathrm{max}/\SI{100}{mW/cm^2}$.
+ \item Find who is to blame. Low $J_{sc}$: light is lost, or carriers are lost on the way. Low $V_{oc}$: recombination, or a contact that is not selective. Low FF: resistances.
+\end{enumerate}
+\textbf{Example: what did the \SI{20}{nm} of MoO$_3$ change?} $J_{sc}\times0.98$, $V_{oc}\times2.32$, $\mathrm{FF}\times1.30$, so $\eta\times2.96$ (from 2.35 to 6.98\,\%). Nothing in the light, everything in
+the contact.
+\end{recipe}
+
+\begin{recipe}{G. Mobility and threshold of a transistor \slide{TFT 13--16, 35--42}}
+\begin{enumerate}
+ \item Which region? If $V_D<V_G-V_\mathrm{Th}$, linear; if not, saturation (\cref{eq:tft}).
+ \item In saturation, take $\sqrt{I_D}$ at two gate voltages: the slope gives $\mu$ (\cref{eq:mobility}), the crossing with zero gives $V_\mathrm{Th}$. If you need it, $C_i=\varepsilon_0\varepsilon_r/d$.
+\end{enumerate}
+\textbf{Example.} \SI{5.0}{\micro A} at \SI{12}{V} and \SI{16.2}{\micro A} at \SI{20}{V}, with $W/L=10$ and $C_i=\SI{20}{nF/cm^2}$. The roots are \num{2.236e-3} and \SI{4.025e-3}{A^{1/2}}, the slope
+\SI{2.236e-4}{A^{1/2}/V}. Then $\mu=\dfrac{2}{10\times2\times10^{-8}}(2.236\times10^{-4})^2=\SI{0.5}{cm^2/Vs}$ and $V_\mathrm{Th}=12-\dfrac{2.236\times10^{-3}}{2.236\times10^{-4}}=\SI{2}{V}$.
+\end{recipe}
+
+\begin{recipe}{H. Will this island count electrons? \slide{TFT 76--81}}
+$U=e^2/2C=\SI{1.44}{eV.nm}/d$. Compare with $kT$ and ask for $U\gtrsim3kT$, so $T_\mathrm{max}\approx U/3k$. The peaks are $e/C_G$ apart in gate voltage.\par\smallskip
+\textbf{Example.} $d=\SI{50}{nm}$: $U=\SI{29}{meV}$, almost the same as $kT$ at \SI{300}{K}: it does not work. It needs less than \SI{110}{K}. With $d=\SI{20}{nm}$, $T_\mathrm{max}\approx\SI{280}{K}$: the limit of
+about \SI{20}{nm} in the slides.
+\end{recipe}
+
+\subsection{Self-test}
+Cover the right column.
+\begin{center}\small\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}r>{\raggedright\arraybackslash}p{6.9cm}>{\raggedright\arraybackslash}p{8.4cm}@{}}
+\toprule & Question & Answer\\\midrule\endhead
+\bottomrule\endfoot
+1 & The electron of an EBL machine has $\lambda=\SI{0.01}{nm}$. Why does it write \SI{10}{nm}? & Scattering, not diffraction: it bounces in the resist and in the substrate.\\
+2 & Same dose, EUV instead of ArF. Why are the edges rougher? & Each photon carries 14 times more energy, so there are 14 times fewer: noise $1/\sqrt N$.\\
+3 & How can NA be 1.35? & There is water under the lens: $\mathrm{NA}=n\sin\theta$ with $n=1.44$.\\
+4 & Smaller $\lambda$ and larger NA improve $R$. What do you lose? & Depth of focus: flat wafers and thin resists.\\
+5 & What goes wrong in a lift-off with a CVD film? & It is conformal: it covers the walls of the resist and the solvent cannot get in.\\
+6 & \SI{2}{nm} of alumina at the bottom of a deep trench? & ALD: self-limiting, so it is conformal and you count cycles.\\
+7 & Why does glass not conduct with a small voltage? & Its gap has no states in the window, and the contacts are far from both bands. \Ptag{1} \Ptag{5}\\
+8 & A p--n junction in the dark has a field inside. Why is there no current? & $\mu$ is flat: drift and diffusion cancel. \Ptag{3}\\
+9 & Which electrode goes down, the $+$ or the $-$? & The $+$ one: electrons have negative charge. \Ptag{4}\\
+10 & You replace the two metals of a diode by two equal ones. What is left? & A symmetric curve. It rectified because the contacts were different. \Ptag{5}\\
+11 & Why does a cell give current at $V=0$? & Light splits $\mu$ in two, and $E_{Fn}$ and $E_{Fp}$ slope towards the contacts. \Ptag{2} \Ptag{4}\\
+12 & A cell has a good $J_{sc}$ and half the $V_{oc}$. Where do you look? & At recombination and at the selectivity of the contacts ($J_0$). \Ptag{5}\\
+13 & Why does the current of a transistor saturate? & $\mu_2$ is already below the band edge: the window grows but adds no states. \Ptag{1} \Ptag{4}\\
+14 & One transistor needs \SI{60}{mV} per decade and another \SI{500}{mV}. What is different? & Tail states: the gate has to fill traps first. \Ptag{1} \Ptag{2}\\
+15 & Why does a SET let electrons through one by one? & The one inside repels the next: its state is out of the window until the first leaves. \Ptag{2} \Ptag{4}\\
+16 & Why can you not switch graphene off? & There are states at every energy, so there are always some in the window. \Ptag{1}\\
+\end{longtable}
+\end{center}
+
+\subsection{Numbers to know}
+\label{sec:numbers}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+At \SI{300}{K} & $kT=\SI{25.9}{meV}$; $kT\ln10=\SI{59.5}{meV}$ per decade\\
+Constants & $hc=\SI{1240}{eV.nm}$; $e^2/4\pi\varepsilon_0=\SI{1.44}{eV.nm}$; $2e^2/h=\SI{77.5}{\micro S}$\extra\\
+Wavelengths (nm) & g-line 436, i-line 365 (Hg lamp); KrF 248, ArF 193, F$_2$ 157 (excimer); EUV 13.5 (tin plasma)\\
+Silicon & $E_g=\SI{1.12}{eV}$; $\chi=\SI{4.05}{eV}$\extra; $n_i\approx\SI{e10}{cm^{-3}}$\extra; \SI{5e22}{atoms/cm^3}\extra\\
+Work functions (eV)\readoff & Ca 2.9, Mg 3.7, Al 4.1--4.2, Ag 4.3 (electron contacts); FTO 5.0, PEDOT:PSS 5.1, Au 5.2--5.3, MoO$_3$ 6.9 (hole contacts)\\
+Mobility (\si{cm^2/Vs}) & a-Si:H 0.5--1; good pentacene 1--5; crystalline silicon $\approx1400$\extra\\
+Insulator & SiO$_2$: $\varepsilon_r=3.9$\extra; \SI{300}{nm} give $C_i=\SI{11.5}{nF/cm^2}$\\\bottomrule
+\end{tabularx}
+\end{center}

@@ -1,0 +1,34 @@
+% Liquid-metal ion source and the three things a focused ion beam can do
+\begin{tikzpicture}
+% source
+\begin{scope}
+  \fill[black!55] (-0.22,3.0) -- (0.22,3.0) -- (0.22,2.35) -- (0.04,1.72) -- (-0.04,1.72) -- (-0.22,2.35) -- cycle;
+  \fill[defc!45] (-0.34,2.75) .. controls (-0.34,2.3) and (-0.12,1.95) .. (0,1.42) .. controls (0.12,1.95) and (0.34,2.3) .. (0.34,2.75) -- (0.22,2.75) -- (0.22,2.35) -- (0.04,1.72) -- (-0.04,1.72) -- (-0.22,2.35) -- (-0.22,2.75) -- cycle;
+  \fill[black!40] (-1.0,0.92) rectangle (-0.14,1.03) (0.14,0.92) rectangle (1.0,1.03);
+  \draw[elecc, ->, line width=0.8pt] (0,1.38) -- (0,0.15); \draw[elecc!70, ->, line width=0.6pt] (0,1.38) -- (-0.12,0.35); \draw[elecc!70, ->, line width=0.6pt] (0,1.38) -- (0.12,0.35);
+  \node[tiny lbl, anchor=west] at (0.38,2.7) {needle wetted}; \node[tiny lbl, anchor=west] at (0.38,2.43) {by liquid Ga};
+  \node[tiny lbl, anchor=west] at (0.22,1.52) {Taylor cone}; \node[tiny lbl, anchor=west] at (1.05,0.97) {extractor (high field)};
+  \node[tiny lbl, anchor=west] at (0.2,0.42) {Ga$^+$, 30 kV};
+  \node[lbl] at (0.35,3.35) {\textbf{Liquid-metal ion source}};
+\end{scope}
+\newcommand{\target}{\fill[subsc] (-1.2,0) rectangle (1.2,-0.55);}
+\newcommand{\ibeam}[1]{\fill[elecc!30] (-0.28,2.45) -- (0.28,2.45) -- (0.05,#1) -- (-0.05,#1) -- cycle; \draw[elecc, ->, line width=0.8pt] (0,2.45) -- (0,#1);}
+\begin{scope}[shift={(5.35,0.55)}]
+  \target \ibeam{0.02}
+  \foreach \a in {35,60,125,148} \draw[->, defc, line width=0.6pt] (0,0.05) -- ++(\a:0.85);
+  \node[tiny lbl, defc] at (0.98,0.85) {e$^-$}; \node[lbl] at (0,2.8) {\textbf{Image}}; \node[tiny lbl] at (0,-0.8) {secondary electrons};
+\end{scope}
+\begin{scope}[shift={(8.75,0.55)}]
+  \fill[subsc] (-1.2,0) -- (-0.32,0) -- (-0.22,-0.38) -- (0.22,-0.38) -- (0.32,0) -- (1.2,0) -- (1.2,-0.55) -- (-1.2,-0.55) -- cycle; \ibeam{-0.34}
+  \foreach \p in {(-0.45,0.35),(-0.7,0.72),(0.5,0.42),(0.78,0.85),(-0.35,0.85)} \fill[black!45] \p circle (0.06);
+  \draw[->, black!55, line width=0.5pt] (-0.12,-0.2) -- (-0.62,0.62); \draw[->, black!55, line width=0.5pt] (0.12,-0.2) -- (0.70,0.75);
+  \node[lbl] at (0,2.8) {\textbf{Mill}}; \node[tiny lbl] at (0,-0.8) {atoms sputtered away};
+\end{scope}
+\begin{scope}[shift={(12.35,0.55)}]
+  \target \ibeam{0.27} \fill[metalc] (-0.24,0) rectangle (0.24,0.24);
+  \fill[black!35] (1.25,1.25) -- (1.38,1.12) -- (0.72,0.52) -- (0.62,0.62) -- cycle;
+  \foreach \p in {(0.48,0.40),(0.36,0.60),(0.55,0.22),(-0.35,0.16),(-0.55,0.3)} \fill[metalc!80!black] \p circle (0.05);
+  \node[tiny lbl, anchor=west] at (0.62,1.42) {gas needle};
+  \node[lbl] at (0,2.8) {\textbf{Deposit}}; \node[tiny lbl] at (0,-0.8) {beam cracks a Pt precursor};
+\end{scope}
+\end{tikzpicture}

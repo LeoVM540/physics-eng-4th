@@ -1,0 +1,10 @@
+% Graphene: cone, density of states and three gate voltages
+\begin{tikzpicture}
+\newcommand{\cone}[4]{% mu, colour of the filled part, title, caption
+  \begin{scope} \clip (-1.0,0.35) rectangle (1.0,#1); \fill[#2!32] (0,1.9) -- (0.85,3.25) -- (-0.85,3.25) -- cycle (0,1.9) -- (0.95,0.4) -- (-0.95,0.4) -- cycle; \end{scope}
+  \draw[dosc, line width=0.9pt] (-0.95,0.4) -- (0.85,3.25) (0.95,0.4) -- (-0.85,3.25); \draw[dosc, line width=0.7pt] (0,3.25) ellipse (0.85 and 0.13); \draw[dosc, line width=0.7pt] (-0.95,0.4) arc (180:360:0.95 and 0.14);
+  \fill[windc!85, opacity=0.9] (-1.15,{#1-0.07}) rectangle (1.15,{#1+0.07}); \node[lbl] at (0,3.75) {\textbf{#3}}; \node[tiny lbl, align=center, anchor=north] at (0,0.12) {#4};}
+\begin{scope} \cone{1.25}{elecc}{$V_G<V_\mathrm{Dirac}$}{$\mu$ below the point:\\\textcolor{holec}{hole} current} \node[tiny lbl, anchor=west] at (1.18,1.25) {$\mu$}; \end{scope}
+\begin{scope}[shift={(3.4,0)}] \cone{1.9}{elecc}{$V_G=V_\mathrm{Dirac}$}{Dirac point: fewest\\states, minimum $I$} \node[tiny lbl, anchor=west] at (1.18,1.9) {$\mu$}; \end{scope}
+\begin{scope}[shift={(6.8,0)}] \cone{2.6}{elecc}{$V_G>V_\mathrm{Dirac}$}{$\mu$ above the point:\\\textcolor{elecc}{electron} current} \node[tiny lbl, anchor=west] at (1.18,2.6) {$\mu$}; \end{scope}
+\end{tikzpicture}

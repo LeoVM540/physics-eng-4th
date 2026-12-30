@@ -1,0 +1,39 @@
+% Five ways of writing with a sharp tip
+\begin{tikzpicture}
+\newcommand{\spltip}[1]{\fill[#1] (-0.42,1.75) -- (0.42,1.75) -- (0.06,0.42) .. controls (0.04,0.36) and (-0.04,0.36) .. (-0.06,0.42) -- cycle;}
+\newcommand{\splsurf}{\fill[subsc] (-1.4,0) rectangle (1.4,-0.3);}
+% (1) atom manipulation
+\begin{scope}[shift={(0,0)}] \splsurf \spltip{black!50}
+  \foreach \x in {-1.2,-0.9,...,1.3} \fill[black!30] (\x,-0.02) circle (0.12);
+  \foreach \x in {-1.05,-0.75} \fill[defc] (\x,0.2) circle (0.12);
+  \fill[defc] (0,0.2) circle (0.12); \draw[->, defc, line width=0.7pt] (0.85,0.55) -- (0.2,0.55);
+  \node[lbl] at (0,2.05) {\textbf{Move atoms}}; \node[tiny lbl, align=center, anchor=north] at (0,-0.4) {STM drags or lifts\\one adsorbed atom};
+\end{scope}
+% (2) voltage pulse
+\begin{scope}[shift={(3.3,0)}] \splsurf \spltip{metalc}
+  \fill[metalc] (-0.28,0) .. controls (-0.2,0.24) and (0.2,0.24) .. (0.28,0) -- cycle; \fill[metalc] (-1.1,0) .. controls (-1.02,0.24) and (-0.72,0.24) .. (-0.64,0) -- cycle;
+  \draw[elecc, line width=0.7pt] (0.55,1.05) -- (0.75,1.05) -- (0.75,0.75) -- (0.92,0.75) -- (0.92,1.05) -- (1.15,1.05); \node[tiny lbl] at (0.9,1.27) {2--30 V};
+  \node[lbl] at (0,2.05) {\textbf{Voltage pulse}}; \node[tiny lbl, align=center, anchor=north] at (0,-0.4) {field transfers tip\\material in a few ms};
+\end{scope}
+% (3) local CVD
+\begin{scope}[shift={(6.6,0)}] \splsurf \spltip{black!50}
+  \fill[filmc] (-0.24,0) .. controls (-0.18,0.3) and (0.18,0.3) .. (0.24,0) -- cycle;
+  \foreach \p in {(-0.9,0.9),(-0.65,0.45),(0.7,0.55),(1.0,1.0),(-1.15,0.35),(0.55,1.1),(1.15,0.4)} {\fill[filmc] \p circle (0.055); \draw[filmc, line width=0.4pt] \p circle (0.11);}
+  \node[lbl] at (0,2.05) {\textbf{Local CVD}}; \node[tiny lbl, align=center, anchor=north] at (0,-0.4) {pulse cracks an organo-\\metallic gas under the tip};
+\end{scope}
+% (4) electrodeposition
+\begin{scope}[shift={(9.9,0)}] \fill[defc!12] (-1.4,0) rectangle (1.4,1.15); \splsurf \spltip{black!50}
+  \fill[filmc] (-0.24,0) .. controls (-0.18,0.28) and (0.18,0.28) .. (0.24,0) -- cycle;
+  \foreach \p in {(-0.95,0.75),(-0.55,0.35),(0.6,0.4),(1.0,0.8)} \node[tiny lbl, filmc] at \p {Co$^{2+}$};
+  \node[lbl] at (0,2.05) {\textbf{Electrodeposition}}; \node[tiny lbl, align=center, anchor=north] at (0,-0.4) {tip = local counter-\\electrode in solution};
+\end{scope}
+% (5) dip-pen
+\begin{scope}[shift={(13.2,0)}] \splsurf
+  \fill[defc!35] (-0.5,0) .. controls (-0.2,0.12) and (-0.16,0.3) .. (-0.13,0.62) -- (0.13,0.62) .. controls (0.16,0.3) and (0.2,0.12) .. (0.5,0) -- cycle; \spltip{black!50}
+  \foreach \p in {(-0.26,1.35),(-0.2,1.05),(0.27,1.4),(0.22,1.1),(-0.12,0.72),(0.13,0.74)} \fill[conc] \p circle (0.045);
+  \foreach \x in {-1.3,-1.18,...,-0.45} {\draw[conc, line width=0.5pt] (\x,0) -- (\x,0.2); \fill[conc] (\x,0) circle (0.03);}
+  \draw[->, line width=0.7pt] (0.55,0.95) -- (1.2,0.95); \node[tiny lbl] at (0.95,1.15) {write};
+  \draw[line width=0.4pt, gray] (0.36,0.10) -- (0.72,0.42); \node[tiny lbl, anchor=west] at (0.62,0.52) {water};
+  \node[lbl] at (0,2.05) {\textbf{Dip-pen (DPN)}}; \node[tiny lbl, align=center, anchor=north] at (0,-0.4) {ink flows down the\\water meniscus};
+\end{scope}
+\end{tikzpicture}

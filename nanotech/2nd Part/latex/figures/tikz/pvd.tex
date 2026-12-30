@@ -1,0 +1,43 @@
+% Five physical vapour deposition methods: what makes the atoms leave the source
+\begin{tikzpicture}
+\newcommand{\pvdbox}[1]{\fill[black!3, draw=black!45, rounded corners=2pt, line width=0.6pt] (-1.42,-0.1) rectangle (1.42,3.35);
+  \fill[subsc] (-0.9,2.95) rectangle (0.9,3.13); \fill[metalc] (-0.9,2.88) rectangle (0.9,2.95); \node[lbl] at (0,3.6) {\textbf{#1}};}
+\newcommand{\pvdvap}[1]{\foreach \a in {68,79,90,101,112} \draw[->, metalc!80!black, line width=0.6pt] ($(0,#1)+(\a:0.18)$) -- ($(0,#1)+(\a:1.55)$);}
+% thermal
+\begin{scope}[shift={(0,0)}] \pvdbox{Thermal}
+  \draw[line width=1.4pt, black!55] (-0.75,0.45) -- (-0.45,0.45) .. controls (-0.35,0.15) and (0.35,0.15) .. (0.45,0.45) -- (0.75,0.45);
+  \fill[metalc] (-0.33,0.36) .. controls (-0.2,0.26) and (0.2,0.26) .. (0.33,0.36) .. controls (0.15,0.5) and (-0.15,0.5) .. cycle; \pvdvap{0.62}
+  \draw[line width=0.6pt] (-0.75,0.45) -- (-0.75,-0.18) (0.75,0.45) -- (0.75,-0.18); \node[tiny lbl] at (0,-0.36) {current: Joule heat};
+\end{scope}
+% e-beam
+\begin{scope}[shift={(3.3,0)}] \pvdbox{E-beam}
+  \fill[defc!35] (-0.55,0.02) rectangle (0.55,0.48); \fill[metalc] (-0.36,0.48) .. controls (-0.3,0.14) and (0.3,0.14) .. (0.36,0.48) -- cycle; \pvdvap{0.62}
+  \draw[elecc, line width=1pt, ->] (0.98,0.12) .. controls (1.32,1.15) and (0.45,1.15) .. (0.08,0.5); \fill[black!55] (0.85,0.0) rectangle (1.1,0.14);
+  \node[tiny lbl, elecc] at (1.12,1.1) {e$^-$}; \node[tiny lbl] at (0,-0.32) {water-cooled hearth};
+\end{scope}
+% MBE
+\begin{scope}[shift={(6.6,0)}] \pvdbox{MBE}
+  \foreach \s/\c in {-1/metalc,1/filmc} {\begin{scope}[shift={(\s*0.75,0.38)}, rotate={-\s*-24}] \draw[line width=0.8pt, fill=\c!50] (-0.2,-0.35) rectangle (0.2,0.18); \end{scope}}
+  \draw[->, metalc!80!black, line width=0.6pt] (-0.62,0.75) -- (-0.18,2.75); \draw[->, metalc!80!black, line width=0.6pt] (-0.75,0.75) -- (-0.55,2.75);
+  \draw[->, filmc, line width=0.6pt] (0.62,0.75) -- (0.18,2.75); \draw[->, filmc, line width=0.6pt] (0.75,0.75) -- (0.55,2.75);
+  \draw[line width=1pt, black!60] (-0.95,0.70) -- (-0.45,0.92);
+  \draw[elecc, line width=0.6pt, ->] (-1.38,2.62) -- (0,2.86) -- (1.38,2.62); \node[tiny lbl, elecc] at (0.98,2.42) {RHEED};
+  \node[tiny lbl] at (0,-0.32) {Knudsen cells + shutters};
+\end{scope}
+% PLD
+\begin{scope}[shift={(9.9,0)}] \pvdbox{PLD}
+  \fill[metalc] (-0.5,0.1) rectangle (0.5,0.35);
+  \shade[inner color=tipc!90, outer color=tipc!15] (0,1.1) ellipse (0.33 and 0.72); \draw[->, metalc!80!black, line width=0.6pt] (0,1.5) -- (0,2.75) ; \draw[->, metalc!80!black, line width=0.6pt] (-0.12,1.5) -- (-0.32,2.7); \draw[->, metalc!80!black, line width=0.6pt] (0.12,1.5) -- (0.32,2.7);
+  \draw[elecc, line width=1.6pt, ->] (1.75,1.5) -- (0.12,0.42); \node[tiny lbl, elecc, anchor=west] at (0.62,1.5) {laser};
+  \node[tiny lbl] at (0,-0.32) {pulse, plasma plume};
+\end{scope}
+% sputtering
+\begin{scope}[shift={(13.2,0)}] \pvdbox{Sputtering}
+  \fill[metalc] (-0.8,0.42) rectangle (0.8,0.60); \fill[elecc!60] (-0.8,0.05) rectangle (-0.52,0.36) (0.52,0.05) rectangle (0.8,0.36); \fill[defc!60] (-0.16,0.05) rectangle (0.16,0.36);
+  \node[font=\tiny, white] at (-0.66,0.2) {N}; \node[font=\tiny, white] at (0,0.2) {S}; \node[font=\tiny, white] at (0.66,0.2) {N};
+  \fill[lightc!18] (-0.42,0.88) ellipse (0.34 and 0.22) (0.42,0.88) ellipse (0.34 and 0.22);
+  \foreach \x in {-0.42,0.42} {\node[tiny lbl, lightc] at (\x,0.95) {Ar$^+$}; \draw[->, lightc, line width=0.7pt] (\x,0.83) -- (\x,0.62);}
+  \draw[->, metalc!80!black, line width=0.6pt] (-0.12,0.65) -- (-0.75,2.75); \draw[->, metalc!80!black, line width=0.6pt] (0.02,0.65) -- (0.05,2.75); \draw[->, metalc!80!black, line width=0.6pt] (0.14,0.65) -- (0.80,2.75);
+  \node[tiny lbl] at (0,-0.32) {magnets behind the target};
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,6 @@
+% The thread through the devices: what is new in each one
+\begin{tikzpicture}[dev/.style={draw=recc, fill=recc!4, rounded corners=2pt, minimum width=2.62cm, minimum height=1.65cm, align=center, font=\footnotesize, inner sep=2pt}]
+\foreach \i/\t/\s/\p in {0/Diode/{different contacts\\on each side}/{P3 P5},1/Solar cell/{light opens the\\window}/{P2 P5},2/TFT/{the gate moves\\the states}/{P1 P4},3/SET/{so few states that\\electrons are counted}/{P1 P4},4/Graphene/{no gap: states\\at every energy}/{P1 P4}}
+  {\node[dev] (d\i) at ({3.38*\i},0) {\textbf{\normalsize\t}\\[2pt]\s}; \node[font=\scriptsize\bfseries, text=keyc, anchor=north] at ({3.38*\i},-0.87) {\p};}
+\foreach \i/\j in {0/1,1/2,2/3,3/4} \draw[->, keyc, line width=1.1pt] (d\i) -- (d\j);
+\end{tikzpicture}

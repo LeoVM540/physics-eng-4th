@@ -23,10 +23,14 @@ physflu/labs/
 # ---------- Large Goodnotes notes (kept local for now) ----------
 physflu/notes/Apunts*.pdf
 physflu/notes/Exercicis*.pdf
-nanotech/Apunts*.pdf
+nanotech/1st Part/Apunts*.pdf
 
 # ---------- Teachers' material (kept local) ----------
-nanotech/Exercises_v4.pdf
+nanotech/1st Part/Exercises_v4.pdf
+nanotech/2nd Part/Apunts/
+# Photos taken from the slides, and the PDF that contains them
+nanotech/2nd Part/latex/figures/photos/
+nanotech/2nd Part/latex/main.pdf
 physflu/exams/*.pdf
 physflu/labs/**/*.pdf
 qtech/notes/

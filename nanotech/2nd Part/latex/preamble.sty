@@ -1,0 +1,187 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preamble}[2026/12/29 Nanotechnology notes preamble, 2nd part]
+
+% ---------- Page and fonts ----------
+\RequirePackage[a4paper,margin=2.2cm,headheight=14pt]{geometry}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{lmodern}
+\RequirePackage{microtype}
+\RequirePackage[english]{babel}
+
+% ---------- Maths and units ----------
+\RequirePackage{amsmath,amssymb}
+\RequirePackage{siunitx}
+\sisetup{detect-all, range-phrase = {\text{--}}, separate-uncertainty = true}
+\RequirePackage[version=4]{mhchem}
+
+% ---------- Tables, lists, figures ----------
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{longtable}
+\RequirePackage{array}
+\RequirePackage{multirow}
+\RequirePackage{makecell}
+\RequirePackage[table]{xcolor}
+\RequirePackage{enumitem}
+\setlist{nosep, leftmargin=*}
+\RequirePackage{graphicx}
+\graphicspath{{figures/}}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,patterns,backgrounds,decorations.pathmorphing,decorations.pathreplacing,decorations.markings}
+\RequirePackage{caption}
+\RequirePackage{float}
+\RequirePackage{pdflscape}
+\captionsetup{font=small, labelfont=bf, skip=4pt}
+
+% ---------- Header ----------
+\RequirePackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyhead[R]{\small Nanotechnology}
+\fancyfoot[C]{\thepage}
+
+% ---------- Colours ----------
+\definecolor{defc}{HTML}{1F5FA8}
+\definecolor{keyc}{HTML}{6A3D9A}
+\definecolor{proc}{HTML}{2E7D32}
+\definecolor{conc}{HTML}{C62828}
+\definecolor{tipc}{HTML}{E08E0B}
+\definecolor{pitc}{HTML}{B71C1C}
+\definecolor{classc}{HTML}{00838F}
+\definecolor{recc}{HTML}{37474F}
+
+\colorlet{slidec}{gray}   % colour of \slide
+\colorlet{extrac}{tipc}   % colour of \extra
+% inside a coloured title the small marks and the links need a light colour
+\newcommand{\titlemarks}[1]{\colorlet{slidec}{white!72!#1}\colorlet{extrac}{white!72!#1}\hypersetup{linkcolor=white}}
+
+% ---------- Boxes ----------
+\RequirePackage[most]{tcolorbox}
+\tcbset{
+  nanobase/.style={enhanced, breakable, lines before break=4, boxrule=0.6pt, arc=2pt,
+    left=5pt, right=5pt, top=3pt, bottom=3pt, fonttitle=\bfseries\small,
+    before skip=6pt, after skip=6pt}
+}
+% Definition
+\newtcolorbox{defbox}[1][]{nanobase, breakable=false, colback=defc!5, colframe=defc, title={\titlemarks{defc}Definition#1}}
+% Key equation / key result
+\newtcolorbox{keybox}[1][]{nanobase, breakable=false, colback=keyc!5, colframe=keyc, title={\titlemarks{keyc}Key result#1}}
+% Method card (synthesis method or technique summary)
+\newtcolorbox{cardbox}[1]{nanobase, colback=recc!3, colframe=recc, title={\titlemarks{recc}#1}}
+% Exam tip
+\newtcolorbox{tipbox}[1][]{nanobase, breakable=false, colback=tipc!7, colframe=tipc, title={\titlemarks{tipc}Exam tip#1}}
+% Pitfall / common mistake
+\newtcolorbox{pitfall}[1][]{nanobase, breakable=false, colback=pitc!4, colframe=pitc, title={\titlemarks{pitc}Common mistake#1}}
+% Things written/said in class (handwritten notes on the slides)
+\newtcolorbox{classbox}[1][]{nanobase, colback=classc!5, colframe=classc, title={From class (handwritten notes)#1}}
+% Step-by-step recipe for an exercise type
+\newtcolorbox{recipe}[1]{nanobase, colback=white, colframe=recc, coltitle=white, colbacktitle=recc, title={\titlemarks{recc}Recipe: #1}}
+
+% Pros / cons side by side
+\newcommand{\proscons}[2]{%
+\par\noindent
+\begin{tcbraster}[raster columns=2, raster equal height, raster column skip=4pt, raster before skip=4pt, raster after skip=6pt]
+\begin{tcolorbox}[nanobase, breakable=false, colback=proc!5, colframe=proc, title={Advantages}]
+#1
+\end{tcolorbox}
+\begin{tcolorbox}[nanobase, breakable=false, colback=conc!5, colframe=conc, title={Drawbacks}]
+#2
+\end{tcolorbox}
+\end{tcbraster}}
+
+% ---------- Flags ----------
+% Material added that is not in the course notes
+\DeclareRobustCommand{\extra}{\textsuperscript{\textcolor{extrac}{\textbf{(extra)}}}}
+% Something in the notes that looks doubtful: keep original, flag it
+\DeclareRobustCommand{\checkflag}[1]{\textcolor{pitc}{\textbf{[CHECK: #1]}}}
+% Value read off a figure (approximate)
+\DeclareRobustCommand{\readoff}{\textsuperscript{\textcolor{recc}{\textit{(read from figure)}}}}
+% Pointer to the source: deck code + slide number, e.g. \slide{OPT 23} (codes in the first section)
+\DeclareRobustCommand{\slide}[1]{\textcolor{slidec}{\small[#1]}}
+
+% ---------- Shortcuts ----------
+\newcommand{\Ang}{\,\text{\AA}}
+\newcommand{\hkl}[1]{(#1)}
+\newcommand{\planefam}[1]{\{#1\}}
+\newcommand{\twotheta}{2\theta}
+
+% ---------- Cards of the 2nd part ----------
+% Technique card: title, what it is, principle, advantages, drawbacks, use for
+\newcommand{\tech}[6]{%
+\begin{cardbox}{#1}
+\textbf{What it is:} #2\par\smallskip
+\textbf{Principle:} #3\par\smallskip
+\textcolor{proc}{\mbox{\textbf{+}}} #4\par\smallskip
+\textcolor{conc}{\mbox{\textbf{--}}} #5\par\smallskip
+\textcolor{recc}{\textbf{Use for:}} #6
+\end{cardbox}}
+
+% The thread: five numbered principles, P1 to P5. \Ptag{3} prints a small tag that links to the principle.
+\newtcbox{\Pbadge}{on line, boxsep=0pt, left=2pt, right=2pt, top=1.3pt, bottom=1.3pt, arc=1.5pt,
+  boxrule=0pt, colback=keyc, colframe=keyc, coltext=white, fontupper=\bfseries\scriptsize}
+\DeclareRobustCommand{\Ptag}[1]{\hyperlink{principle.#1}{\Pbadge{P#1}}}
+\newtcolorbox{principlebox}[2]{nanobase, breakable=false, colback=keyc!5, colframe=keyc,
+  title={\raisebox{0pt}[0pt][0pt]{\hypertarget{principle.#1}{}}P#1.\enspace \titlemarks{keyc}#2}}
+% The same three questions, asked to every device
+\newcommand{\readdevice}[4]{%
+\begin{tcolorbox}[nanobase, breakable=false, colback=keyc!5, colframe=keyc, title={Read it with the three questions}]
+\textbf{1. Contacts:} #1\par\smallskip
+\textbf{2. States:} #2\par\smallskip
+\textbf{3. Window:} #3\par\smallskip
+\textcolor{keyc}{$\Rightarrow$ \textbf{Current:}} #4
+\end{tcolorbox}}
+% Worked numbers
+\newtcolorbox{numbers}[1][]{nanobase, breakable=false, colback=classc!4, colframe=classc, title={\titlemarks{classc}Numbers#1}}
+
+% ---------- Drawing conventions (same as on the slides) ----------
+\definecolor{dosc}{HTML}{0097D6}    % density of states
+\definecolor{elecc}{HTML}{C62828}   % electrons, occupied states
+\definecolor{holec}{HTML}{1F5FA8}   % holes
+\definecolor{windc}{HTML}{7CB342}   % occupied states inside the window (they carry the current)
+\definecolor{resistc}{HTML}{F2A65A} % resist
+\definecolor{filmc}{HTML}{5B7FA6}   % film to be patterned
+\definecolor{subsc}{HTML}{C9CDD2}   % substrate
+\definecolor{maskc}{HTML}{2B2B2B}   % chromium, opaque parts
+\definecolor{lightc}{HTML}{8E44AD}  % exposure light
+\definecolor{metalc}{HTML}{C8A24A}  % deposited metal
+\tikzset{
+  >={Stealth[length=4.5pt,width=3.6pt]},
+  every picture/.append style={line cap=round, line join=round},
+  lbl/.style={font=\footnotesize, inner sep=1.5pt},
+  tiny lbl/.style={font=\scriptsize, inner sep=1pt},
+  lvl/.style={line width=0.9pt},
+  guide/.style={gray, dash pattern=on 2pt off 1.5pt, line width=0.4pt},
+  ax/.style={->, line width=0.6pt},
+  dos/.style={dosc, line width=1pt},
+  flow/.style={->, elecc, line width=0.8pt},
+  hflow/.style={->, holec, line width=0.8pt},
+  ray/.style={->, lightc, line width=0.7pt},
+  photon/.style={->, tipc, line width=0.8pt, decorate, decoration={snake, amplitude=1.3pt, segment length=5pt, post length=4pt}},
+}
+% \electrode{x}{mu}{width}{height}: grey reservoir filled up to its electrochemical potential
+\newcommand{\electrode}[4]{%
+  \shade[top color=black!42, bottom color=white] (#1,#2) rectangle ++(#3,-#4);
+  \draw[lvl] (#1,#2) -- ++(#3,0);}
+% carriers
+\newcommand{\elec}[1]{\node[circle, draw=elecc, fill=white, text=elecc, inner sep=0pt, minimum size=6.5pt, line width=0.5pt] at (#1) {\fontsize{6}{6}\selectfont$\boldsymbol{-}$};}
+\newcommand{\hole}[1]{\node[circle, draw=holec, fill=white, text=holec, inner sep=0pt, minimum size=6.5pt, line width=0.5pt] at (#1) {\fontsize{6}{6}\selectfont$\boldsymbol{+}$};}
+% blocked path
+\newcommand{\blocked}[2]{\draw[#2, line width=1.1pt] ($(#1)+(-0.11,-0.11)$) -- ++(0.22,0.22) ($(#1)+(-0.11,0.11)$) -- ++(0.22,-0.22);}
+% photo with a caption line below it: \photo{width}{file}{caption}
+\newcommand{\photo}[3]{\begin{minipage}[t]{#1}\centering\vspace{0pt}\includegraphics[width=\linewidth]{photos/#2}\\[2pt]{\footnotesize #3\par}\end{minipage}}
+% photo with a scale bar: \scalephoto[colour]{width}{file}{bar length as a fraction of the width}{label}{caption}
+\newcommand{\scalephoto}[6][white]{\begin{minipage}[t]{#2}\centering\vspace{0pt}%
+\begin{tikzpicture}\node[inner sep=0pt, anchor=south west] (im) at (0,0) {\includegraphics[width=\linewidth]{photos/#3}};
+\path let \p1=(im.south east) in coordinate (e) at (#4*\x1,0);
+\draw[#1, line width=2pt, line cap=butt] (0.15,0.16) -- ++(e);
+\node[#1, anchor=south west, font=\scriptsize\bfseries, inner sep=0pt] at (0.15,0.23) {#5};\end{tikzpicture}\\[2pt]{\footnotesize #6\par}\end{minipage}}
+
+% ---------- Links ----------
+\RequirePackage[colorlinks=true, linkcolor=defc, urlcolor=defc, citecolor=defc]{hyperref}
+\RequirePackage[nameinlink,capitalise]{cleveref}
+\RequirePackage{bookmark}
+
+\setcounter{tocdepth}{2}
+\numberwithin{equation}{section}

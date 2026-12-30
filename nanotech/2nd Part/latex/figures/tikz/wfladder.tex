@@ -1,0 +1,13 @@
+% Work functions against band edges. Left metals: electron contacts; right: hole contacts. 1 eV = 1 cm
+\begin{tikzpicture}
+\newcommand{\lev}[4]{\draw[line width=1.6pt, #4] ({#1-0.42},{-#2}) -- ({#1+0.42},{-#2}); \node[tiny lbl, anchor=south, fill=white, inner sep=0.6pt] at (#1,{-#2+0.045}) {#3};}
+\newcommand{\semi}[4]{\fill[dosc!14] ({#1-0.6},{-#2}) rectangle ({#1+0.6},-2.55); \fill[elecc!16] ({#1-0.6},{-#3}) rectangle ({#1+0.6},-7.15); \draw[lvl, dosc] ({#1-0.6},{-#2}) -- ({#1+0.6},{-#2}); \draw[lvl, elecc] ({#1-0.6},{-#3}) -- ({#1+0.6},{-#3}); \node[tiny lbl, anchor=north] at (#1,{-#2}) {$-$#2}; \node[tiny lbl, anchor=south] at (#1,{-#3}) {$-$#3}; \node[tiny lbl, align=center, anchor=south] at (#1,-2.5) {#4};}
+\draw[ax] (-0.7,-7.3) -- (-0.7,-2.3) node[above, tiny lbl, anchor=south west, xshift=-14pt] {energy below vacuum (eV)};
+\foreach \e in {3,4,5,6,7} {\draw (-0.78,-\e) -- (-0.62,-\e); \node[tiny lbl, anchor=east] at (-0.82,-\e) {$-\e$}; \draw[gray!30, line width=0.3pt] (-0.6,-\e) -- (14.9,-\e);}
+\lev{0.2}{2.9}{Ca}{elecc} \lev{1.3}{3.7}{Mg}{elecc} \lev{2.4}{4.15}{Al}{elecc} \lev{3.5}{4.3}{Ag}{elecc}
+\semi{5.3}{4.0}{5.7}{a-Si:H} \semi{7.05}{4.05}{5.17}{c-Si (added)} \semi{8.95}{3.9}{5.4}{\ce{CH3NH3PbI3}}
+\lev{10.75}{5.0}{FTO}{holec} \lev{12.2}{5.1}{PEDOT:PSS}{holec} \lev{13.45}{5.25}{Au}{holec} \lev{14.5}{6.9}{\ce{MoO3}}{holec}
+\draw[flow, <->] (3.95,-4.2) .. controls (4.3,-4.05) .. (4.68,-3.98); \draw[hflow, <->] (9.57,-5.35) .. controls (10.0,-5.2) .. (10.3,-5.03);
+\node[lbl, align=center] at (1.85,-5.6) {\textbf{low work function}\\$\mu$ near $E_C$: exchanges \textcolor{elecc}{electrons}\\(electron contact, cathode)};
+\node[lbl, align=center] at (12.6,-3.6) {\textbf{high work function}\\$\mu$ near $E_V$: exchanges \textcolor{holec}{holes}\\(hole contact, anode)};
+\end{tikzpicture}

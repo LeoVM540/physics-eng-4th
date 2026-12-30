@@ -1,0 +1,35 @@
+% Left: the seven steps of CVD. Right: one ALD cycle (Al2O3 from TMA and water)
+\begin{tikzpicture}
+% ---- CVD
+\begin{scope}
+  \node[lbl] at (3.5,3.35) {\textbf{CVD: seven steps, all at the same time}};
+  \fill[defc!7] (0,0.25) rectangle (7.0,2.9);
+  \fill[subsc] (0,-0.35) rectangle (7.0,0); \fill[filmc] (0,0) rectangle (7.0,0.25);
+  \draw[->, line width=1pt, gray] (0.1,2.6) -- (1.5,2.6); \draw[->, line width=1pt, gray] (5.5,2.6) -- (6.9,2.6);
+  \newcommand{\gasmol}[1]{\fill[filmc] (#1) circle (0.10); \fill[tipc] ($(#1)+(0.14,0.05)$) circle (0.06); \fill[tipc] ($(#1)+(-0.13,0.07)$) circle (0.06);}
+  \gasmol{0.75,2.25} \gasmol{2.0,2.15} \gasmol{2.3,1.05} \fill[filmc] (3.3,0.35) circle (0.10); \fill[filmc] (4.2,0.35) circle (0.10);
+  \fill[tipc] (4.75,0.38) circle (0.06) (4.92,0.33) circle (0.06) (5.35,1.35) circle (0.06) (5.5,1.45) circle (0.06) (6.25,2.2) circle (0.06) (6.4,2.3) circle (0.06);
+  \draw[->, line width=0.6pt] (0.95,2.23) -- (1.8,2.17); \draw[->, line width=0.6pt] (2.05,2.0) -- (2.27,1.2); \draw[->, line width=0.6pt] (2.4,0.92) -- (3.18,0.46);
+  \draw[->, line width=0.6pt] (3.42,0.35) -- (4.08,0.35); \draw[->, line width=0.6pt] (4.88,0.48) -- (5.38,1.25); \draw[->, line width=0.6pt] (5.55,1.52) -- (6.2,2.12);
+  \foreach \n/\p in {1/{1.35,2.0},2/{2.45,2.3},3/{1.95,1.55},4/{2.95,0.85},5/{4.2,0.66},6/{5.3,0.75},7/{6.05,1.7}} \node[circle, fill=recc, text=white, inner sep=0.8pt, font=\tiny\bfseries] at (\p) {\n};
+  \node[tiny lbl, white] at (6.35,0.125) {film}; \node[tiny lbl] at (6.0,-0.175) {hot substrate};
+\end{scope}
+% ---- ALD
+\begin{scope}[shift={(7.9,0)}]
+  \node[lbl] at (4.2,3.35) {\textbf{ALD: one self-limiting half-reaction at a time}};
+  \newcommand{\aldcell}[2]{\begin{scope}[shift={(#1)}] \fill[subsc] (0,0) rectangle (3.95,-0.18); #2 \end{scope}}
+  \newcommand{\surfOH}[1]{\fill[elecc!80] (#1,0.11) circle (0.10); \fill[white, draw=black!50, line width=0.3pt] (#1,0.27) circle (0.06);}
+  \newcommand{\surfAl}[1]{\fill[elecc!80] (#1,0.11) circle (0.10); \fill[filmc] (#1,0.32) circle (0.12); \fill[tipc] ({#1-0.12},0.48) circle (0.06) ({#1+0.12},0.48) circle (0.06);}
+  \newcommand{\gasTMA}[2]{\fill[filmc] (#1,#2) circle (0.12); \fill[tipc] ({#1-0.13},{#2+0.12}) circle (0.06) ({#1+0.13},{#2+0.12}) circle (0.06) (#1,{#2-0.17}) circle (0.06);}
+  \newcommand{\gasWater}[2]{\fill[elecc!80] (#1,#2) circle (0.09); \fill[white, draw=black!50, line width=0.3pt] ({#1-0.1},{#2-0.08}) circle (0.05) ({#1+0.1},{#2-0.08}) circle (0.05);}
+  \newcommand{\surfDone}[1]{\fill[elecc!80] (#1,0.11) circle (0.10); \fill[filmc] (#1,0.32) circle (0.12); \fill[elecc!80] (#1,0.53) circle (0.10); \fill[white, draw=black!50, line width=0.3pt] (#1,0.68) circle (0.05);}
+  \aldcell{0,1.85}{\foreach \x in {0.35,0.95,1.55} {\surfOH{\x}} \foreach \x in {2.2,2.8,3.4} {\surfAl{\x}} \gasTMA{0.75}{0.92} \gasTMA{1.6}{1.0} \draw[->, line width=0.5pt] (1.0,0.75) -- (1.25,0.42);}
+  \aldcell{4.35,1.85}{\foreach \x in {0.35,0.95,1.55,2.2,2.8,3.4} {\surfAl{\x}} \draw[->, gray, line width=1pt] (0.6,0.95) -- (3.2,0.95);}
+  \aldcell{0,-0.17}{\foreach \x in {0.35,0.95,1.55} {\surfAl{\x}} \foreach \x in {2.2,2.8,3.4} {\surfDone{\x}} \gasWater{0.7}{1.0} \gasWater{1.55}{1.05} \draw[->, line width=0.5pt] (0.85,0.85) -- (1.15,0.62);}
+  \aldcell{4.35,-0.17}{\foreach \x in {0.35,0.95,1.55,2.2,2.8,3.4} {\surfDone{\x}} \draw[->, gray, line width=1pt] (0.6,1.05) -- (3.2,1.05);}
+  \node[tiny lbl] at (1.97,1.5) {\textbf{1} TMA pulse: reacts with --OH};
+  \node[tiny lbl] at (6.32,1.5) {\textbf{2} purge: it stopped by itself};
+  \node[tiny lbl] at (1.97,-0.52) {\textbf{3} H$_2$O pulse: removes --CH$_3$};
+  \node[tiny lbl] at (6.32,-0.52) {\textbf{4} purge: one layer, --OH again};
+\end{scope}
+\end{tikzpicture}

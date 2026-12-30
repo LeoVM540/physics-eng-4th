@@ -1,0 +1,42 @@
+\section{Doubtful points and open questions}
+\label{sec:checks}
+Things in the slides that do not add up. The original is kept, and here is what these notes use. Ask about the first group: it can change an answer.
+
+\begin{table}[H]\centering\small\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{1.75cm}>{\raggedright\arraybackslash}p{6.1cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Where & What it says & Problem, and what these notes use\\\midrule
+\slide{CH 4} & A positive voltage moves the electrochemical potential to higher values. & For electrons it goes \textbf{down}: page 12 of the same chapter and \slide{WHY 14} do it that way, as in \cref{sec:principle}.\\
+\slide{CH 4} & The Fermi level is the average energy of the outer electrons. & An intuition, not the definition. Here it is $\partial G/\partial n$, from \slide{WHY 2--3}.\\
+\slide{WHY 9} & Work function, electrochemical potential and Fermi level are equivalent. & They are related, $\phi=E_\mathrm{vac}-\mu$, but when one goes up the other goes down.\\
+\slide{OPT 28} & X-ray example with a gap of \SI{15}{mm}. & The solution uses \SI{15}{\micro m}, and writes the factor 0.7 without applying it: \SI{136}{nm} without it, \SI{95}{nm} with it.\\
+\slide{OPT 23} & Depth of focus of \SI{54}{nm} for NA 1.35. & The formula that fits the other immersion column, $n\lambda/2\mathrm{NA}^2$, gives \SI{76}{nm}.\\
+\slide{OPT 25, 49} & Resolution of g-line, i-line, KrF, ArF: 950, 450, 250, \SI{90}{nm} on one slide; 400, 350, 150, \SI{80}{nm} on the other. & Probably different $k_1$ and NA. The first
+list is the one used here, as in \slide{OPT 23}.\\
+\slide{AFM 10} & Local CVD with a voltage pulse of mV. & Breaking a molecule takes some eV: volts are expected, as in \slide{AFM 9} (2--\SI{30}{V}).\\
+\slide{EBL 18, AFM 22} & FIB has better resolution than e-beam (first slide); e-beam $<\SI{5}{nm}$, FIB $\approx\SI{20}{nm}$ (second). & FIB has less proximity effect, but a larger spot. The table of
+\slide{AFM 22} is used.\\
+\slide{AFM 18} & The resolution of dip-pen is 4--5 orders of magnitude greater than that of others. & It can only be the \emph{number of dots per area} of an array, not the width of a line (30--\SI{80}{nm}).\\
+\slide{TFT 68} & The monolayer gives ``increased grain boundary''. & The images of \slide{TFT 73} show larger grains, that is, \emph{fewer} boundaries.\\\bottomrule
+\end{tabularx}
+\caption{Points that can change an answer.}\label{tab:checks}
+\end{table}
+
+\noindent\textbf{Small slips}, without consequences:
+\begin{itemize}
+ \item \slide{OPT 13} volume per photon \SI{3.3e-22}{cm^3}: it is \num{3.0e-22}, and the \SI{0.67}{nm} are right. \slide{OPT 44} EUV mirrors with ``hundreds of layers'' and a laser of \SI{200}{kW}: the
+       review gives about 40 pairs and \SI{40}{kW}. The review calls the i-line an excimer laser: it is a mercury lamp.
+ \item \slide{DEP 4} is titled ``Chemical Vapor Deposition (PVD)''. \slide{DEP 7} microwaves at \SI{2.54}{GHz}: the usual value is 2.45. \slide{DEP 8} the fragments of silane are written as ions: most are neutral
+       radicals. \slide{DEP 14} below \SI{e-6}{mbar} is for evaporation: sputtering needs some \SI{10}{mTorr} of argon.
+ \item \slide{CH 7} the hole layer lets holes pass ``while blocking the holes'': the electrons. \slide{WHY 11} the ultraviolet technique is written XPS: it is UPS. \slide{SI 3} \SI{100}{mW}: per \si{cm^2}.
+       \slide{TFT 68} octadecyltrichlorosilane is OTS, not HMDS. \slide{TFT 71} the article is Nature \textbf{431}, 963.
+\end{itemize}
+
+\medskip\noindent\textbf{Questions for the teacher}
+\begin{enumerate}
+ \item Which definition of $\mu$ do you want in the exam: the intuitive one of the chapter or $\partial G/\partial n$?
+ \item Do we have to derive the equations of the diode and the transistor, or only explain them with the diagram?
+ \item Do we have to know the numbers of \cref{tab:generations} by heart? And in the X-ray example, does the 0.7 count?
+\end{enumerate}
+
+\medskip\noindent\textbf{Images.} Drawings and plots are made for these notes. The photographs come from the slides, which take them from the works cited in each caption: for personal study only.

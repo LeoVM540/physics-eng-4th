@@ -1,0 +1,34 @@
+% From levels to bands to a density of states
+\begin{tikzpicture}
+\begin{scope}
+  \node[lbl] at (2.05,4.35) {\textbf{More atoms, more levels}};
+  \draw[ax] (-0.25,0.2) -- (-0.25,4.0); \node[tiny lbl, rotate=90] at (-0.45,2.1) {energy};
+  \draw[lvl] (0.05,2) -- (0.7,2); \elec{0.37,2}
+  \foreach \y in {1.6,2.4} \draw[lvl] (1.05,\y) -- (1.7,\y); \elec{1.25,1.6} \elec{1.5,1.6}
+  \foreach \y in {1.32,1.76,2.24,2.68} \draw[lvl] (2.05,\y) -- (2.7,\y); \elec{2.25,1.32} \elec{2.5,1.32} \elec{2.25,1.76} \elec{2.5,1.76}
+  \fill[elecc!30] (3.1,1.15) rectangle (4.1,2.0); \fill[dosc!12] (3.1,2.0) rectangle (4.1,2.85); \draw[dosc, line width=0.7pt] (3.1,1.15) rectangle (4.1,2.85);
+  \foreach \y in {1.25,1.35,...,2.80} \draw[dosc!50, line width=0.2pt] (3.1,\y) -- (4.1,\y);
+  \draw[lvl] (3.1,2.0) -- (4.1,2.0); \node[tiny lbl, anchor=west] at (4.12,2.0) {$\mu$};
+  \foreach \x/\t in {0.37/1,1.37/2,2.37/4,3.6/{$N$ atoms}} \node[tiny lbl] at (\x,0.55) {\t};
+  \node[tiny lbl, align=center] at (3.6,3.12) {a band};
+\end{scope}
+\begin{scope}[shift={(5.05,0)}]
+  \node[lbl] at (2.45,4.35) {\textbf{Silicon: why there is a gap}};
+  \draw[ax] (0,0.2) -- (0,4.0); \draw[ax] (0,0.2) -- (4.9,0.2); \node[tiny lbl, anchor=north] at (3.45,0.12) {distance between atoms};
+  \fill[dosc!18, draw=dosc, line width=0.7pt] (4.7,2.75) .. controls (3.6,2.75) and (3.0,2.6) .. (2.35,2.15) .. controls (2.0,2.35) and (1.6,2.62) .. (0.45,2.85) -- (0.45,3.9) .. controls (1.4,3.75) and (2.6,2.95) .. (4.7,2.75);
+  \fill[elecc!28, draw=dosc, line width=0.7pt] (4.7,1.45) .. controls (3.6,1.45) and (3.0,1.7) .. (2.35,2.15) .. controls (2.0,1.95) and (1.6,1.72) .. (0.45,1.6) -- (0.45,0.5) .. controls (1.4,0.65) and (2.6,1.2) .. (4.7,1.45);
+  \draw[guide] (1.35,0.2) -- (1.35,3.95); \node[tiny lbl, anchor=north] at (1.35,0.12) {2.35 \AA}; \draw[<->, line width=0.6pt] (1.35,1.78) -- (1.35,2.60); \node[tiny lbl, anchor=west] at (1.4,2.18) {$E_g$};
+  \node[tiny lbl, anchor=west] at (4.35,2.95) {3p}; \node[tiny lbl, anchor=west] at (4.35,1.25) {3s};
+  \node[tiny lbl, anchor=west] at (0.55,3.15) {$4N$ empty}; \node[tiny lbl, anchor=west] at (0.55,1.18) {$4N$ full};
+\end{scope}
+\begin{scope}[shift={(10.75,0)}]
+  \node[lbl] at (2.4,4.35) {\textbf{Turned sideways: $g(E)$}};
+  \fill[elecc!30] (0,0.6) -- plot[domain=0.6:2.3, samples=30, variable=\y] ({1.25*sqrt(\y-0.6)},{\y}) -- (0,2.3) -- cycle; \draw[dos] plot[domain=0.6:3.4, samples=40, variable=\y] ({1.25*sqrt(\y-0.6)},{\y}); \draw[ax, gray] (0,0.35) -- (0,4.0);
+  \draw[lvl] (-0.15,2.3) -- (2.05,2.3); \node[lbl, anchor=west] at (2.05,2.3) {$\mu$}; \node[tiny lbl, align=center, anchor=north] at (0.95,0.35) {metal:\\always states at $\mu$};
+  \begin{scope}[shift={(2.95,0)}]
+   \fill[elecc!30] (0,0.6) -- plot[domain=0.6:1.65, samples=30, variable=\y] ({1.25*sqrt(1.65-\y)},{\y}) -- cycle; \draw[dos] plot[domain=0.6:1.65, samples=40, variable=\y] ({1.25*sqrt(1.65-\y)},{\y}); \draw[dos] plot[domain=2.75:3.8, samples=40, variable=\y] ({1.25*sqrt(\y-2.75)},{\y}); \draw[ax, gray] (0,0.35) -- (0,4.0);
+   \draw[lvl] (-0.15,2.2) -- (1.5,2.2); \node[lbl, anchor=west] at (1.5,2.2) {$\mu$}; \node[tiny lbl, anchor=east] at (-0.03,2.75) {$E_C$}; \node[tiny lbl, anchor=east] at (-0.03,1.65) {$E_V$};
+   \node[tiny lbl, align=center, anchor=north] at (0.75,0.35) {semiconductor:\\none at $\mu$};
+  \end{scope}
+\end{scope}
+\end{tikzpicture}

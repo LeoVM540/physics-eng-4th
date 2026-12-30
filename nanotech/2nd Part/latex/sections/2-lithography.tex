@@ -1,0 +1,419 @@
+\section{Lithography: drawing the pattern}
+\label{sec:litho}
+
+\subsection{From a drawing to a film}
+Lithography copies a drawing into a film. The \textbf{resist} is the go-between: something writes in it (light, electrons, ions,
+pressure or a tip), and then the resist protects what is below while the drawing is transferred. All the techniques of this section
+share the steps of \cref{fig:workflow}. What changes from one to the next is \textbf{who writes}, and that decides the resolution, the
+speed and the price.
+
+\begin{figure}[H]\centering\input{figures/tikz/workflow}
+\caption{The common process \slide{OPT 5--8}, drawn for a positive resist. Direct etch starts with the film already on the wafer and
+removes what is not covered. Lift-off starts with the resist and removes the film that landed on it.}
+\label{fig:workflow}\end{figure}
+
+\noindent\textbf{Steps:} clean and dehydrate the wafer; prime and spin-coat the resist; soft bake (drives the solvent out); expose; develop;
+etch or lift off; strip the resist. Everything must stay aligned with the previous layer.
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+ & Direct etch & Lift-off\\\midrule
+Order & film first, resist on top & resist first, film on top\\
+Good & clean edges and high yield: the industry's choice & patterns any metal without etching it: very popular in R\&D\\
+Bad & most metals are hard to etch in a dry plasma (RIE). Wet etching is easy but isotropic: it also eats sideways and widens the
+ pattern & ragged edges, and metal debris falls back on the wafer: low yield, almost never used in industry\\
+Needs & an anisotropic (dry) etch to keep the size & a film that does \emph{not} cover the resist walls: evaporation, not CVD
+ (\cref{sec:stepcov})\extra\\\bottomrule
+\end{tabularx}
+\caption{The two ways to transfer the pattern \slide{OPT 6--8}.}\label{tab:etchlift}
+\end{table}
+
+\paragraph{The mask} \slide{OPT 9, 11} is a glass (quartz) plate with a chromium film. An electron beam writes the drawing on it once, slowly;
+the chromium left is opaque. From then on, each exposure copies the whole drawing in one shot. That is the great divide of this
+section: techniques \emph{with} a mask or a mould are fast (parallel) but every new design is expensive. Techniques \emph{without} it are
+slow (point by point) but changing the design is free.
+
+\paragraph{The resist} \slide{OPT 12--15} is a liquid spun on the wafer with three ingredients: \textbf{resin} (the binder: adhesion and
+chemical resistance), \textbf{sensitizer} (the photoactive compound) and \textbf{solvent} (keeps it liquid; its amount sets the viscosity
+and so the thickness). In a \textbf{positive} resist the exposed part dissolves; in a \textbf{negative} one the exposed part stays. A
+good resist works like a switch: below a dose $D_0$ nothing happens and above $D_f$ all of it is gone. How abrupt the switch is, is the
+\textbf{contrast}
+\begin{equation}
+ \gamma=\frac{1}{\log_{10}(D_f/D_0)}, \label{eq:contrast}
+\end{equation}
+where the dose is in \si{mJ/cm^2} (intensity $\times$ time) and $D_f$ is also called the sensitivity. A resist with high $\gamma$ turns a
+blurred image into a steep wall. Typical values: $\gamma=2$--$3$, $D_f\approx\SI{100}{mJ/cm^2}$ for g- and i-line resists;
+$\gamma=5$--$10$, $D_f\approx20$--$\SI{40}{mJ/cm^2}$ for DUV resists. They are not constants of the resist: the developer, the bake,
+$\lambda$ and the substrate change them.
+
+\begin{figure}[H]\centering
+\begin{minipage}[t]{0.47\linewidth}\centering\vspace{0pt}\includegraphics{plots/resist_contrast.pdf}\\[2pt]
+{\footnotesize Resist left after development (computed with \cref{eq:contrast}). The i-line resist needs $D_f/D_0=2.5$ to switch; the
+DUV one only 1.4.\par}\end{minipage}\hfill
+\photo{0.47\linewidth}{standing-waves}{Standing waves: the light reflected by the wafer interferes with the incoming light and leaves
+ridges on the wall. An antireflective coating (ARC) avoids them \slide{OPT 15}. Image: lithoguru.com}
+\caption{What a real resist does with a perfect image.}\label{fig:resist}
+\end{figure}
+
+\begin{numbers}[: how many photons does a resist see? \slide{OPT 13}]
+At $\lambda=\SI{436}{nm}$ a photon has $E=hc/\lambda=\SI{4.56e-19}{J}$ (\SI{2.84}{eV}). A dose of \SI{150}{mJ/cm^2} is then
+$0.150/4.56\times10^{-19}=\SI{3.3e17}{photons/cm^2}$. Spread over \SI{1}{\micro m} of resist, each photon has
+\SI{3.0e-22}{cm^3} for itself, so they are $(\SI{3.0e-22}{cm^3})^{1/3}=\SI{0.67}{nm}$ apart. At this wavelength light is a smooth paint.
+Keep the number: in EUV it stops being true (\cref{sec:euv}). \checkflag{the slide writes 3.3e-22 for the volume; its 0.67 nm needs
+3.0e-22}
+\end{numbers}
+
+% ------------------------------------------------------------------------------------------------
+\subsection{Optical lithography: contact, proximity and projection}
+\label{sec:optical}
+The light passes through the openings of the mask and bends at their edges. All of optical lithography is a fight against that
+diffraction. The three ways of exposing differ in \emph{where} the wafer sits: just behind the mask, where the shadow is still
+recognisable (near field, Fresnel), or far away, where a lens has to rebuild the image (far field, Fraunhofer) \slide{OPT 17--19}.
+
+\tech{Contact and proximity printing \slide{OPT 19--20, AFM 22}}
+{A UV lamp shines through a mask that touches the resist (contact) or floats some microns above it (proximity). The result is a
+1:1 shadow of the mask on the whole wafer.}
+{The shadow of a slit of width $W$ is sharp close to the mask and blurs as the light travels the gap $Z$. The number that decides is
+$W^2/\lambda Z$: well above 1 the shadow has the shape of the slit, near 1 it is a blur. The smallest useful line is
+$W_\mathrm{min}\approx0.7\sqrt{\lambda Z}$. The gap can never be zero because the resist itself has a thickness.}
+{simple and cheap (no lens), and the whole wafer at once: very high throughput.}
+{contact scratches and dirties the mask; proximity saves the mask but loses resolution. The mask must be as fine as the final pattern
+because there is no reduction.}
+{features of 1--\SI{100}{\micro m}: laboratories, sensors, contacts of test devices.}
+
+\tech{Projection printing \slide{OPT 19, 21--27, AFM 22}}
+{A lens forms the image of the mask on the wafer, field by field, usually 4 times smaller\extra. The mask is never touched. The machine
+that does it is called a stepper or scanner.}
+{A pattern of period $P$ sends light into diffraction orders; the fine detail travels at the largest angles. The lens only collects
+what arrives inside its aperture, $\mathrm{NA}=n\sin\theta$, and what it misses is lost detail. That is why even a point becomes a disk
+with rings (the Airy pattern). \textbf{Rayleigh's criterion}: two points are resolved when the centre of one falls on the first dark ring
+of the other, which gives $R=0.61\,\lambda/\mathrm{NA}$.}
+{the mask lasts and is easier to make (it is larger than the pattern); more than 100 wafers per hour; nanometric resolution.}
+{very expensive optics. Everything that improves the resolution (smaller $\lambda$, larger NA) shrinks the depth of focus, so the wafer has
+to be flatter and the resist thinner.}
+{all commercial chips.}
+
+\begin{figure}[H]\centering\input{figures/tikz/exposure}\\[4pt]\includegraphics{plots/slit_profiles.pdf}
+\caption{Same slit ($W=\SI{2}{\micro m}$, $\lambda=\SI{365}{nm}$), three exposures. Below each one, the light that reaches the resist,
+computed with scalar diffraction\extra; the gray band is the ideal image. In contact the edges are right but the light ripples. With a
+\SI{10}{\micro m} gap the slit becomes a hill. The projection lens recovers flat top and sharp edges from far away.}
+\label{fig:exposure}\end{figure}
+
+\begin{keybox}[: resolution and depth of focus \slide{OPT 20--24}]
+\begin{align}
+ \text{Proximity:}\quad & \frac{W^2}{\lambda Z}>1 \;\Rightarrow\; W_\mathrm{min}\approx0.7\sqrt{\lambda Z} \label{eq:prox}\\
+ \text{Projection:}\quad & R=\frac{P}{2}=k_1\frac{\lambda}{\mathrm{NA}},\qquad \mathrm{NA}=n\sin\theta \label{eq:rayleigh}\\
+ \text{Depth of focus:}\quad & \mathrm{DOF}=k_2\frac{\lambda}{\mathrm{NA}^2}\;\;(\mathrm{NA}\le0.5) \quad\text{or}\quad
+  \frac{k_3\,\lambda}{2\left(1-\sqrt{1-\mathrm{NA}^2}\right)}\;\;(\mathrm{NA}>0.5) \label{eq:dof}
+\end{align}
+$W$: opening in the mask; $Z$: gap; $R$: half-pitch (half the period $P$); $n$: index of the medium under the lens; $\theta$: half-angle of
+the cone it collects. $k_1=0.61$ is Rayleigh's value. In practice $k_1$ measures how good the lens, the resist and the process are; below
+0.25 one exposure cannot print lines\extra.
+\end{keybox}
+
+\begin{numbers}[: why the lens won]
+i-line, $\lambda=\SI{365}{nm}$. \textbf{Proximity} with $Z=\SI{10}{\micro m}$: $0.7\sqrt{0.365\times10}=\SI{1.3}{\micro m}$.
+\textbf{Contact}, where the ``gap'' is \SI{0.5}{\micro m} of resist: \SI{0.30}{\micro m}, but the mask suffers. \textbf{Projection} with
+$\mathrm{NA}=0.5$: $0.61\times365/0.5=\SI{445}{nm}$, with the mask centimetres away.\par\smallskip
+\textbf{Class example \slide{OPT 28}:} X-ray proximity, photons of \SI{1}{keV}. $\lambda=hc/E=\SI{1.24}{nm}$ and $Z=\SI{15}{\micro m}$ give
+$\sqrt{\lambda Z}=\SI{136}{nm}$. \checkflag{the statement says 15 mm but the solution uses 15 $\mu$m; it also writes 0.7 in the formula and
+then leaves it out. With it, $W_\mathrm{min}=95$ nm}
+\end{numbers}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & g-line & i-line & KrF & KrF & ArF & ArF immersion & ArF immersion\\\midrule
+$\lambda$ (nm) & 436 & 365 & 248 & 248 & 193 & 193 in water & 193 in water\\
+NA & 0.28 & 0.50 & 0.50 & 0.70 & 0.93 & 1.20 & 1.35\\
+$k_1$ & 0.61 & 0.61 & 0.50 & 0.35 & 0.43 & 0.40 & 0.26\\
+$R=P/2$ (nm) & 950 & 450 & 250 & 124 & 90 & 65 & 38\\
+DOF ($\pm$ nm) & 2780 & 730 & 500 & 253 & 111 & 95 & 54\\\bottomrule
+\end{tabular}
+\caption{Five generations of projection lithography \slide{OPT 23}. The g- and i-lines come from mercury lamps; KrF and ArF are excimer
+lasers. \checkflag{the last DOF does not follow the formula of the others, $n\lambda/2\mathrm{NA}^2$, which gives 76 nm}}\label{tab:generations}
+\end{table}
+
+\begin{figure}[H]\centering\includegraphics{plots/resolution_map.pdf}
+\caption{The same table drawn as $R$ against $\lambda/\mathrm{NA}$, plus EUV. Moving \emph{left} is buying a better machine (shorter
+$\lambda$, larger NA). Moving \emph{down} is using the same machine better (smaller $k_1$), which is what \cref{sec:ret} is about. The gray
+region cannot be reached in one exposure\extra.}
+\label{fig:resmap}\end{figure}
+
+% ------------------------------------------------------------------------------------------------
+\subsection{Resolution enhancement: five tricks to go below Rayleigh}
+\label{sec:ret}
+The industry stayed at \SI{193}{nm} for years (F$_2$ at \SI{157}{nm} never left research), so the improvement had to come from the other terms of
+\cref{eq:rayleigh}. The first three tricks change the mask or the lamp and lower $k_1$. The fourth raises NA. The fifth does not improve
+the image at all: it prints the pattern in two halves \slide{OPT 29--42}.
+
+\begin{figure}[H]\centering\input{figures/tikz/ret}
+\caption{Top: which diffraction orders enter the lens and the image they make. One order alone gives uniform light; an image needs at least
+\textbf{two orders that interfere}. Bottom: the other three tricks.}
+\label{fig:ret}\end{figure}
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}Xl>{\raggedright\arraybackslash}p{4.0cm}@{}}
+\toprule
+Trick & Idea & Acts on & Drawbacks\\\midrule
+\textbf{OPC} \newline optical proximity correction & Diffraction rounds the corners and shortens the lines. So the mask is drawn distorted
+ on purpose (extra squares on the corners) and the distorted image comes out right. & $k_1\downarrow$ & much more complex masks and heavy
+ computation\\\addlinespace
+\textbf{PSM} \newline phase-shift mask & Neighbouring openings send light with opposite phase (\ang{180}). Between them the fields cancel
+ instead of adding: a dark line. \emph{Alternating}: the quartz is thinner in every other opening. \emph{Attenuated}: the ``dark'' parts
+ let a little light through, shifted. & $k_1\downarrow$, contrast $\uparrow$ & difficult and expensive mask; suited to regular
+ patterns\extra\\\addlinespace
+\textbf{OAI} \newline off-axis illumination & Light arrives tilted. The lens loses one of the first orders but catches the other together with
+ order 0: two orders, so there is an image. \emph{Quadrupole}: best for horizontal and vertical lines. \emph{Annular}: gains less but
+ works in any direction. & $k_1\downarrow$, DOF $\uparrow$ & little help for isolated features. It is the easiest and cheapest of
+ all\\\addlinespace
+\textbf{Immersion} & Water between the lens and the wafer: $\mathrm{NA}=n\sin\theta$ can exceed 1. Same as using
+ $\lambda/n=193/1.44=\SI{134}{nm}$. Water absorbs under 5\,\% in \SI{6}{mm} and respects the lens and the resist. & NA $\uparrow$ (1.35) &
+ a simple idea but a very complex machine (in production since 2004)\\\addlinespace
+\textbf{Double \newline patterning} & Lines too close to print together are split between two masks, each with twice the space. In \emph{double
+ exposure} both go to the same resist, so their faint light still adds up. In \emph{double patterning} each has its own resist and its own
+ etch: no cross-talk. & beats $k_1=0.25$ & twice the steps and the price; the second mask must be aligned to a few nm\extra\\\bottomrule
+\end{tabularx}
+\caption{The five resolution enhancement techniques \slide{OPT 29--42}.}\label{tab:ret}
+\end{table}
+
+\begin{figure}[H]\centering
+\photo{0.27\linewidth}{sem-single}{Single exposure: neighbouring lines merge}\hspace{0.05\linewidth}
+\photo{0.27\linewidth}{sem-double-exposure}{Double exposure: separated, but still blurred}\hspace{0.05\linewidth}
+\photo{0.27\linewidth}{sem-double-pattern}{Double patterning: clean and separate}
+\caption{The same pattern printed in three ways, seen by SEM after the etch \slide{OPT 42}.}\label{fig:semdouble}
+\end{figure}
+
+% ------------------------------------------------------------------------------------------------
+\subsection{Extreme ultraviolet (EUV)}
+\label{sec:euv}
+\tech{EUV lithography \slide{OPT 43--50, EUV}}
+{Projection lithography with $\lambda=\SI{13.5}{nm}$. At this wavelength everything absorbs, glass and air included, so the whole machine is in
+vacuum and works with mirrors instead of lenses. Even the mask is a mirror.}
+{\textbf{Source:} a \SI{40}{kW} CO$_2$ laser hits tin droplets of \SI{27}{\micro m}. The tin becomes a plasma, and its highly charged ions emit
+at \SI{13.5}{nm}. \textbf{Mirrors:} a normal metal reflects almost nothing here, so each mirror is a stack of about 40 Mo/Si pairs. Every
+interface reflects a little, and if the period is $\approx\lambda/2$ all the reflections add in phase: it is Bragg's law of the 1st part used to
+build a mirror. Each one returns 70\,\% at best. \textbf{Resolution:} still $R=k_1\lambda/\mathrm{NA}$, now with $\lambda$ 14 times shorter and
+$\mathrm{NA}=0.33$.}
+{\SI{22}{nm} lines with normal illumination and \SI{18}{nm} off-axis, in \emph{one} exposure where \SI{193}{nm} needs several masks. About
+140 wafers per hour. With $\mathrm{NA}=0.55$ (in development in the review) it goes to $\approx\SI{8}{nm}$.}
+{huge and very expensive; megawatts from the plug for \SI{250}{W} of EUV. Tin dirties the collector (hydrogen cleans it: \ce{Sn + 4H -> SnH4}).
+The light reaches the mask at \ang{6}, so the absorber casts shadows and horizontal lines print differently from vertical ones. Few photons
+means rough edges.}
+{the critical layers of the most advanced chips (7 nm node and beyond).}
+
+\begin{figure}[!htb]\centering
+\begin{minipage}[c]{0.70\linewidth}\centering\resizebox{\linewidth}{!}{\input{figures/tikz/euv}}\end{minipage}\hfill
+\begin{minipage}[c]{0.27\linewidth}\centering
+\includegraphics[width=\linewidth]{photos/euv-plasma}\\{\footnotesize Tin plasma in the source}\\[5pt]
+\includegraphics[width=\linewidth]{photos/euv-mirror}\\{\footnotesize Collector mirror}\end{minipage}
+\caption{How it works. From the droplet to the wafer everything is reflection. Inset: the Mo/Si Bragg mirror. Photos: ASML, in Fu \emph{et
+al.}, J. Microelectron. Manuf. 2, 19020202 (2019).}\label{fig:euv}\end{figure}
+
+\begin{numbers}[: where the power goes, and why the edges are rough]
+\textbf{Power} \slide{EUV}: EUV power = laser $\times$ conversion $\times$ transmission $\times$ (1 $-$ dose overhead). With \SI{40}{kW}, 6\,\%
+and 10\,\%, the \SI{250}{W} delivered mean a transmission of 12\,\%. Then come about ten mirrors\extra: $0.7^{10}\approx3\,\%$ reaches the
+wafer.\par\smallskip
+\textbf{Noise}\extra: one photon carries \SI{91.8}{eV} instead of the \SI{6.4}{eV} of ArF, so the same dose brings 14 times fewer. At
+\SI{30}{mJ/cm^2} each \si{nm^2} receives 291 photons of \SI{193}{nm} but only 20 of \SI{13.5}{nm}. Counting noise is $1/\sqrt N$: 6\,\% against
+22\,\%. The paint of the g-line has become rain: some points of the edge get more drops than others.
+\end{numbers}
+
+\begin{figure}[H]\centering
+\photo{0.36\linewidth}{euv-lines-low}{Dose \SI{30.4}{mJ/cm^2}: width \SI{16.4}{nm}, roughness \SI{6.1}{nm}}\hspace{0.08\linewidth}
+\photo{0.36\linewidth}{euv-lines-high}{Dose \SI{59.7}{mJ/cm^2}: width \SI{16.2}{nm}, roughness \SI{3.4}{nm}}
+\caption{What you get: lines of \SI{16}{nm} with two doses (the resist formula also changes a little). More photons, smoother edges, but
+fewer wafers per hour. This is the \textbf{RLS triangle}: resolution, line-edge roughness and sensitivity cannot all improve at once. Images:
+C.~Popescu, Univ. of Birmingham, in Fu \emph{et al.} (2019).}\label{fig:euvlines}
+\end{figure}
+
+% ------------------------------------------------------------------------------------------------
+\subsection{Electron-beam lithography (EBL)}
+\label{sec:ebl}
+\tech{Electron-beam lithography \slide{EBL 1--16}}
+{A focused electron beam draws directly on the resist, point by point and without a mask. It is a scanning electron microscope used as a pen.}
+{A hot or a field-emission tip gives the electrons, a high voltage accelerates them, and magnetic lenses focus them
+($\mathbf F=-e(\mathbf E+\mathbf v\times\mathbf B)$; electrostatic lenses have more aberrations). Coils move the spot and a blanker cuts
+the beam between shapes. The electrons break the chains of the resist (usually PMMA, positive), and the exposed part dissolves. The wavelength is
+below \SI{0.1}{nm}, so \textbf{diffraction is no longer the limit}, and the spot can be smaller than \SI{5}{nm}. The limit is now
+\textbf{scattering}: electrons bounce in the resist and in the substrate, and some come back out microns away. The dose of one line leaks
+into its neighbours: that is the \textbf{proximity effect}.}
+{resolution below \SI{10}{nm}; no mask, so changing the design is free; automatic and precise; large depth of focus.}
+{point by point means slow: about 8 hours for one chip; it needs high vacuum ($10^{-6}$--$10^{-9}$ Torr); the proximity effect has to be
+corrected by giving less dose where the pattern is dense.}
+{writing the masks of optical lithography, research devices and very small series.}
+
+\begin{figure}[H]\centering
+\begin{minipage}[c]{0.62\linewidth}\centering\resizebox{\linewidth}{!}{\input{figures/tikz/ebl}}\end{minipage}\hfill
+\begin{minipage}[c]{0.35\linewidth}\centering\includegraphics[width=\linewidth]{photos/ebl-proximity}\\[2pt]
+{\footnotesize One dose for everything: the middle of the dense group is right, but the isolated lines, the edges and the corners are
+under-exposed, because no neighbour helps them. Image: Univ.\ of Washington \slide{EBL 12}\par}\end{minipage}
+\caption{How it works: the column (left) and the two ways of scanning (centre). Raster goes over every pixel; vector jumps from shape to
+shape, which is faster for sparse patterns, but the beam needs time to settle after each jump \slide{EBL 10}. Right: the proximity effect in a real
+pattern.}\label{fig:ebl}\end{figure}
+
+\begin{figure}[H]\centering\includegraphics{plots/ebeam_scattering.pdf}
+\caption{Where the electrons go, from a Monte Carlo simulation of \SI{100}{nm} of PMMA on silicon\extra. Red: electrons that come back
+out (17\,\% at both energies). At \SI{30}{kV} they return over a much wider area. Right: lines of \SI{0.2}{\micro m} written with the
+\emph{same} beam dose. In the middle of the dense group a line receives 22\,\% more than the isolated one, and at its edge 11\,\%, because it also collects
+what its neighbours scatter.}\label{fig:mc}\end{figure}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Electron source & Brightness (\si{A.cm^{-2}.sr^{-1}}) & Source size & Energy spread (eV) & Vacuum (Torr)\\\midrule
+W filament (hot) & $10^5$ & \SI{25}{\micro m} & 2--3 & $10^{-6}$\\
+LaB$_6$ (hot) & $10^6$ & \SI{10}{\micro m} & 2--3 & $10^{-8}$\\
+Thermal field emission & $10^8$ & \SI{25}{nm} & 0.9 & $10^{-9}$\\
+Cold field emission & $10^9$ & \SI{5}{nm} & 0.22 & $10^{-10}$\\\bottomrule
+\end{tabular}
+\caption{The better the source, the better the vacuum it needs \slide{EBL 4}. Small and bright: a fine spot with enough current. Small energy
+spread: every electron is focused at the same point.}\label{tab:guns}
+\end{table}
+
+\begin{numbers}[: photon against electron]
+An electron at \SI{10}{kV} has $\lambda=h/\sqrt{2meV}=\SI{0.012}{nm}$, 1000 times less than EUV light. If diffraction were the only limit,
+EBL would write atoms. It writes $\approx\SI{10}{nm}$ because the electron is light and changes direction easily. The next technique solves this
+with a heavier particle.
+\end{numbers}
+
+% ------------------------------------------------------------------------------------------------
+\subsection{Focused ion beam (FIB)}
+\label{sec:fib}
+\tech{Focused ion beam \slide{EBL 17--29}}
+{The same idea with ions, usually Ga$^+$ at \SI{30}{kV}. Since they are heavy, they do more than expose a resist: they can see, cut and
+deposit in the same machine.}
+{\textbf{Source:} a needle wetted with liquid gallium in front of an extractor. The field pulls the liquid and the surface tension holds it;
+the balance is a cone (the Taylor cone) so sharp that ions leave its apex by field evaporation. For lighter ions there are gas sources
+(H, He) and alloys (Au/Si, Au/Si/Be). \textbf{In the sample:} an ion weighs over $10^5$ times more than an electron\extra. It goes almost
+straight, stops soon and hardly bounces back, so there is almost no proximity effect. If it hits hard enough it knocks atoms out (\textbf{milling}).
+If a precursor gas is adsorbed on the surface, the beam breaks it and leaves its metal there (\textbf{deposition}).}
+{the resist needs at least 100 times less dose than in EBL; little backscattering; no resist needed at all to mill or deposit; it cuts exactly
+where you are looking.}
+{slower than any parallel technique; it damages what it touches: it implants Ga and leaves an amorphous skin\extra.}
+{thin lamellas for TEM, cross-sections of devices, repairs and prototypes.}
+
+\begin{figure}[H]\centering\input{figures/tikz/fib}\\[6pt]
+\scalephoto{0.335\linewidth}{fib-lamella}{0.140}{4 \textmu m}{Lamella for TEM: a Pt strip protects it while the beam digs on both sides}\hfill
+\scalephoto[black]{0.335\linewidth}{fib-perovskite}{0.178}{2 \textmu m}{Cross-section of a perovskite solar cell (CRnE-UPC): the stack of
+\cref{sec:solar}, layer by layer}\hfill
+\photo{0.205\linewidth}{fib-tem}{TEM image of a lamella: the atomic planes are visible}
+\caption{Top: the source and the three uses. Bottom: what you get \slide{EBL 25, 27}. The lamella is the sample preparation behind many TEM images
+of the 1st part.}\label{fig:fib}\end{figure}
+
+% ------------------------------------------------------------------------------------------------
+\subsection{Nanoimprint and soft lithography}
+\label{sec:nil}
+Here nothing is focused: the pattern is transferred \textbf{by contact}. That removes the problem of diffraction (light) and the problem of
+speed (beams), and brings in mechanical ones.
+
+\tech{Nanoimprint lithography (NIL) \slide{NIL 1--11}}
+{A mould with the pattern in relief is pressed into a soft resist, like a seal into wax.}
+{\textbf{Thermal:} the resist is a thermoplastic. It is heated until it flows, the hard mould (Si, Ni) is pressed in, it cools and the mould
+comes off. \textbf{UV:} the resist is liquid at room temperature. A transparent mould touches it and UV light hardens it. In both a thin
+\textbf{residual layer} stays at the bottom of the trenches and is removed with a short dry etch (RIE). The resolution is that of the mould,
+which is written only once by EBL.}
+{down to \SI{5}{nm} lines, with no optics; a whole wafer per press, or continuously, roll to roll; cheap once the mould exists.}
+{the mould is 1:1, it wears and it breaks; any dust particle is printed too; aligning with the previous layer is difficult. See the differences
+between both versions in \cref{tab:nil}.}
+{gratings, photonics, plastic electronics, patterned substrates, graphene ribbons.}
+
+\begin{figure}[!htb]\centering
+\begin{minipage}[c]{0.70\linewidth}\centering\resizebox{\linewidth}{!}{\input{figures/tikz/nil}}\end{minipage}\hfill
+\begin{minipage}[c]{0.26\linewidth}\centering
+\includegraphics[width=\linewidth]{photos/nil-grating}\\[4pt]
+\includegraphics[width=0.485\linewidth]{photos/nil-gap-resist}\hfill\includegraphics[width=0.485\linewidth]{photos/nil-gap-gold}\end{minipage}
+\caption{Left: how the three versions work. Right, what you get. Top: silicon grating with \SI{140}{nm} lines (bar: \SI{2}{\micro m}) made by
+\emph{laser-assisted direct imprint}: a \SI{20}{ns} UV pulse melts the silicon for some \SI{250}{ns} and a quartz mould shapes it, without resist or etch
+(Nature 417, 835 (2002)) \slide{NIL 7}. Bottom: imprinted gap in the resist, and the two gold contacts made from it, \SI{5}{nm} apart (Appl. Phys. Lett. 84,
+5299 (2004)) \slide{NIL 9}. They are meant to hold one molecule: it is the electrode pair of \cref{sec:set}.}\label{fig:nil}\end{figure}
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+ & Thermal NIL & UV NIL\\\midrule
+\textcolor{proc}{\textbf{+}} & any mould works (Si, Ni); simple and clean; many resists available & no heating, so nothing expands; fast;
+ little force\\
+\textcolor{conc}{\textbf{--}} & up to \SI{200}{\celsius}: mould and wafer expand differently (CTE mismatch) and the alignment is lost; large force,
+ which deforms or breaks & the mould must be transparent; the resist shrinks when it hardens and is messier\\\bottomrule
+\end{tabularx}
+\caption{Thermal against UV nanoimprint \slide{NIL 6}. CTE: coefficient of thermal expansion.}\label{tab:nil}
+\end{table}
+
+\tech{Soft lithography \slide{NIL 1, 12, AFM 22}}
+{The mould is made of rubber (PDMS) and carries an ink, like a rubber stamp.}
+{The elastic stamp adapts to the surface, even if it is curved, and only its raised parts touch it. The ink, molecules such as thiols on gold,
+stays there as a monolayer one molecule thick. That monolayer is then a mask for an etch, or a carpet where proteins or cells stick.}
+{very cheap, no clean room, works on curved surfaces and with biomolecules; the same stamp is used many times.}
+{the rubber deforms, so it is hard to go below tens of nm or to align; the ink spreads beyond the edge\extra.}
+{lab-on-chip, biosensors, copying surfaces: a nickel mould of a lotus leaf prints its water-repellent texture on plastic.}
+
+% ------------------------------------------------------------------------------------------------
+\subsection{Scanning-probe lithography: writing with a tip}
+\label{sec:spl}
+The tips that \emph{look} at atoms in the 1st part (STM, AFM) can also \emph{move} them. The tip is so close to the surface that anything it does
+stays within a few nanometres.
+
+\begin{figure}[H]\centering\input{figures/tikz/spl}
+\caption{Five ways of writing with a tip \slide{AFM 3--21}.}\label{fig:spl}\end{figure}
+
+\tech{Atom manipulation with an STM \slide{AFM 3--6}}
+{The tip picks or drags single atoms and molecules and leaves them where you want.}
+{At low temperature an adsorbed atom stays still. If the tip gets closer than when it images, it attracts the atom; the tip moves and the
+atom follows. A pulse of current can also break or form one bond: all the steps of a chemical reaction have been done with one pair of molecules.}
+{the last limit of resolution: one atom.}
+{one atom at a time, in ultra-high vacuum and near \SI{4}{K}\extra: impossible to scale.}
+{fundamental physics: quantum corrals, single-molecule chemistry.}
+
+\tech{Tip-induced deposition: voltage pulse, local CVD and electrodeposition \slide{AFM 7--11}}
+{The strong field under a biased tip makes a dot of material appear just there.}
+{The three differ in where the atoms come from. \textbf{Voltage pulse}: from the tip itself; 2--\SI{30}{V} during some ms transfer its metal and leave
+dots of 10--\SI{40}{nm}. \textbf{Local CVD}: from an organometallic gas that breaks only under the tip (Fe dots). \textbf{Electrodeposition}:
+from ions in a solution, with the tip as a tiny counter-electrode (Co on Au, \SI{75}{nm}).}
+{nanometric dots of metal, magnetic ones too, exactly where you want them; no resist.}
+{all are slow and cover small areas. The pulse is hard to repeat and gives only dots; local CVD is repeatable but contaminates.}
+{magnetic dots for memory studies, prototypes of nanodevices.}
+
+\tech{Dip-pen nanolithography (DPN) \slide{AFM 12--21}}
+{An AFM tip dipped in molecular ink writes on the surface like a fountain pen.}
+{In air, a drop of water condenses between tip and surface. The ink molecules go down through that \textbf{meniscus} and stick to the
+surface, for example thiols on gold, with lines of \SI{30}{nm}. The humidity and the speed of the tip set the width. In the \emph{thermal}
+version the ink is solid and only flows when the tip is heated, so the pen can be switched on and off.}
+{it writes biomolecules directly, in air, at room temperature, without beams or etchants; many tips at once: an array of \num{55000} pens
+drew \num{55000} copies with \SI{80}{nm} dots.}
+{slow with one pen; each ink needs its surface; the surface must be smooth; stopping the ink is difficult.}
+{DNA and protein arrays, biosensors.}
+
+\begin{figure}[H]\centering
+\photo{0.235\linewidth}{stm-ibm}{35 Xe atoms on nickel (Eigler and Schweizer, Nature 344, 524 (1990))}\hfill
+\photo{0.235\linewidth}{spl-fe-dots}{Fe dots by local CVD: topography (top) and magnetism (bottom). Wirth \emph{et al.}, PRB 57, 14028 (1998)}\hfill
+\photo{0.235\linewidth}{dpn-lipids}{Lipids written by DPN. Sekula \emph{et al.}, Small 4, 1785 (2008)}\hfill
+\photo{0.235\linewidth}{dpn-nickel}{Copies of a coin made with \num{55000} pens. Salaita \emph{et al.}, Angew. Chem. 45, 7220 (2006)}
+\caption{What you get: from single atoms to square centimetres of repeated pattern.}\label{fig:splphotos}\end{figure}
+
+% ------------------------------------------------------------------------------------------------
+\subsection{Which lithography?}
+\label{sec:litcompare}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Technique & Smallest feature & Speed & What limits it & Typical use\\\midrule
+Contact / proximity & 1--\SI{100}{\micro m} & very high & Fresnel diffraction in the gap & laboratory, sensors\\
+Projection (DUV) & tens of nm ($\approx20$ with tricks) & very high, $>100$ wafers/h & Rayleigh, $k_1\lambda/\mathrm{NA}$ & chips\\
+EUV & 18--\SI{22}{nm} \slide{OPT 47} & high, $\approx140$ wafers/h & few photons, power, price & critical layers of chips\\
+E-beam & $<\SI{5}{nm}$ & very low, 8 h/chip & electron scattering & masks, research\\
+Focused ion beam & $\approx\SI{20}{nm}$ & very low & beam size, damage & lamellas, repairs\\
+Nanoimprint, soft & tens of nm (record \SI{5}{nm}) & high & the mould: wear, dust, alignment & photonics, lab-on-chip, roll to roll\\
+Dip-pen & tens of nm & very low; medium with many pens & flow of the ink & biosensors\\
+STM & one atom & extremely low & atoms are moved one by one & fundamental physics\\\bottomrule
+\end{tabularx}
+\caption{Summary, extended from \slide{AFM 22}. The general rule: \textbf{parallel} techniques (mask or mould) are fast, \textbf{serial} ones (beam or
+tip) are fine and flexible.}\label{tab:litcompare}
+\end{table}
+
+\begin{tipbox}[: choose in three questions]
+\textbf{How many copies?} Many: mask or mould. One: beam or tip. \textbf{How small?} Above \SI{1}{\micro m}: contact. Below \SI{20}{nm}: EUV if you
+are a factory, EBL if you are a laboratory, NIL if you need a large area. \textbf{On what?} Biomolecules do not survive vacuum, beams or
+solvents: dip-pen or soft lithography.
+\end{tipbox}

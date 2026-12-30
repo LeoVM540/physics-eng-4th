@@ -1,0 +1,260 @@
+\section{Why do electrons flow?}
+\label{sec:principle}
+
+\subsection{The short answer}
+\begin{keybox}[: the whole section in two sentences \slide{WHY 5, 16, 24}]
+Electrons flow when two contacts with \textbf{different electrochemical potentials}, $\mu_1\neq\mu_2$, are joined by a material that has
+\textbf{states at energies between them}. One contact keeps filling those states and the other keeps emptying them.
+\end{keybox}
+
+The usual answer is ``because an electric field pushes them''. It is not false, but it fails just when you need it:
+\begin{itemize}
+ \item a p--n junction in the dark has a strong field inside and \textbf{no current};
+ \item a solar cell gives current at $V=0$, and in a silicon wafer of 200--\SI{300}{\micro m} the field fills only some tens of nm
+       \slide{CH 2};
+ \item in a transistor there is a point where more drain voltage gives \textbf{no more current}.
+\end{itemize}
+The slides say it openly: thinking of how the electrochemical potentials of the electrodes move is ``always better than thinking in terms
+of charge moving due to electric field'' \slide{WHY 17}. This section builds that way of thinking in five steps, and \cref{sec:devices} uses
+it to read five devices.
+
+\begin{figure}[H]\centering\input{figures/tikz/hotel}
+\caption{An analogy that obeys Pauli\extra. Two hotels are filled from the ground floor up, one guest per room. The last full floor is $\mu$. Guests
+can only change hotel along the walkways, and only the walkways \textbf{between the two levels} carry traffic: above, there is nobody to
+cross; below, there is no free room.}\label{fig:hotel}\end{figure}
+
+\noindent Keep the hotels in mind, because every device is one move in this picture. A \textbf{battery} brings the guests back, so the
+difference never disappears. A \textbf{gate} is a lift that raises or lowers the walkways. \textbf{Light} throws a guest from a low floor to a
+high one and leaves a free room below. And two \textbf{different contacts} are hotels whose doors open only on some floors.
+
+% ------------------------------------------------------------------------------------------------
+\subsection{States: where can an electron be?}
+\begin{principlebox}{1}{Electrons need states}
+An electron can only have the energies that the material offers. The list of those energies is the \textbf{density of states} $g(E)$: how many
+states there are per unit volume and per unit energy. Where $g(E)=0$ there is nothing to fill and nothing that can carry current, whatever
+the voltage.
+\end{principlebox}
+
+One atom has separate levels; in hydrogen $E_n=-13.6/n^2$ eV, that is $-13.6$, $-3.4$, $-1.51$ eV\ldots\ \slide{SI 7--11}. When $N$ atoms come
+together, each level splits into $N$, because two electrons cannot share a state. With $10^{23}$ atoms the levels are so close that they form
+a \textbf{band}. Silicon has 4 outer electrons ($3s^2\,3p^2$) and 8 outer places, so $N$ atoms bring $8N$ states. At their real distance,
+\SI{2.35}{\angstrom}, these separate into $4N$ states below (the valence band, completely full) and $4N$ above (the conduction band, empty). Between
+them there is a \textbf{gap} $E_g$ without states, \SI{1.12}{eV} in silicon \slide{SI 14--17}.
+
+\begin{figure}[H]\centering\input{figures/tikz/bands}
+\caption{From levels to $g(E)$. Red: occupied. The last drawings are the first ones turned sideways: the horizontal axis now counts how many
+states there are at each energy. All the diagrams that follow use this language.}\label{fig:bands}\end{figure}
+
+\textbf{The shape of $g(E)$ depends on the size and on the order of the material.} Fewer dimensions group the states more and more sharply
+(\cref{fig:dosdim}), up to the dot, which has separate levels like an atom. For a 3D crystal
+$g(E)=\frac{1}{2\pi^2}\left(\frac{2m^*}{\hbar^2}\right)^{3/2}\!\sqrt{E-E_C}$\,\extra.
+
+\begin{figure}[H]\centering\includegraphics{plots/dos_dimensions.pdf}
+\caption{The same electrons confined in 3, 2, 1 and 0 dimensions \slide{TFT 56--58}. The dot will be the channel of \cref{sec:set}.}
+\label{fig:dosdim}\end{figure}
+
+In \textbf{disordered} materials (amorphous silicon, organics) the band edges are not sharp: \textbf{tails} of states enter the gap, and an electron
+that falls there is trapped. Two models are used, a Gaussian for the main band and an exponential for the tail \slide{WHY 19--21}:
+\begin{equation}
+ g_G(E)=\frac{N}{\sigma\sqrt{2\pi}}\exp\!\left[-\frac{(E-E_L)^2}{2\sigma^2}\right],\qquad
+ g_e(E)=\frac{N_t}{E_t}\exp\!\left[\pm\frac{E-E_L}{E_t}\right]. \label{eq:gdis}
+\end{equation}
+$N,N_t$: number of states per volume; $E_L$: centre of the band (LUMO); $\sigma,E_t$: how wide the disorder spreads them.
+
+\begin{tipbox}[: the sentence of slide WHY 17]
+Imagine the semiconductor as a \textbf{supplier of states, not of electrons}. The carriers must come from outside: from a contact, from light or
+from heat. Each device in \cref{sec:devices} uses one of these three.
+\end{tipbox}
+
+% ------------------------------------------------------------------------------------------------
+\subsection{Filling: which of those states are full?}
+\begin{principlebox}{2}{$\mu$ says which states are full}
+The electrochemical potential $\mu$ is the free energy it costs to add one more electron. States below $\mu$ are full, states above it are
+empty, and the border between them is a few $kT$ wide.
+\end{principlebox}
+
+The full definition has a chemical part (how many electrons there already are and which states are left) and an electrical part (the potential
+$\varphi$ of the place where they are) \slide{WHY 2--3}:
+\begin{equation}
+ \tilde\mu=\left(\frac{\partial G}{\partial n}\right)_{p,T}=\mu_\mathrm{chem}-q\varphi\qquad\text{(for one electron).} \label{eq:mu}
+\end{equation}
+In the device slides the complete quantity is written simply $\mu$, and it is the same as the \textbf{Fermi level} $E_F$. These notes do the
+same from here on. Only its differences mean something: that is what a voltmeter measures, $\Delta\mu/q$ \slide{WHY 15}.
+
+\textbf{Occupation.} The probability that a state of energy $E$ is full is the Fermi function,
+\begin{equation}
+ f(E,\mu)=\frac{1}{1+e^{(E-\mu)/kT}},\qquad f(\mu)=\tfrac12\ \text{ at any temperature,} \label{eq:fermi}
+\end{equation}
+and so the number of electrons is \textbf{states $\times$ occupation}, added over all energies \slide{WHY 17--23}:
+\begin{equation}
+ \boxed{\;n=\int_{-\infty}^{+\infty} g(E)\,f(E,\mu)\,dE\;} \label{eq:n}
+\end{equation}
+
+\begin{figure}[H]\centering\includegraphics{plots/filling.pdf}
+\caption{\cref{eq:n} drawn \slide{SI 21--23}. Same material, three positions of $\mu$. Electrons appear where the tail of $f$ touches the
+conduction band; holes, where $1-f$ touches the valence band. Doping does only one thing: it moves $\mu$. (The width of $f$ is exaggerated.)}
+\label{fig:filling}\end{figure}
+
+If $\mu$ is in the gap and more than $\approx3kT$ away from the edges, the integral has a simple solution:
+\begin{equation}
+ n=N_C\,e^{-(E_C-\mu)/kT},\qquad p=N_V\,e^{-(\mu-E_V)/kT},\qquad np=N_CN_V\,e^{-E_g/kT}=n_i^2. \label{eq:np}
+\end{equation}
+The product $np$ does not depend on $\mu$: in equilibrium, more electrons means fewer holes. For the disordered bands of \cref{eq:gdis} the
+result has the same form, with $E'_F=E_L-\mu$ \slide{WHY 21}:
+\begin{equation}
+ n=N\,e^{\sigma^2/2(kT)^2}\,e^{-E'_F/kT}\ \text{(Gaussian)},\qquad n=N_t\,e^{-E'_F/E_t}\ \text{(exponential, if } E_t>kT). \label{eq:ndis}
+\end{equation}
+Look at the exponential tail: the width of the \emph{disorder} $E_t$ takes the place of $kT$. You have to move $\mu$ further to gain the same
+electrons. That will be the slow switch-on of a bad transistor (\cref{sec:tft}).
+
+\begin{numbers}[: how sensitive is $n$ to $\mu$?]
+At \SI{300}{K}, $kT=\SI{25.9}{meV}$. To multiply $n$ by 10, $\mu$ has to rise only $kT\ln10=\SI{59.5}{meV}$. \textbf{This number comes back in the diode and
+in the transistor.} In silicon with $10^{16}$ donors per \si{cm^3}, $\mu$ is \SI{0.20}{eV} below $E_C$\extra. In pure silicon $n_i\approx10^{10}$
+\si{cm^{-3}} against \num{5e22} atoms: one free electron for every five million million atoms\extra.
+\end{numbers}
+
+\textbf{How it is measured} \slide{WHY 6--12}. Occupied states are seen by taking electrons \emph{out}; empty ones, by putting electrons \emph{in}. The
+distance from $\mu$ to the vacuum is the \textbf{work function}, $\phi=E_\mathrm{vac}-\mu$, the minimum energy to take one electron out:
+$K_\mathrm{max}=h\nu-\phi$. \checkflag{WHY 9 calls ``work function'', ``electrochemical potential'' and ``Fermi level'' equivalent. They carry the
+same information, but $\phi$ is the \emph{distance} from $\mu$ to vacuum: high $\phi$ means low $\mu$}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Technique & In & Out & Tells you\\\midrule
+UPS & UV photon & electron & work function, valence band (HOMO)\\
+XPS & X-ray photon & electron & core levels: elements and bonds (1st part)\\
+IPES (inverse) & electron & photon & empty states: conduction band (LUMO)\\
+REELS & electron & electron with less energy & the gap $E_g$\\\bottomrule
+\end{tabular}
+\caption{Techniques that give the levels needed to draw a band diagram.}\label{tab:pes}
+\end{table}
+
+% ------------------------------------------------------------------------------------------------
+\subsection{Contact: what happens when two materials touch?}
+\begin{principlebox}{3}{In contact, $\mu$ levels out}
+Electrons go where adding one is cheaper: from high $\mu$ to low $\mu$. In doing so they charge both sides, until $\mu$ is the same everywhere.
+\textbf{Flat $\mu$ means no net current}, even if there is an electric field inside.
+\end{principlebox}
+
+\begin{figure}[H]\centering\input{figures/tikz/mulevels}
+\caption{Two metals \slide{WHY 14}. \textbf{1.} Apart, each has its own $\mu$. The one with the lower work function has the higher $\mu$.
+\textbf{2.} Joined, electrons go from 1 to 2. Metal 1 is left positive and all its levels go down; metal 2 becomes negative and its levels go up.
+\textbf{3.} The battery takes electrons from 2 and returns them to 1, so the difference $qV$ stays.}\label{fig:mulevels}\end{figure}
+
+Very few electrons are needed to level $\mu$. In a metal they stay at the surface. A \textbf{semiconductor} has so few that they must come from a thick layer:
+that layer is left empty (\emph{depleted}) and charged, and its bands bend. We will use this in \cref{sec:diode}.
+
+\begin{pitfall}[: ``there is a field, so there must be a current'']
+After joining the metals there is a field between them, and in a p--n junction there is a strong one. No current flows in either. The slope of the bands
+pushes the electrons one way (drift), and the slope of the concentration sends them the other way (diffusion). They cancel exactly. What decides is the slope of
+$\mu$, because it contains \emph{both}.
+\end{pitfall}
+
+% ------------------------------------------------------------------------------------------------
+\subsection{Current: two contacts that disagree}
+\begin{principlebox}{4}{A difference in $\mu$ drives a current through the states in between}
+Contact 1 wants the channel full up to $\mu_1$. Contact 2 wants it full only up to $\mu_2$. For the states between both levels they never agree: one
+fills them, the other empties them, and electrons flow without end.
+\end{principlebox}
+
+A battery keeps the disagreement alive:
+\begin{equation}
+ \mu_1-\mu_2=qV. \label{eq:window}
+\end{equation}
+In the words of the slide, ``each contact will seek to bring the channel into equilibrium with itself, but drain keeps pulling electrons and source keeps
+filling'' \slide{WHY 16}. The interval between $\mu_2$ and $\mu_1$ is the \textbf{window}, and ``only electrons on the window energy participate in the
+conduction'' \slide{WHY 23}.
+
+\begin{figure}[H]\centering\input{figures/tikz/window}
+\caption{The four cases \slide{WHY 24, TFT 24--26}. A battery without states in the window gives no current (first two). States without a battery give
+none either (third): the traffic is the same both ways. Only \textbf{states and $\mu_1>\mu_2$ together} give current.}\label{fig:window}\end{figure}
+
+\textbf{As an equation.} Each contact fills with its own Fermi function, $f_1=f(E,\mu_1)$ and $f_2=f(E,\mu_2)$. The current adds, energy by energy, the
+states multiplied by the disagreement (Landauer's formula\extra; the slides follow Datta's books, where it is derived):
+\begin{equation}
+ I=\frac{2q}{h}\int M(E)\,T(E)\,\big[f_1(E)-f_2(E)\big]\,dE. \label{eq:landauer}
+\end{equation}
+$M(E)$: number of paths at energy $E$ (the walkways, \Ptag{1}); $T(E)$: probability of crossing; $f_1-f_2$: the window (\Ptag{2}). It is 1 inside, 0
+outside, with edges some $kT$ wide.
+
+\textbf{In a long device} the difference is spread along the way, and what counts is the \emph{local slope}. This is the form for solar cells and
+transistors:
+\begin{equation}
+ \boxed{\;J_n=n\,\mu_n\frac{dE_{Fn}}{dx}\;}\qquad\text{carriers $\times$ ease of moving $\times$ slope.} \label{eq:local}
+\end{equation}
+Careful with the names: $\mu_n$ is the \emph{mobility} (\si{cm^2/Vs}) and $E_{Fn}$ is the electrochemical potential of the electrons at that point. Both
+drift and diffusion are inside: with $E_{Fn}=E_C+kT\ln(n/N_C)$, \cref{eq:local} becomes\extra
+\begin{equation*}
+ J_n=\underbrace{n\,\mu_n\frac{dE_C}{dx}}_{\text{drift: slope of the bands}}+\underbrace{kT\,\mu_n\frac{dn}{dx}}_{\text{diffusion: slope of the concentration}}
+\end{equation*}
+
+\begin{pitfall}[: which side goes down?]
+The electron has charge $-q$, so a positive voltage \emph{lowers} its energy: \textbf{the electrode at the $+$ terminal goes down}. Electrons go
+downhill in $\mu$; the conventional current goes the other way. \checkflag{the chapter says on page 4 that a positive voltage raises $\mu$; on page 12 it
+lowers the anode, as here and as in WHY 14}
+\end{pitfall}
+
+% ------------------------------------------------------------------------------------------------
+\subsection{Contacts: who is allowed in?}
+\label{sec:contacts}
+\begin{principlebox}{5}{A contact chooses its carrier}
+A contact only exchanges carriers with the band that is close to its $\mu$. Near $E_C$ it gives and takes \textbf{electrons}; near $E_V$, \textbf{holes};
+in the middle of the gap, almost nothing.
+\end{principlebox}
+
+The distance between $\mu$ and the band is a \textbf{barrier}. In the ideal case (Schottky--Mott \slide{CH}),
+\begin{equation}
+ \phi_{Bn}=\phi_m-\chi\ \text{ (for electrons)},\qquad \phi_{Bp}=E_g-(\phi_m-\chi)\ \text{ (for holes)}, \label{eq:barrier}
+\end{equation}
+with $\phi_m$ the work function of the metal and $\chi=E_\mathrm{vac}-E_C$ the electron affinity of the semiconductor. The two barriers add up to the gap: a
+good door for one carrier is a wall for the other. By \Ptag{2}, only a fraction $e^{-\phi_B/kT}$ of the electrons can jump, so the current over the barrier is
+\begin{equation}
+ J=A^*T^2\,e^{-\phi_{Bn}/kT}\left(e^{qV/kT}-1\right)\qquad\text{(thermionic emission; $A^*$: Richardson constant).} \label{eq:thermionic}
+\end{equation}
+
+\begin{figure}[H]\centering\input{figures/tikz/wfladder}
+\caption{Which metal for which band, to scale. Work functions from \slide{WHY 26, CH} \readoff{}; band edges of a-Si:H and perovskite from \slide{SOL 28, 30}. Low work
+function: electron contact. High: hole contact.}\label{fig:wf}\end{figure}
+
+So a semiconductor that carries electrons (\emph{n-type}, an acceptor molecule, through its LUMO) needs metals of \textbf{low} work function. One that carries holes
+(\emph{p-type}, a donor, through its HOMO) needs metals of \textbf{high} work function \slide{WHY 28--30}. And one of each makes a diode, which is where the
+next section starts \slide{WHY 31--32}.
+
+\begin{numbers}[: how much does a barrier cost?]
+At \SI{300}{K} the fraction of electrons that can jump is $2\times10^{-2}$ over \SI{0.1}{eV}, $9\times10^{-6}$ over \SI{0.3}{eV} and $4\times10^{-9}$ over \SI{0.5}{eV}. A few tenths of
+an eV are the difference between a contact and an insulator.
+\end{numbers}
+
+\textbf{In real life} \cref{eq:barrier} is only a guide. The surface has states of its own, and they fix $\mu$ at almost the same place whatever the metal:
+\textbf{Fermi-level pinning}. Two remedies \slide{CH}: passivate the surface, or insert a very thin layer. A layer of \textbf{dipoles} shifts the
+work function ($\phi'=\phi_m\mp q\Delta$), and if it is about \SI{1}{nm} thick (LiF, MgF$_2$, MgO) the electrons \textbf{tunnel} through it.
+
+% ------------------------------------------------------------------------------------------------
+\clearpage % the picture, the three questions and the table on the same page
+\subsection{The picture to remember}
+\label{sec:picture}
+\begin{figure}[H]\centering\input{figures/tikz/master}
+\caption{Left: the five principles in one drawing. The numbers are the three questions below. Right: the three knobs we have to change it.}
+\label{fig:master}\end{figure}
+
+\begin{keybox}[: three questions for any device]
+\begin{enumerate}
+ \item \textbf{Contacts.} Where are $\mu_1$ and $\mu_2$, and which band does each one talk to? \Ptag{3} \Ptag{5}
+ \item \textbf{States.} Where are the states of the channel, and which are full? \Ptag{1} \Ptag{2}
+ \item \textbf{Window.} What makes $\mu_1\neq\mu_2$, and which states are inside? \Ptag{4}
+\end{enumerate}
+If the answer to 3 is ``nothing'' or ``none'', there is no current. If there are states in the window but at the wrong contact, there is none either.
+\end{keybox}
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{4.4cm}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+ & Principle & Equation & Without it you would believe that\ldots\\\midrule
+\Ptag{1} & Electrons need states & $g(E)$ & any material conducts if you apply enough voltage\\
+\Ptag{2} & $\mu$ says which are full & $n=\int g\,f\,dE$ & full bands conduct\\
+\Ptag{3} & In contact, $\mu$ levels out & $\mu_1=\mu_2\Rightarrow I=0$ & a field is always a current\\
+\Ptag{4} & A difference in $\mu$ drives a current & $\mu_1-\mu_2=qV$, $J_n=n\mu_n\,dE_{Fn}/dx$ & more voltage always means more current\\
+\Ptag{5} & Contacts choose the carrier & $\phi_{Bn}=\phi_m-\chi$, $e^{-\phi_B/kT}$ & the metal of the contact does not matter\\\bottomrule
+\end{tabularx}
+\caption{The thread of the rest of the notes.}\label{tab:principles}
+\end{table}

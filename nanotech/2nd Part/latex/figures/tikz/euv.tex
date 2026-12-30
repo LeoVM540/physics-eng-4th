@@ -1,0 +1,38 @@
+% EUV scanner: tin plasma, collector, illuminator, reflective mask, projection mirrors, wafer
+\begin{tikzpicture}
+\fill[black!4, draw=black!45, rounded corners=3pt, line width=0.6pt] (0.95,-0.35) rectangle (11.05,5.35);
+\node[tiny lbl, anchor=north west] at (1.05,5.27) {vacuum: air absorbs 13.5 nm};
+% source: collector is an ellipse with the droplet at one focus and the intermediate focus at the other
+\draw[elecc, line width=2pt, ->] (-0.35,1.0) -- (2.42,1.0);
+\node[tiny lbl, align=center] at (0.12,1.42) {CO$_2$\\laser};
+\draw[filmc, line width=2.4pt] plot[domain=138:171, samples=30] ({4+2.2*cos(\x)},{1+1.697*sin(\x)});
+\draw[filmc, line width=2.4pt] plot[domain=189:222, samples=30] ({4+2.2*cos(\x)},{1+1.697*sin(\x)});
+\foreach \t in {143,156,204,217} \draw[lightc!70, line width=0.5pt] (2.6,1) -- ({4+2.2*cos(\t)},{1+1.697*sin(\t)}) -- (5.4,1.0);
+\foreach \y in {1.75,2.35,2.95} \fill[black!55] (2.6,\y) circle (0.055);
+\fill[tipc] (2.6,1.0) circle (0.13); \fill[white] (2.6,1.0) circle (0.05);
+\node[tiny lbl, anchor=west] at (2.72,2.72) {Sn droplets, 27 \textmu m};
+\node[tiny lbl, anchor=west] at (2.50,-0.17) {collector mirror};
+\node[tiny lbl, align=center] at (5.35,0.55) {intermediate\\focus};
+% light path
+\draw[lightc, line width=1.6pt, line cap=butt] (5.4,1.0) -- (7.0,0.9) -- (6.2,2.9) -- (7.5,4.75) -- (8.9,3.2) -- (7.95,2.25);
+\draw[lightc, line width=1.6pt, ->] (7.95,2.25) -- (9.32,0.46);
+\fill[filmc] (7.264,1.265) -- (6.736,0.535) -- (6.842,0.459) -- (7.369,1.188) -- cycle;
+\fill[filmc] (6.148,2.453) -- (6.252,3.347) -- (6.123,3.362) -- (6.019,2.468) -- cycle;
+\fill[filmc] (8.911,3.650) -- (8.889,2.750) -- (9.019,2.747) -- (9.041,3.647) -- cycle;
+\fill[filmc] (7.922,1.831) -- (7.978,2.669) -- (7.848,2.678) -- (7.793,1.840) -- cycle;
+\node[tiny lbl, anchor=west, align=left] at (6.80,1.85) {illumi-\\nator}; \node[tiny lbl, anchor=west] at (9.22,3.35) {projection};
+\node[tiny lbl, anchor=west] at (9.22,3.05) {mirrors, 4$\times$};
+% mask
+\fill[filmc] (6.6,4.79) rectangle (8.4,4.97); \foreach \x in {6.65,6.95,7.62,7.95,8.2} \fill[maskc] (\x,4.72) rectangle ++(0.14,0.07);
+\node[tiny lbl, anchor=west] at (8.45,4.88) {reflective mask}; 
+% wafer
+\fill[resistc] (8.6,0.32) rectangle (10.15,0.42); \fill[subsc] (8.6,0.07) rectangle (10.15,0.32); \node[tiny lbl] at (9.38,0.19) {wafer};
+% Bragg mirror inset
+\begin{scope}[shift={(3.0,3.28)}]
+  \foreach \i in {0,...,4} {\fill[filmc] (0,{0.22*\i}) rectangle (1.35,{0.22*\i+0.09}); \fill[defc!14] (0,{0.22*\i+0.09}) rectangle (1.35,{0.22*\i+0.22});}
+  \draw[lightc, line width=0.7pt, ->] (0.35,1.62) -- (0.62,1.10); \draw[lightc, line width=0.7pt, ->] (0.72,1.10) -- (0.99,1.62);
+  \draw[lightc!60, line width=0.5pt] (0.62,1.10) -- (0.68,0.88) -- (0.76,1.10) (0.64,0.88) -- (0.72,0.66) -- (0.82,1.0);
+  \draw[<->, line width=0.4pt] (1.45,0.44) -- (1.45,0.66); \node[tiny lbl, anchor=west] at (1.5,0.55) {$d\approx\lambda/2$};
+  \node[tiny lbl, anchor=west] at (1.42,0.12) {Mo/Si};
+\end{scope}
+\end{tikzpicture}
