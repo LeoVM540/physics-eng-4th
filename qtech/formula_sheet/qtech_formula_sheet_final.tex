@@ -1,0 +1,452 @@
+% Quantum Technologies -- Final exam formula sheet (4 A4 pages, meant to be printed 2-up)
+% Pages 1-2: Part I (Ch. 1-2, from the 1st-partial sheet + handwritten corrections + additions)
+% Pages 3-4: Part II (Ch. 3-4: hardware, noise, photonics, communication, QKD)
+% Grey ° marks a result derived here or added (not written explicitly in the notes).
+\documentclass[8pt,a4paper]{extarticle}
+\usepackage[margin=0.5cm,top=0.4cm,bottom=0.33cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,bm,braket}
+\usepackage{multicol}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{array}
+
+\definecolor{hd}{RGB}{0,90,160}
+\definecolor{sb}{RGB}{0,110,90}
+\definecolor{pit}{RGB}{180,40,40}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5pt}
+\setlength{\columnsep}{7pt}
+\setlength{\columnseprule}{0.3pt}
+\setlist{nosep,leftmargin=7pt,itemsep=0pt,topsep=0pt,parsep=0pt,label=\textbullet}
+\setlength{\jot}{0.5pt}
+\setlength{\tabcolsep}{3pt}
+\thickmuskip=2mu plus 2mu \medmuskip=1.5mu plus 1mu \thinmuskip=1.5mu
+
+% section bar and subsection heading
+\newcounter{sec}\newcounter{ssec}[sec]
+\newcommand{\sect}[1]{\stepcounter{sec}\par\vspace{2pt}\noindent\colorbox{hd}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{white}\bfseries\strut\arabic{sec}.\ #1}}\par\nobreak\vspace{0.5pt}}
+\newcommand{\ssect}[1]{\stepcounter{ssec}\par\vspace{1pt}{\color{sb}\bfseries\arabic{sec}.\arabic{ssec}\ \ #1}\par\nobreak}
+\newcommand{\warn}[1]{{\color{pit}\textbf{!}~#1}}
+\newcommand{\bx}[1]{{\setlength{\fboxsep}{0.7pt}\fcolorbox{hd}{hd!5}{$#1$}}}
+\newcommand{\ext}{{\color{gray}$^{\circ}$}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\mathbb{I}}
+\newcommand{\kb}[2]{\ket{#1}\!\bra{#2}}
+\newcommand{\pr}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\sheettitle}[1]{\begin{center}{\normalsize\bfseries\color{hd} Quantum Technologies -- Final Exam Formula Sheet}\quad{\small\bfseries\color{gray}#1}\end{center}\vspace{-9pt}}
+
+\begin{document}
+\fontsize{8.8}{10}\selectfont
+\setlength{\fboxsep}{1.5pt}
+\setlength{\abovedisplayskip}{1pt}\setlength{\belowdisplayskip}{2pt}
+\setlength{\abovedisplayshortskip}{0.5pt}\setlength{\belowdisplayshortskip}{0.5pt}
+
+%######################################################################
+%  PART I  (Ch. 1-2)
+%######################################################################
+\sheettitle{I.\ Quantum information \& computation (Ch.\,1--2)}
+\begin{multicols}{3}
+
+%======================================================================
+\sect{Postulates and linear algebra}
+\ssect{Postulates and operators}
+\begin{itemize}
+\item \textbf{State:} ray in $\mathcal H$ (complex vector space with $\braket{u|v}=\braket{v|u}^*$, linear in 2nd slot, $\braket{v|v}\ge0$; complete): $\braket{\psi|\psi}=1$, up to a global phase. \textbf{Composite:} $\mathcal H_A\otimes\mathcal H_B$ (dim $d_Ad_B$), $\braket{a'b'|ab}=\braket{a'|a}\braket{b'|b}$; not every state is a product.
+\item \textbf{Observable:} Hermitian $A=\sum_ia_iP_i$, $\sum_iP_i=\id$, $P_iP_j=\delta_{ij}P_i$; outcomes $a_i$ only.
+\item \textbf{Measurement:} $p_i=\bra\psi P_i\ket\psi=\tr[P_i\rho]$; after: $\ket{\psi'}=P_i\ket\psi/\sqrt{p_i}$, $\rho_i'=P_i\rho P_i/p_i=\pr{\psi'}$; \textbf{not recorded:} $\rho'=\sum_ip_i\rho_i'=\sum_iP_i\rho P_i$. $\langle A\rangle=\bra\psi A\ket\psi=\tr[A\rho]$.
+\item \textbf{Evolution:} $i\hbar\partial_t\ket\psi=H\ket\psi$, $U=e^{-iHt/\hbar}$. \ $[A]_{ij}=\bra iA\ket j$, $A^\dagger=(A^T)^*$, $\braket{\phi|A\psi}=\braket{A^\dagger\phi|\psi}$.
+\item \textbf{Bayes:} $p(j|i)=\frac{p(i|j)p(j)}{p(i)}$, $p(i)=\sum_jp(i|j)p(j)$. E.g.\ $\ket0$ (prob.\ $p$) or $\ket+$ ($1-p$), measure $Z$: $p(0)=\frac{1+p}2$, $p(\ket0|0)=\frac{2p}{1+p}$, $p(\ket+|1)=1$.
+\end{itemize}
+\begin{tabular}{@{}l l l@{}}
+\textbf{Class} & \textbf{Definition} & \textbf{Eigenvalues}\\\hline
+Normal & $AA^\dagger=A^\dagger A$ & $\lambda\in\mathbb C$\\
+Hermitian & $A=A^\dagger$ & $\lambda\in\mathbb R$\\
+Unitary & $A^{-1}=A^\dagger$ & $|\lambda|=1$\\
+Positive & $\bra\psi A\ket\psi\ge0\ \forall\psi$ & $\lambda\ge0$\\
+Projector & $P=P^\dagger=P^2$ & $\lambda\in\{0,1\}$
+\end{tabular}\\
+Proj.\ $\subset$ pos.\ $\subset$ Herm.\ $\subset$ normal. Hermitian + unitary $\Rightarrow A^2=\id$.
+\begin{itemize}
+\item \textbf{Spectral:} $A$ normal $\iff A=\sum_i\lambda_i\pr{u_i}$ (ON eigenbasis) $=U^\dagger DU$ (Schur $A=UTU^\dagger$, normal $\Rightarrow T$ diagonal); \ $f(A)=\sum_if(\lambda_i)\pr{u_i}=U^\dagger f(D)U$ \warn{not element-wise!} In general $f(A)=\sum_nf_nA^n$ (Taylor).
+\item \textbf{SVD:} any $A=UDV$ ($U,V$ unitary, $D\ge0$ diagonal). \textbf{Polar:} $A=UJ=KU$, $J=\sqrt{A^\dagger A}$, $K=\sqrt{AA^\dagger}$.
+\item If $A^2=\id$: $e^{iaA}=\cos a\,\id+i\sin a\,A$.
+\end{itemize}
+
+\ssect{Trace, determinant, tensor product}
+\begin{itemize}
+\item $\tr A=\sum_i\bra iA\ket i=\sum_i\lambda_i$ (any basis), cyclic $\tr[ABC]=\tr[CAB]$; $\tr\kb\psi\phi=\braket{\phi|\psi}$, $\tr[A\pr\psi]=\bra\psi A\ket\psi$; $\det A=\prod_i\lambda_i$.
+\item $2\times2$: $\lambda_\pm=\frac{\tr A}2\pm\frac12\sqrt{(\tr A)^2-4\det A}$; Hermitian $A\ge0\iff\tr A\ge0$ and $\det A\ge0$.
+\item \bx{A\otimes B=\begin{pmatrix}A_{11}B&A_{12}B\\A_{21}B&A_{22}B\end{pmatrix}} (Kronecker), $(A\otimes B)(C\otimes D)=AC\otimes BD$, $\tr(A\otimes B)=\tr A\tr B$. \ $\tr_B$: partial trace (only $B$); $\tr$: global trace.
+\end{itemize}
+
+%======================================================================
+\sect{Pauli matrices}
+\[X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\ Y=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\ Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\]
+\begin{itemize}
+\item Hermitian, unitary, $\sigma_i^2=\id$, $\tr\sigma_i=0$, eigenvalues $\pm1$; $\{\id,X,Y,Z\}$ = real basis of $2\times2$ Hermitian matrices.
+\item $\sigma_i\sigma_j=\delta_{ij}\id+i\epsilon_{ijk}\sigma_k$ ($XY=iZ$, \dots), $\tr(\sigma_i\sigma_j)=2\delta_{ij}$; $[\sigma_i,\sigma_j]=2i\epsilon_{ijk}\sigma_k$, $\{\sigma_i,\sigma_j\}=2\delta_{ij}\id$.
+\item $(\bm a\cdot\bm\sigma)(\bm b\cdot\bm\sigma)=(\bm a\cdot\bm b)\id+i(\bm a\times\bm b)\cdot\bm\sigma$; $(\bm a\cdot\bm\sigma)^2=|\bm a|^2\id$.
+\item Eigenstates: $Z$: $\ket0,\ket1$; $X$: $\ket\pm=\frac{\ket0\pm\ket1}{\sqrt2}$; $Y$: $\ket{R/L}=\frac{\ket0\pm i\ket1}{\sqrt2}$.
+\item $A=a_0\id+\bm a\cdot\bm\sigma$, $a_\mu=\frac12\tr(A\sigma_\mu)$, eigenvalues $a_0\pm|\bm a|$, $P_\pm=\frac12(\id\pm\hat{\bm a}\cdot\bm\sigma)$:\\
+$f(A)=f(a_0+|\bm a|)P_++f(a_0-|\bm a|)P_-$.
+\item $e^{-i\frac\theta2\hat{\bm n}\cdot\bm\sigma}=\cos\frac\theta2\,\id-i\sin\frac\theta2\,\hat{\bm n}\cdot\bm\sigma$ (Bloch rotation by $\theta$ about $\hat{\bm n}$); Paulis = $\pi$ rotations ($X=iR_x(\pi)$).
+\item \textbf{Thermal} $H=\bm h\cdot\bm\sigma$ (eigenvalues $\pm h$, $h=|\bm h|$): $e^{-\beta H}=\cosh(\beta h)\id-\sinh(\beta h)\hat{\bm h}\cdot\bm\sigma$, $\mathcal Z=2\cosh\beta h$; $\rho=\frac12(\id-\tanh(\beta h)\,\hat{\bm h}\cdot\bm\sigma)$: $\bm r=-\tanh(\beta h)\hat{\bm h}$ ($T\to0$: ground state $-\hat{\bm h}$; $T\to\infty$: centre); $\langle H\rangle=\bm h\cdot\bm r=-h\tanh\beta h$; $\lambda_\pm=\frac{1\pm\tanh\beta h}2$, $S=-\sum\lambda_\pm\log_2\lambda_\pm$; fidelity with ground state $=\lambda_+=\frac{1+\tanh\beta h}2$.
+\end{itemize}
+
+%======================================================================
+\sect{Density matrix and Bloch sphere}
+\ssect{Density matrix}
+Ensemble $\{p_i,\ket{\psi_i}\}$ (not nec.\ orthogonal) $\to\rho=\sum_ip_i\pr{\psi_i}$: $\rho=\rho^\dagger$, $\rho\ge0$, $\tr\rho=1$ (any such $\rho$ is a state). $p(a_i)=\tr[P_i\rho]$, $\langle A\rangle=\tr[A\rho]$, $\rho\to U\rho U^\dagger$. \warn{Different ensembles can give the same $\rho$.} E.g.\ 90\% $\ket1$ + 10\% $\ket0$: $\rho=\mathrm{diag}(0.1,0.9)$.
+Purity $\gamma=\tr\rho^2=\sum_i\lambda_i^2\in[\frac1d,1]$; entropy $S=-\tr\rho\log_2\rho=-\sum_i\lambda_i\log_2\lambda_i\in[0,\log_2d]$.\\
+{\fontsize{8.2}{9.3}\selectfont\setlength{\tabcolsep}{2pt}%
+\begin{tabular}{@{}l|l|l@{}}
+ & \textbf{Pure} & \textbf{Mixed}\\\hline
+$\rho$ & $\pr\psi$, $\rho^2=\rho$ (rank 1) & only $\sum_ip_i\pr{\psi_i}$\\
+$\lambda_i$ & $1,0,\dots,0$ & some $0<\lambda<1$\\
+$\gamma$, $S$ & $\gamma=1$, $S=0$ & $\gamma<1$, $S>0$\\
+qubit & $|\bm r|=1$ (surface) & $|\bm r|<1$ (inside)
+\end{tabular}}\\
+Max.\ mixed $\id/d$: $\gamma=\frac1d$, $S=\log_2d$. \warn{$\frac12(\pr0+\pr1)=\frac12(\pr++\pr-)=\id/2$.}
+
+E.g.\ $\rho=0.9\pr0+0.1\pr+$: $\rho_{00}=0.95$, $\rho_{01}=\rho_{10}=\rho_{11}=0.05$; $\bm r=(0.1,0,0.9)$, $\gamma=0.91$, $\lambda_\pm=\frac{1\pm0.906}2$, $S\approx0.27$.
+
+\ssect{Qubit}
+\begin{itemize}
+\item $\ket\psi=\cos\frac\theta2\ket0+e^{i\phi}\sin\frac\theta2\ket1$ ($\phi$ = relative phase, $\theta\in[0,\pi]$, $\phi\in[0,2\pi)$) $\to\bm r=(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$. $\ket0$: $+\hat z$, $\ket1$: $-\hat z$, $\ket\pm$: $\pm\hat x$, $\ket{R/L}$: $\pm\hat y$.
+\item \bx{\rho=\frac12(\id+\bm r\cdot\bm\sigma)=\frac12\begin{pmatrix}1+r_z&r_x-ir_y\\r_x+ir_y&1-r_z\end{pmatrix}}; $|\bm r|=1$ pure, $<1$ mixed. Orthogonal = antipodal.
+\item \bx{r_\alpha=\tr[\rho\sigma_\alpha]}: $r_x=2\mathrm{Re}\rho_{01}$, $r_y=-2\mathrm{Im}\rho_{01}$, $r_z=\rho_{00}-\rho_{11}$; measuring $\sigma_\alpha$: $P(\pm1)=\frac{1\pm r_\alpha}2$. Use on $\rho'$ to get $\bm r'$.
+\item \bx{\lambda_\pm=\frac{1\pm|\bm r|}2}, $\gamma=\frac{1+|\bm r|^2}2$, $\det\rho=\frac{1-|\bm r|^2}4$.
+\item $\langle a_0\id+\bm a\cdot\bm\sigma\rangle=a_0+\bm a\cdot\bm r$; $\tr(\rho\sigma)=\frac{1+\bm r\cdot\bm s}2$; mixtures: $\bm r=\sum p_i\bm r_i$.
+\item $X$: $(r_x,-r_y,-r_z)$; $Y$: $(-r_x,r_y,-r_z)$; $Z$: $(-r_x,-r_y,r_z)$. Unitaries rotate $\bm r$; $|\bm r|$ and purity unchanged.
+\item $S=-\lambda_+\log_2\lambda_+-\lambda_-\log_2\lambda_-=h(\lambda_+)$.
+\end{itemize}
+
+%======================================================================
+\sect{Composite systems and entanglement}
+\ssect{Partial trace}
+\begin{itemize}
+\item $\tr_B[M]=\sum_j\bra{j_B}M\ket{j_B}$ (acts on $B$ only, basis-independent). $\rho_A=\tr_B\rho_{AB}$ reproduces all local expectations.
+\item $\tr_B[M_A\otimes M_B]=M_A\tr M_B$; $\tr[(O_A\otimes\id)\rho_{AB}]=\tr[O_A\rho_A]$.
+\item $(\rho_A)_{ij}=\sum_k\rho_{ik,jk}$, $(\rho_B)_{ij}=\sum_k\rho_{ki,kj}$; $\tr_B(\rho_A\otimes\rho_B)=\rho_A$. Linear; keeps hermiticity, positivity, trace.
+\item \textbf{Block rule:} $\rho_{AB}=\begin{pmatrix}P&Q\\R&S\end{pmatrix}$ (blocks by $A$) $\Rightarrow\rho_A=\begin{pmatrix}\tr P&\tr Q\\\tr R&\tr S\end{pmatrix}$, $\rho_B=P+S$.
+\item \textbf{\textcircled{\scriptsize 2} Pure} $\ket\psi=\sum_{ij}\alpha_{ij}\ket{ij}$: $\rho_A=\alpha\alpha^\dagger$, $\rho_B=\alpha^T\alpha^*$; $\eta_k$ = singular values of $\alpha$, $\ket{k_A}$ = eigvecs of $\alpha\alpha^\dagger$, $\ket{k_B}$ = eigvecs of $\alpha^T\alpha^*$. 2 qubits: $\det\alpha=0\iff$ separable, $\det\alpha\ne0\iff$ entangled.
+\item Measure $A$: $\ket\psi=\sum_i\ket{i_A}\ket{\tilde\phi_i}$, $p_i=\|\tilde\phi_i\|^2$, $B\to\tilde\phi_i/\sqrt{p_i}$; unrecorded: $\sum_ip_i\pr{\phi_i}=\rho_B$ (add $\rho$'s, not kets).
+\item E.g.\ $\frac23\pr{\beta_{00}}+\frac13\pr{01}$: $\rho_A=\mathrm{diag}(\frac23,\frac13)$ ($\bm r_A=\frac13\hat z$), $\rho_B=\mathrm{diag}(\frac13,\frac23)$ ($\bm r_B=-\frac13\hat z$).
+\end{itemize}
+
+\ssect{Bell states ($\rho_A=\rho_B=\id/2$)}
+$\ket{\beta_{00}},\ket{\beta_{10}}=\frac{\ket{00}\pm\ket{11}}{\sqrt2}$, \ $\ket{\beta_{01}},\ket{\beta_{11}}=\frac{\ket{01}\pm\ket{10}}{\sqrt2}$.
+
+\ssect{Schmidt decomposition and entanglement}
+$\ket{\psi_{AB}}=\sum_{k=1}^{d_A}\eta_k\ket{k_A}\ket{k_B}$, $\eta_k\ge0$, $\sum\eta_k^2=1$ (from SVD of $\alpha$).
+\begin{itemize}
+\item \textbf{\textcircled{\scriptsize 1} Recipe:} diagonalize $\rho_A$ (eigenvalues $\lambda_k=\eta_k^2$, vectors $\ket{k_A}$); $\ket{k_B}=\braket{k_A|\psi}/\eta_k$ (or diagonalize $\rho_B$).
+\item $\rho_A,\rho_B$ same nonzero spectrum $\Rightarrow\gamma(\rho_A)=\gamma(\rho_B)=\sum\eta_k^4$; $S_{EE}=S(\rho_A)=-\sum\eta_k^2\log_2\eta_k^2$. Schmidt rank = $\#\{\eta_k\ne0\}$.
+\end{itemize}
+{\fontsize{8.2}{9.3}\selectfont\setlength{\tabcolsep}{2pt}%
+\begin{tabular}{@{}l|l|l@{}}
+ & \textbf{Separable} & \textbf{Entangled}\\\hline
+pure & $\ket{\psi_A}\otimes\ket{\psi_B}$, rank 1 & rank $>1$\\
+ & $\rho_A$ pure, $S_{EE}=0$ & $\rho_A$ mixed, $S_{EE}>0$\\
+mixed & $\sum_ip_i\rho_{Ai}\otimes\rho_{Bi}$ & otherwise (NP-hard)
+\end{tabular}}
+\begin{itemize}
+\item Max.\ entangled: $\rho_A=\id/d_A$, $\eta_k=1/\sqrt{d_A}$, $S_{EE}=\log_2d_A$. \warn{``$\rho_A$ mixed $\Rightarrow$ entangled'' only if $\rho_{AB}$ pure.}
+\item E.g.\ $\frac{2\ket{00}-2\ket{01}+\ket{10}+\ket{11}}{\sqrt{10}}$: $\rho_A=\mathrm{diag}(\frac45,\frac15)$, $\rho_B=\frac1{10}\begin{pmatrix}5&-3\\-3&5\end{pmatrix}$ $\Rightarrow\frac2{\sqrt5}\ket{0-}+\frac1{\sqrt5}\ket{1+}$, $S_{EE}=h(\frac15)\approx0.72$.
+\item $\frac{\ket{00}+\ket{01}+\ket{10}}{\sqrt3}$: $\rho_A=\frac13\begin{pmatrix}2&1\\1&1\end{pmatrix}$, $\eta_k^2=\frac{3\pm\sqrt5}6$ ($\det\alpha=-\frac13\ne0$: entangled); $\frac{\ket{00}+\ket{01}+\ket{10}+\ket{11}}2=\ket{++}$: separable.
+\item Local unitaries $U_A\otimes U_B$ don't change $S_{EE}$; creating entanglement needs a 2-qubit gate.
+\item \textbf{Purification:} $\ket{AR}=\sum_i\sqrt{\lambda_i}\ket{i_A}\ket{i_R}$ with $\rho_A=\sum\lambda_i\pr{i_A}$ (unique up to $U_R$ on $R$).
+\end{itemize}
+
+%======================================================================
+\sect{Measurements}
+\begin{itemize}
+\item Projective: $p_i=\tr[P_i\rho]$, $\rho_i'=P_i\rho P_i/p_i$ (Bayes over the ensemble); unrecorded: $\sum_iP_i\rho P_i$. \warn{Unrecorded measurement on $B$ leaves $\rho_A$ unchanged.}
+\item General $\{M_m\}$, $\sum M_m^\dagger M_m=\id$: $p(m)=\tr[M_m^\dagger M_m\rho]$, $\rho_m'=M_m\rho M_m^\dagger/p(m)$.
+Unrecorded: $\rho'=\sum_mM_m\rho M_m^\dagger$. $M_m$ need not be Hermitian/orthogonal (projective = special case).
+\item Photodetector (absorbs the photon): $M_0=\kb00$, $M_1=\kb01$ $\Rightarrow E_0=\pr0$, $E_1=\pr1$; repeated measurement always gives 0. Noisy: $M_0=\sqrt p\pr0+\sqrt{1-p}\pr1$, $M_1=\sqrt{1-p}\pr0+\sqrt p\pr1$: $p(0)=p\rho_{00}+(1-p)\rho_{11}$.
+\item \textbf{POVM} $E_m=M_m^\dagger M_m\ge0$, $\sum E_m=\id$, $p(m)=\tr[E_m\rho]$; not projectors ($E_m^2\ne E_m$), not orthogonal, can be $>d$ elements; $M_m=U_m\sqrt{E_m}$ not unique. Qubit element $E=e_0\id+\bm e\cdot\bm\sigma$: $0\le E\le\id\iff|\bm e|\le\min(e_0,1-e_0)$ (2-outcome POVM: 4 real parameters). E.g.\ $\{\frac12\pr0,\frac12\pr1,\frac12\pr+,\frac12\pr-\}$.
+\item Kraus channels (bit/phase flip, damping, depolarizing): \S17.
+\end{itemize}
+\ssect{Unambiguous discrimination, $\alpha=\braket{\psi_1|\psi_2}$}
+Non-orthogonal states can't be distinguished with certainty (no POVM with $\bra{\psi_i}E_i\ket{\psi_i}=1$). $E_1=a(\id-\pr{\psi_2})$, $E_2=a(\id-\pr{\psi_1})$ (never wrong), $E_3=\id-E_1-E_2$ (inconclusive). $E_3\ge0\iff a\le\frac1{1+|\alpha|}$ ($\tr,\det\ge0$); equal priors: $p(E_3)=1-a(1-|\alpha|^2)$, $p_{\rm succ}^{\max}=1-|\alpha|$.
+
+%======================================================================
+\sect{Distances}
+\begin{itemize}
+\item \textbf{Trace distance} $d=\frac12\tr|\rho-\sigma|=\frac12\sum|\lambda_i(\rho-\sigma)|\in[0,1]$, $|A|=\sqrt{A^\dagger A}$; metric (positive, symmetric, triangle). Qubits: \bx{\frac12|\bm r-\bm s|}; pure: $\sqrt{1-|\braket{\psi|\phi}|^2}$.
+\item \textbf{Fidelity} $F=\big[\tr\sqrt{\sqrt\rho\sigma\sqrt\rho}\big]^2\in[0,1]$, $F(\rho,\rho)=1$ \warn{N\&C: no square.} Commuting: $(\sum\sqrt{\lambda_i\mu_i})^2$; one pure: $\bra\psi\sigma\ket\psi$; both: $|\braket{\psi|\phi}|^2$.
+\item Qubits: $F=\tr(\rho\sigma)+2\sqrt{\det\rho\det\sigma}$ (from $(\sqrt{\lambda_1}+\sqrt{\lambda_2})^2$); one pure: \bx{\frac{1+\bm r\cdot\bm s}2}. Closest pure state: $F=\lambda_{\max}=\frac{1+|\bm r|}2$.
+\item Bures angle $\arccos\sqrt F$ is a metric. Uhlmann: $F=\max|\braket{\psi|\phi}|^2$ over purifications. $d$, $F$ invariant under unitaries.
+\item E.g.\ $\rho=\mathrm{diag}(\frac34,\frac14)$, $\sigma=\mathrm{diag}(\frac23,\frac13)$: $d=\frac1{12}$, $F=(\sqrt{\frac12}+\sqrt{\frac1{12}})^2\approx0.992$; $\sigma'=\frac23\pr++\frac13\pr-$ ($\bm s'=\frac13\hat x$): $d=\frac{\sqrt{13}}{12}$, $F\approx0.908$. $\rho=0.9\pr0+0.05\pr++0.05\pr R$: $F(\rho,\ket0)=\bra0\rho\ket0=0.95$.
+\end{itemize}
+
+%======================================================================
+\sect{Quantum gates}
+\begin{itemize}
+\item Classical: AND, OR, NOT; NAND/NOR universal; $k$ bits: $2^k$ states. Quantum gates are \textbf{unitary} (preserve norms/inner products, map ON bases to ON bases); global phase irrelevant.
+\item Circuit matrix: product of gates \emph{right to left}; columns of $U$ = images of basis states. $q_0$ = top wire = MSB: $x=\sum_ix_i2^{n-i}$, $\ket9=\ket{1001}$.
+\item $H=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}=\frac{X+Z}{\sqrt2}$, $H(\alpha\ket0+\beta\ket1)=\alpha\ket++\beta\ket-$; $HXH=Z$, $HZH=X$, $HYH=-Y$.
+\item $S=\mathrm{diag}(1,i)=e^{i\pi/4}R_z(\frac\pi2)$, $T=\mathrm{diag}(1,e^{i\pi/4})=e^{i\pi/8}R_z(\frac\pi4)$, $S=T^2$, $Z=S^2$; $H=e^{i\pi/2}R_x(\pi)R_y(\frac\pi2)=e^{i\pi/2}R_y(\frac\pi2)R_z(\pi)$.
+\item $R_\alpha(\theta)=e^{-i\theta\sigma_\alpha/2}$, $c=\cos\frac\theta2$, $s=\sin\frac\theta2$, $R_z=\mathrm{diag}(e^{-i\theta/2},e^{i\theta/2})$:
+\[R_x=\begin{pmatrix}c&-is\\-is&c\end{pmatrix},\quad R_y=\begin{pmatrix}c&-s\\s&c\end{pmatrix}\]
+\item Any 1-qubit $U=e^{i\alpha}R_z(\beta)R_y(\gamma)R_z(\delta)=e^{i\alpha-i\frac{\beta+\delta}2}\begin{pmatrix}\cos\frac\gamma2&-\sin\frac\gamma2e^{i\delta}\\\sin\frac\gamma2e^{i\beta}&\cos\frac\gamma2e^{i(\beta+\delta)}\end{pmatrix}$. $\{H,T\}$ universal: $R_z(\frac\pi4)\propto T$, $R_x(\frac\pi4)\propto HTH$, product = rotation by an irrational multiple of $2\pi$.
+\item C-$U=\pr0\otimes\id+\pr1\otimes U=\begin{pmatrix}\id&0\\0&U\end{pmatrix}$; CNOT $\ket{c,t}\to\ket{c,t\oplus c}$; CZ $=\mathrm{diag}(1,1,1,-1)$ (symmetric); SWAP: $\ket{ab}\to\ket{ba}$; Toffoli $=\mathrm{diag}(\id_6,X)$; Fredkin = C-SWAP. Permutation matrices on $\ket{00},\ket{01},\ket{10},\ket{11}$: CNOT$_{12}$ swaps $\ket{10}\leftrightarrow\ket{11}$, CNOT$_{21}$ swaps $\ket{01}\leftrightarrow\ket{11}$, SWAP swaps $\ket{01}\leftrightarrow\ket{10}$; $\id\otimes U=\mathrm{diag}(U,U)$.
+\item CNOT$\ket+\ket0=\ket{\beta_{00}}$ (creates entanglement) \warn{notes: $\beta_{01}$, typo}. CZ $=(\id\otimes H)$CNOT$(\id\otimes H)$; SWAP = 3 CNOTs; control on $\ket0$: $X$ before/after. $(H\otimes\id)$ then CNOT: $\ket{xy}\to\ket{\beta_{xy}}$.
+\item \textbf{C-$U$ from CNOTs:} $U=e^{i\alpha}AXBXC$, $ABC=\id$: target gets $C$, CNOT, $B$, CNOT, $A$; control gets $\mathrm{diag}(1,e^{i\alpha})$; $A=R_z(\beta)R_y(\frac\gamma2)$, $B=R_y(-\frac\gamma2)R_z(-\frac{\delta+\beta}2)$, $C=R_z(\frac{\delta-\beta}2)$. \textbf{CC-$U$} with $V^2=U$: C$_2$-$V$, CNOT$_{12}$, C$_2$-$V^\dagger$, CNOT$_{12}$, C$_1$-$V$ (targets on qubit 3); $V=\frac{1-i}2(\id+iX)$ gives Toffoli.
+\item Universal set: approximates any unitary to any precision $\epsilon$ (any $U$ = product of two-level unitaries = CNOTs + 1-qubit gates). E.g.\ $\{R_z,R_y,\text{CNOT}\}$; finite: Clifford+T $\{H,T,\text{CNOT}\}$. Clifford $\{H,S,\text{CNOT}\}$ alone: not universal, classically simulable (Gottesman--Knill); needs a ``magic'' non-Clifford gate ($T$). Solovay--Kitaev: $\mathcal O(\log^c(1/\epsilon))$ gates.
+\end{itemize}
+
+%======================================================================
+\sect{Building blocks and query algorithms}
+\begin{itemize}
+\item \textbf{Walsh--Hadamard:} $H^{\otimes n}\ket0^{\otimes n}=\frac1{\sqrt N}\sum_x\ket x\equiv\ket s$, \ $H^{\otimes n}\ket y=\frac1{\sqrt N}\sum_x(-1)^{\vec x\cdot\vec y}\ket x$ (each qubit $H\ket{y_i}=\frac{\ket0+(-1)^{y_i}\ket1}{\sqrt2}$); $H^{\otimes n}$ is its own inverse. E.g.\ $\frac1{\sqrt N}\sum_x(-1)^x\ket x=H^{\otimes n}\ket{0..01}$.
+\item \bx{U_f\ket x\ket y=\ket x\ket{y\oplus f(x)}}; phase oracle: $U_f\ket x\ket-=(-1)^{f(x)}\ket x\ket-$.
+\item $U_f\ket+\ket0=\frac1{\sqrt2}(\ket0\ket{f(0)}+\ket1\ket{f(1)})$: parallelism, but a measurement reveals one value; need \textbf{interference}.
+\item \textbf{Kickback:} $U\ket\psi=e^{i\vartheta}\ket\psi$, $H$--C-$U$--$H$ on control $\ket0$ (target unchanged):
+\[\ket0\ket\psi\to\tfrac12\big[(1+e^{i\vartheta})\ket0+(1-e^{i\vartheta})\ket1\big]\ket\psi\]
+$P(0)=\cos^2\frac\vartheta2$, $P(1)=\sin^2\frac\vartheta2$: estimate from many shots; $m$ shots all $0$: $P(0)^m$.
+\item \textbf{Deutsch} ($n=1$): $\ket+\ket-\xrightarrow{U_f}\frac{(-1)^{f(0)}\ket0+(-1)^{f(1)}\ket1}{\sqrt2}\ket-$ = $\pm\ket+$ (constant) or $\pm\ket-$ (balanced) $\xrightarrow{H}\ket0$ / $\ket1$. $f=\bar x$: $P(0)=0$; $f=1$: $P(0)=1$.
+\item \textbf{Deutsch--Jozsa:} $\ket0^{\otimes n}\ket1\to H\to U_f\to H^{\otimes n}$: $P(0..0)=|\frac1N\sum_x(-1)^{f(x)}|^2=1$ const., 0 balanced. 1 query vs $2^{n-1}+1$.
+\item \textbf{Bernstein--Vazirani} $f=\vec s\cdot\vec x$: $\ket0^{\otimes n}\ket1\to\frac1{\sqrt N}\sum_x\ket x\ket-\to\frac1{\sqrt N}\sum_x(-1)^{\vec s\cdot\vec x}\ket x\ket-\to\ket s\ket-$: $P=1$; 1 query vs $n$. Oracle: CNOTs from qubits with $s_i=1$.
+\end{itemize}
+
+%======================================================================
+\sect{Grover search ($N=2^n$, $M$ marked)}
+\begin{itemize}
+\item Oracle $U_w=\id-2\sum_w\pr w$ (flips sign of marked items) = reflection about $\ket u$; diffuser $D=2\pr s-\id=H^{\otimes n}(2\pr0-\id)H^{\otimes n}$ (inversion about the mean) = reflection about $\ket s$; $G=DU_w$: 1 query, $\mathcal O(n)$ gates, two reflections = rotation by $2\theta_0$.
+\item $\ket w=\frac1{\sqrt M}\sum\ket{y_i}$ (marked), $\ket u=\frac1{\sqrt{N-M}}\sum_{x\notin w}\ket x$ (others); $\ket s=\cos\theta_0\ket u+\sin\theta_0\ket w$, $\sin\theta_0=\sqrt{M/N}\approx\theta_0$; $G^k\ket s$ has angle $\theta_k=(2k{+}1)\theta_0$:
+\[P_k=\sin^2[(2k+1)\theta_0],\quad k_{\max}\approx\Big\lfloor\tfrac\pi4\sqrt{N/M}\Big\rfloor\]
+\item $M=1$, one step: $G\ket s=(1-\frac4N)\ket s+\frac2{\sqrt N}\ket w$, amplitude $\frac1{\sqrt N}(3-\frac4N)$, $P\approx9/N$. $P_k$ periodic: too many steps reduce $P$ (souffl\'e). $\mathcal O(\sqrt{N/M})$ vs $\mathcal O(N)$: quadratic speed-up.
+\item $M/N=\frac14$: $\theta_0=\frac\pi6$, $k=1$, $P=1$. $M/N=\frac18$ ($N=8$; or $N=16$, $M=2$): $P_1=\frac{25}{32}\approx0.78$ ($\approx0.76$ with $\theta_0\approx\sin\theta_0$), $k_{\max}=2$, $P_2=\frac{121}{128}\approx0.945$. $N=16$, $M=1$: $P_{1,2,3}\approx0.47,0.91,0.96$.
+\item Oracle circuit: multi-controlled $Z$ marks $\ket{1..1}$; $X$ around qubit $i$ $\Rightarrow$ bit $0$; untouched qubit = don't care ($M\times2$). E.g.\ $X$ on $q_0,q_3$ around C$^3Z$: marks $\ket{0110}$, $N=16$: $k=3$. Diffuser circuit: $H^{\otimes n}X^{\otimes n}(\text{C}^{n-1}Z)X^{\otimes n}H^{\otimes n}=-D$.
+\end{itemize}
+
+%======================================================================
+\sect{QFT and phase estimation}
+\[\begin{aligned}\text{QFT}\ket x&=\tfrac1{\sqrt N}\textstyle\sum_ye^{2\pi ixy/N}\ket y\\&=\tfrac1{\sqrt N}\bigotimes_{k=1}^{n}\big(\ket0+e^{2\pi ix/2^k}\ket1\big)\end{aligned}\]
+\begin{itemize}
+\item Unitary ($\frac1N\sum_re^{2\pi ir(y-x)/N}=\delta_{xy}$); QFT$^\dagger\ket y=\frac1{\sqrt N}\sum_xe^{-2\pi ixy/N}\ket x$; QFT$\ket0=\ket s$; $n=1$: $H$. On amplitudes: $\sum_xa_x\ket x\to\sum_y\tilde a_y\ket y$, $\tilde a_y=\frac1{\sqrt N}\sum_xe^{2\pi ixy/N}a_x$ (DFT); can't be read out directly.
+\item $N=4$: $\frac12\begin{pmatrix}1&1&1&1\\1&i&-1&-i\\1&-1&1&-1\\1&-i&-1&i\end{pmatrix}$ (entries $\omega^{xy}$, $\omega=e^{2\pi i/N}$). GHZ $\frac{\ket{000}+\ket{111}}{\sqrt2}\xrightarrow{\rm QFT}P(y)=\frac{1+\cos(\pi y/4)}8$: most likely $000$, never $100$.
+\item $e^{2\pi ix/2^k}=e^{2\pi i\,0.x_{n-k+1}\dots x_n}$: output qubit $k$ depends only on the last $k$ bits. Circuit: $H$ + controlled $R_d=\mathrm{diag}(1,e^{2\pi i/2^d})$, output reversed $\to\lfloor n/2\rfloor$ SWAPs; $n(n+1)/2=\mathcal O(n^2)$ gates vs FFT $\mathcal O(n2^n)$.
+\item \textbf{QPE} $U\ket u=e^{2\pi i\varphi}\ket u$, $\varphi\in[0,1)$: (1) $H^{\otimes n}$; (2) qubit of weight $2^j$ controls $U^{2^j}$: $\bigotimes_j\frac{\ket0+e^{2\pi i\varphi2^j}\ket1}{\sqrt2}=\frac1{\sqrt N}\sum_ye^{2\pi i\varphi y}\ket y$ (= QFT$\ket{\varphi N}$); (3) QFT$^\dagger$, measure $x$: \bx{\varphi\approx x/2^n}.
+\item $\varphi N$ integer: exact with $P=1$; else nearest $x$ with $P\ge4/\pi^2$; $P(x)=\big|\frac{\sin(\pi N\delta)}{N\sin(\pi\delta)}\big|^2$, $\delta=\varphi-\frac xN$\ext. Precision $2^{-t}$ w.p.\ $\ge1-\varepsilon$: $n=t+\lceil\log_2(2+\frac1{2\varepsilon})\rceil$; precision $10^{-3}\approx2^{-10}$: $n=10$.
+\item \warn{$e^{-i\pi/4}\to\varphi=7/8$.} $S\ket1=e^{2\pi i\frac14}\ket1$, $n=4$: $x=0100$; $X\ket-=e^{2\pi i\frac12}\ket-$, $n=3$: $100$. Uses: energies ($U=e^{-iHt}$), order finding.
+\end{itemize}
+
+%======================================================================
+\sect{Order finding and Shor}
+\begin{itemize}
+\item $\gcd(x,M)=1$: order $r$ = smallest $r>0$ with $x^r\equiv1\pmod M$ = period of $f(a)=x^a\bmod M$, $f(a+r)=f(a)$ ($r\le M$, pigeonhole). E.g.\ $3$ mod $7$: $r=6$. No known classical poly$(\ell)$ algorithm, $\ell=\lceil\log_2M\rceil$.
+\item $\frac1{\sqrt N}\sum_x\ket x\ket{f(x)}$, measuring reg.\ 2 (optional) leaves $\frac1{\sqrt A}\sum_{j=0}^{A-1}\ket{x_0+jr}$, $|A-\frac Nr|<1$; QFT, measure $y_0$:
+\[P(y_0)=\tfrac1{NA}\Big|\textstyle\sum_{j=0}^{A-1}e^{2\pi ijry_0/N}\Big|^2\]
+peaks (phases aligned) at $y_0\approx kN/r$ ($k=0,\dots,r{-}1$), each with $P\approx\frac1r$.
+\item $r|N$: $y_0=kN/r$ exactly. W.p.\ $>4/\pi^2$: $\big|\frac{y_0}N-\frac kr\big|\le\frac1{2N}$.
+\item \textbf{Continued fractions:} $[a_0;a_1,\dots]$ via Euclid ($N=a_1y_0+r_1$, $y_0=a_2r_1+r_2$,\dots). Convergents $h_m=a_mh_{m-1}+h_{m-2}$, $k_m=a_mk_{m-1}+k_{m-2}$; $h_{-1}=1,h_{-2}=0,k_{-1}=0,k_{-2}=1$. E.g.\ $\frac38=[0;2,1,2]$: $0,\frac12,\frac13,\frac38$.
+\item Truncate at first convergent with $\big|\frac{y_0}N-\frac kr\big|<\frac1{2N}$, $r<N$; \textbf{check $x^r\equiv1$}. $\gcd(k,r)>1$: only a divisor of $r$, try multiples. Other $y_0'$ compatible if within $\frac1{2N}$ of some $k/r$.
+\item E.g.\ $x=7$, $M=27$, $n=6$, $y_0=7$: $\frac7{64}=[0;9,7]\to\frac19$, $r=9$; $y_0'=57$: $|\frac{57}{64}-\frac89|\approx0.0017<\frac1{128}$: compatible ($k=8$). $x=16$, $M=35$, $n=6$, $y_0=21$: $\frac{21}{64}=[0;3,21]\to\frac13$, $r=3$ ($16^3=4096\equiv1$); $y_0'=43$: $[0;1,2,21]\to\frac23$: compatible.
+\item \textbf{As QPE:} $U_x\ket y=\ket{xy\bmod M}$, eigenvalues $e^{2\pi is/r}$; $\ket1=\frac1{\sqrt r}\sum_s\ket{u_s}$, so QPE on $\ket1$ gives $s/r$, random $s$. Several runs: $r=\mathrm{lcm}$ of denominators.
+\item \textbf{Shor} (factor $M$): pick $x$ coprime to $M$, find $r$; $r$ odd $\to$ abort; $(x^{r/2}-1)(x^{r/2}+1)\equiv0$ and $M\nmid x^{r/2}-1$; if $x^{r/2}\equiv-1$ ($\gcd\in\{1,M\}$) abort; else $p=\gcd(x^{r/2}-1,M)$, $q=\gcd(x^{r/2}+1,M)$ (Euclid). Success $\ge1-2^{-m}$ ($m$ distinct primes).
+\item E.g.\ $M=77$, $x=12$, $n=8$, $y_0=213$: $\frac{213}{256}=[0;1,4,1,20,2]$, convergent $\frac56$ ($|\Delta|\approx0.0013<\frac1{512}$) $\to r=6$, $12^3\equiv34$, $\gcd(1729,77)=7$, $\gcd(1727,77)=11$. $x=8$, $y_0=77$: $\frac{77}{256}=[0;3,3,12,2]\to\frac13,\frac3{10}$ ($|\Delta|\approx0.0008$) $\to r=10$, $8^5\equiv43$, $\gcd(42,77)=7$, $\gcd(44,77)=11$.
+\item Cost: modular exp.\ $\mathcal O(n^3)$, QFT $\mathcal O(n^2)$, CF $\mathcal O(n^2)$ $\Rightarrow\mathcal O((\log M)^3)$ vs exponential classically $\Rightarrow$ breaks RSA.
+\end{itemize}
+
+%======================================================================
+\sect{Useful values and identities}
+\begin{itemize}
+\item $\ket0=\frac{\ket++\ket-}{\sqrt2}$, $\ket1=\frac{\ket+-\ket-}{\sqrt2}$; $\braket{\pm|0}=\frac1{\sqrt2}$, $\braket{\pm|1}=\pm\frac1{\sqrt2}$.
+\item $\ket{\beta_{00}}=\frac{\ket{++}+\ket{--}}{\sqrt2}$; singlet $\ket{\beta_{11}}$ invariant under $U\otimes U$ (up to phase).
+\item $(H\otimes H)\,\text{CNOT}_{12}\,(H\otimes H)=\text{CNOT}_{21}$. CNOT propagates $X$ control$\to$target and $Z$ target$\to$control.
+\item Deutsch oracles: $f=0$: $\id$; $f=1$: $X$ on target; $f=x$: CNOT; $f=\bar x$: CNOT + $X$.
+\item Binary fraction: $0.x_1x_2\dots x_m=\sum_ix_i2^{-i}$, e.g.\ $0.101=\frac58$. Euclid: $\gcd(a,b)=\gcd(b,a\bmod b)$.
+\item $\cos\frac\pi8=\frac{\sqrt{2+\sqrt2}}2\approx0.924$, $\cos^2\frac\pi8=\frac{2+\sqrt2}4\approx0.854$; $\cos\frac\pi{12}=\frac{\sqrt6+\sqrt2}4\approx0.966$, $\sin\frac\pi{12}=\frac{\sqrt6-\sqrt2}4\approx0.259$; $e^{i\pi/4}=\frac{1+i}{\sqrt2}$.
+\item $h(p)=-p\log_2p-(1{-}p)\log_2(1{-}p)$: $h(\frac14)\approx0.811$, $h(\frac13)\approx0.918$, $h(\frac15)\approx0.722$, $h(\frac18)\approx0.544$, $h(0.1)\approx0.469$; $\log_23\approx1.585$, $\log_25\approx2.322$.
+\end{itemize}
+
+\end{multicols}
+
+%######################################################################
+%  PART II  (Ch. 3-4)
+%######################################################################
+\newpage
+\sheettitle{II.\ Quantum hardware \& communication (Ch.\,3--4)}
+\begin{multicols}{3}
+
+%======================================================================
+\sect{Requirements and qubit model}
+\begin{itemize}
+\item \textbf{DiVincenzo:} (1) scalable system, well-characterized qubits; (2) initialization in a well-defined state; (3) long-lived qubits (low decoherence); (4) universal gates, high fidelity; (5) high-fidelity measurement. Platforms: SC circuits, neutral atoms, trapped ions, photons.
+\item Generic qubit $H_{\rm qb}=\frac{\hbar\Delta}2Z+\frac{\hbar\Omega}2X$: $\Delta$ rotates about $z$ (period $2\pi/\Delta$), $\Omega$ about $x$; $[X,Z]\ne0$: order matters. $\dot{\bm r}=(\Omega,0,\Delta)\times\bm r$: precession at $\Omega'=\sqrt{\Omega^2+\Delta^2}$, $U(t)\simeq\cos\frac{\Omega't}2\id-i\sin\frac{\Omega't}2\frac{\Omega X+\Delta Z}{\Omega'}$; from $\ket g$: $P_e=\frac{\Omega^2}{\Omega'^2}\sin^2\frac{\Omega't}2$\ext.
+\end{itemize}
+
+%======================================================================
+\sect{Atomic systems (atoms and ions)}
+\begin{itemize}
+\item \textbf{Qubit:} internal levels, $H_A=\hbar\omega_0\pr e$; hyperfine (alkali) or metastable (ions) levels, coherence $\sim$\,s. $^{133}$Cs ground hyperfine $\approx9.19$\,GHz (microwave, defines the second); $^{87}$Rb $5S_{1/2}\to5P_{3/2}$ at 780\,nm (AlGaAs diodes).
+\item \textbf{Light--atom:} $\bm E=\hat{\bm\epsilon}E_0\cos\omega t=\hat{\bm\epsilon}\frac{E_0}2(e^{i\omega t}+e^{-i\omega t})$; dipole approx.\ ($\lambda\gg$ atom): $H_{AF}=-\bm d\cdot\bm E$, $\bm d=e\hat{\bm r}$ odd under parity $\Rightarrow\bra g\bm d\ket g=\bra e\bm d\ket e=0$; $\bra g\bm d\ket e\ne0$ needs opposite parity: $H_{AF}=-\bra g\bm d\ket e\cdot\bm E\,(\sigma+\sigma^\dagger)$, $\sigma=\kb ge$ (lowering).
+\item Interaction picture: $\sigma\to\sigma e^{-i\omega_0t}$, $\sigma^\dagger\to\sigma^\dagger e^{i\omega_0t}$. \textbf{RWA} ($|\Delta|\ll\omega+\omega_0$, $\Delta\equiv\omega-\omega_0$): drop $e^{\pm i(\omega+\omega_0)t}$, keep $e^{\pm i\Delta t}$: $H_{AF}\simeq\frac{\hbar\Omega}2(\sigma e^{i\omega t}+\sigma^\dagger e^{-i\omega t})$, \textbf{Rabi frequency} $\Omega=-\bra g\hat{\bm\epsilon}\cdot\bm d\ket eE_0/\hbar\propto E_0$.
+\item Frame $U=e^{i\omega t\pr e}$, $\tilde H=UHU^\dagger+i\hbar\dot UU^\dagger$:
+\[\tilde H=-\hbar\Delta\pr e+\tfrac{\hbar\Omega}2X=\tfrac{\hbar\Delta}2(Z-\id)+\tfrac{\hbar\Omega}2X\]
+$X=\sigma+\sigma^\dagger$, $Z=\pr g-\pr e$ ($\ket g=\ket0$, north pole).
+\item \textbf{Pulses} ($\Delta=0$, area $\theta=\Omega\tau$): $U=e^{-i\frac{\Omega\tau}2X}=\cos\frac{\Omega\tau}2\id-i\sin\frac{\Omega\tau}2X=R_x(\Omega\tau)$. $\pi$: NOT up to $-i$ ($\ket g\to-i\ket e$); $\frac\pi2$: equal superposition (Hadamard-like); $2\pi$: $-\id$. $\tau_\pi=\pi/\Omega$ ($\Omega/2\pi=10$\,MHz: 50\,ns). Detuning $\Delta$: $z$ rotations. \warn{Global phases ($-i$, $-1$) matter when a pulse acts conditionally (Cirac--Zoller).}
+\item \textbf{Trapping.} Neutral atoms: far detuned $|\Delta|\gg\Omega$, 2nd order: light shift $V\simeq\frac{(\hbar\Omega/2)^2}{\hbar\Delta}=\frac{\hbar\Omega^2}{4\Delta}\propto\frac I\Delta$ \warn{notes: $\hbar\Omega^2/2\Delta$}: red detuning ($\Delta<0$) attracts to high intensity. Gaussian beam: optical tweezer; retro-reflected: optical lattice. Ions: Paul trap (oscillating $\bm E$ fields).
+\item \textbf{Motion:} $H_{\rm mot}=\hbar\omega_M(b^\dagger b+\frac12)$, $\omega_M\sim$\,MHz; ground state needs $k_BT\lesssim\hbar\omega_M$ ($\mu$K). Laser cooling: Doppler, Sisyphus (momentum exchange with photons); evaporative (remove hottest atoms).
+\item \textbf{Sideband cooling} (basis $\ket{g,n},\ket{e,n}$): carrier $\ket{g,n}\leftrightarrow\ket{e,n}$ at $\omega_0$; red $\ket{g,n}\leftrightarrow\ket{e,n{-}1}$ at $\omega_0-\omega_M$; blue $\ket{g,n}\leftrightarrow\ket{e,n{+}1}$ at $\omega_0+\omega_M$. Drive red ($\Delta=-\omega_M$) to a short-lived $\ket{e',n-1}$, spontaneous decay to $\ket{g,n-1}$ (recoil $E_r=\frac{(\hbar k)^2}{2m}\sim$ kHz $\sim10$\,nK $\ll\hbar\omega_M$); repeat $\to\ket{g,0}$.
+\item \textbf{Ion gates:} Coulomb $\to$ collective phonon modes; CM mode = bus. Resonant pulse of area $\theta$: $\ket a\to\cos\frac\theta2\ket a-i\sin\frac\theta2\ket b$. \textbf{Bell} (Ex.\,3.2.1): $\ket{gg,0}\xrightarrow{\frac\pi2\,{\rm blue},1}\frac{\ket{gg,0}-i\ket{eg,1}}{\sqrt2}\xrightarrow{\pi\,{\rm red},2}\frac{\ket{gg,0}-\ket{ee,0}}{\sqrt2}=\ket{\beta_{10},0}$ (red acts only if a phonon is present).
+\item \textbf{Cirac--Zoller CZ:} (a) $\pi$ red on ion 1; (b) $2\pi$ on $\ket{g,1}\leftrightarrow\ket{e',0}$ of ion 2; (c) $\pi$ red on ion 1. $\ket{gg,0},\ket{ge,0}$ untouched; $\ket{eg,0}\to-i\ket{gg,1}\to i\ket{gg,1}\to\ket{eg,0}$; $\ket{ee,0}\to-i\ket{ge,1}\to-i\ket{ge,1}\to-\ket{ee,0}$ $\Rightarrow$ CZ.
+\item \textbf{Neutral-atom gates:} Rydberg blockade (electron far away, huge dipoles; $H\propto(Z_1-\id)(Z_2-\id)$ penalizes double excitation $\to$ CZ $\to$ CNOT with 1q gates); cavity photons $\to\sum_{ij}\sigma_i^\dagger\sigma_j$. High vacuum.
+\item \textbf{Readout:} fluorescence: drive to an unstable level, count emitted photons (cloud: intensity $\to$ populations).
+\end{itemize}
+
+%======================================================================
+\sect{Superconducting circuits (transmon)}
+\begin{itemize}
+\item Artificial atom (C, L, Josephson junction), levels by design. $T<T_c$ ($\approx1.2$\,K for Al): Cooper pairs (charge $2e$) condense $\Rightarrow$ no dissipation; gap $2\Delta/h\approx90$\,GHz $\gg$ few GHz.
+\item \textbf{LC:} node flux $\Phi=\int V\,dt$, $Q=C\dot\Phi$, $V=L\dot I$, $\Phi=LI$: $H=\frac{Q^2}{2C}+\frac{\Phi^2}{2L}$ ($\Phi\leftrightarrow x$, $Q\leftrightarrow p$, mass $C$, spring $1/L$), $[\hat\Phi,\hat Q]=i\hbar$, $Z=\sqrt{L/C}$: $\hat\Phi=\sqrt{\frac{\hbar Z}2}(a+a^\dagger)$, $\hat Q=-i\sqrt{\frac\hbar{2Z}}(a-a^\dagger)$ $\Rightarrow H=\hbar\omega(a^\dagger a+\frac12)$, $\omega=1/\sqrt{LC}$; $\langle\Phi^2\rangle_0=\frac{\hbar Z}2$, $\langle Q^2\rangle_0=\frac\hbar{2Z}$. $L=10$\,nH, $C=100$\,fF: $\omega/2\pi\approx5$\,GHz ($\approx0.24$\,K), $Z\approx316\,\Omega$.
+\item \warn{Harmonic = equally spaced: a drive on $0\leftrightarrow1$ also drives $1\leftrightarrow2$\dots: not a qubit; need lossless \textbf{anharmonicity}.}
+\item \textbf{Josephson junction} (S/$\sim$1\,nm AlO$_x$/S, tunnelling Cooper pairs): $I=I_c\sin\varphi$, $V=\frac\hbar{2e}\dot\varphi$; $\Phi_0=\frac h{2e}$, $\hat Q=2e\hat n$, $\hat\Phi=\frac{\Phi_0}{2\pi}\hat\varphi=\frac\hbar{2e}\hat\varphi$, $[\hat\varphi,\hat n]=i$. $L_J(\varphi)=\frac\hbar{2eI_c\cos\varphi}$ (nonlinear, no resistor); $U=\int IV\,dt=-E_J\cos\varphi$, $E_J=\frac{\hbar I_c}{2e}$.
+\item Key substitution: $\frac{E_L}2\varphi^2\to-E_J\cos\varphi=-E_J+\frac{E_J}2\varphi^2-\frac{E_J}{24}\varphi^4+\dots$
+\item \textbf{Transmon:} $H=4E_C(\hat n-n_g)^2-E_J\cos\hat\varphi$, $E_C=\frac{e^2}{2C}$, $n_g$ = offset charge (Mathieu functions). Cooper-pair box $E_J/E_C\sim1$: charge states, $n_g$ noise dephases (Nakamura 1999). Transmon $E_J/E_C\approx20$--$100$ (big shunt $C_S$ lowers $E_C$): charge dispersion $\varepsilon_m\propto e^{-\sqrt{8E_J/E_C}}$ (exponential), $|\alpha|/\omega_{01}\approx(8E_J/E_C)^{-1/2}$ (algebraic) [Koch].
+\item $E_J\gg E_C$: $\hat\varphi=(\frac{2E_C}{E_J})^{1/4}(b+b^\dagger)$, $\hat n=\frac i2(\frac{E_J}{2E_C})^{1/4}(b^\dagger-b)$: $\hbar\omega_p=\sqrt{8E_JE_C}$; quartic $-\frac{E_C}{12}(b+b^\dagger)^4$ $\Rightarrow H\approx(\hbar\omega_p-E_C)b^\dagger b-\frac{E_C}2b^\dagger b^\dagger bb$: $\hbar\omega_q\approx\sqrt{8E_JE_C}-E_C$, $\hbar\alpha=(E_2-E_1)-(E_1-E_0)\approx-E_C$; $H_{\rm qb}=\hbar\omega_q\pr e$, $\ket f$ at $\omega_q+\alpha$.
+\item Typical: $E_J/h\approx10$--$20$\,GHz, $E_C/h\approx200$--$300$\,MHz $\Rightarrow\omega_q/2\pi\approx4$--$6$\,GHz, $\alpha/2\pi\approx-(200$--$300)$\,MHz ($\sim5\%$ of $\omega_q$). $T_1,T_2\sim10$--$100\,\mu$s (up to $\sim$ms); gates $\sim$10s of ns. E.g.\ $E_J/h=15$, $E_C/h=0.25$\,GHz: $E_J/E_C=60$, $\omega_p/2\pi=\sqrt{30}\approx5.48$\,GHz, $\omega_q/2\pi\approx5.23$\,GHz, $\alpha/2\pi\approx-250$\,MHz\ext.
+\item \textbf{Drive} (MW voltage via $C_d$): $n_g(t)=C_dV_d(t)/2e$, $H_d=-8E_Cn_g\hat n=-2e\frac{C_d}{C_B}V_d(t)\hat n$; qubit subspace $\hat n\approx in_{\rm zpf}(\kb eg-\kb ge)$, $n_{\rm zpf}=\frac12(\frac{E_J}{2E_C})^{1/4}$; redefining the phase of $\ket e$: $H_d=\hbar\Omega\cos(\omega_dt)X$, $\hbar\Omega=2e\frac{C_d}{C_B}V_0n_{\rm zpf}$; RWA ($\Omega,|\Delta|\ll\omega_q$) $\to$ same $\tilde H$ as atoms. Drive phase sets the axis in the $xy$ plane \warn{notes: ``detuning''}; $\Omega/2\pi\sim10$--$50$\,MHz $\Rightarrow\pi$-pulse $10$--$50$\,ns; $Z$ rotations virtual (phase of later pulses, free).
+\item \textbf{Leakage:} $\ket e\leftrightarrow\ket f$ detuned only by $\alpha$, matrix element $\sqrt2\times$ larger; short pulses (bandwidth $1/\tau\sim|\alpha|$) populate $\ket f$: keep $\Omega\ll|\alpha|$, DRAG shaping.
+\item \textbf{Init:} $\hbar\omega_q/k_B\approx240$\,mK (5\,GHz) $\gg T\sim10$--$20$\,mK (dilution fridge, $^3$He/$^4$He; 300\,K$\to$50\,K$\to$4\,K$\to$0.8\,K$\to$0.1\,K$\to$10\,mK) $\Rightarrow$ relaxes to $\ket g$. $T_{\rm eff}\sim$ tens of mK: $P_e\approx e^{-\hbar\omega_q/k_BT}\sim1\%$\ext\ $\to$ active reset (measure, flip).
+\item \textbf{2-qubit:} coupling capacitor $C_c$: $\propto\hat n_1\hat n_2\xrightarrow{\rm RWA}H_{12}=\hbar J(\sigma_1^\dagger\sigma_2+\sigma_2^\dagger\sigma_1)$, $J/2\pi\sim1$--$30$\,MHz, swaps an excitation: resonant $\ket{eg}\to\cos Jt\ket{eg}-i\sin Jt\ket{ge}$\ext. Also: resonator bus, CZ via $\ket f$, cross-resonance, tunable couplers (30--200\,ns).
+\item \textbf{Readout (cQED):} no GHz photon counters; transmon--resonator (coupling $g$), resonator--line ($\kappa$) $\to$ amplifier. Dispersive shift: $\omega_r\pm\chi$ for $\ket g/\ket e$ ($2\chi$ apart); probe near $\omega_r$, amplitude/phase reveals the state.
+\end{itemize}
+{\fontsize{8}{9}\selectfont
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.12cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.48cm}@{}}
+ & \textbf{Atoms / ions} & \textbf{SC circuits}\\\hline
+Qubit & hyperfine/optical levels & 2 lowest transmon levels\\
+$T_2$ & seconds & $\sim100\,\mu$s (up to ms)\\
+Init & optical pumping, laser cooling & wait at 10\,mK; active reset\\
+1q gate & laser/MW pulse, $\sim\mu$s & MW pulse, 10--50\,ns\\
+2q gate & CM mode (ions), Rydberg (atoms) & exchange, CZ via $\ket f$, cross-res., couplers; 30--200\,ns\\
+Readout & fluorescence & dispersive (resonator)\\
+Scaling & control, addressing & wiring, crosstalk, fabrication
+\end{tabular}}
+
+%======================================================================
+\sect{Tomography and observables}
+\begin{itemize}
+\item Qubit: $\rho=\frac12(\id+\sum_i\tr[\rho\sigma_i]\sigma_i)$: estimate $\langle X\rangle,\langle Y\rangle,\langle Z\rangle$ (rotate before a $Z$ measurement: $X$: $H$; $Y$: $S^\dagger$ then $H$\ext). $n$ qubits: $\rho=2^{-n}\sum_P\langle P\rangle P$\ext, $4^n-1$ parameters (2 qubits: 15), $3^n$ Pauli settings\ext{} $\Rightarrow$ exponential.
+\item Observable $O=\sum_ic_iP_i$, $P_i\in\{I,X,Y,Z\}^{\otimes n}$, $c_i\in\mathbb R$: $\langle O\rangle=\sum_ic_i\langle P_i\rangle$, each by rotating qubits + parity of counts. Ex.\ $I\otimes X\otimes Z$: $H$ on qubit 2, $\langle O\rangle=\frac{\sum_{ijk}(-1)^{j+k}m_{ijk}}{\sum_{ijk}m_{ijk}}$. Local $H$: poly\,\# terms (VQE energies, spin correlators); many terms: randomized (shadow) tomography.
+\end{itemize}
+
+%======================================================================
+\sect{Open systems: Kraus channels}
+\begin{itemize}
+\item Closed $\rho'=U\rho U^\dagger$; measurement $\rho_j'=M_j\rho M_j^\dagger/\tr[M_j^\dagger M_j\rho]$, unrecorded $\sum_jM_j\rho M_j^\dagger$. General (unitary with environment, then trace it out): $\rho'=\sum_kF_k\rho F_k^\dagger$, $\sum_kF_k^\dagger F_k=\id$ (check it!). Kraus operators fix the post-state (a POVM only the probabilities).
+\end{itemize}
+{\fontsize{8.1}{9.2}\selectfont
+\begin{tabular}{@{}l l l@{}}
+\textbf{Channel} & \textbf{Kraus} ($p$: error) & $\bm r'$ ($q\equiv1-2p$)\\\hline
+Bit flip & $\sqrt{1-p}\,\id$, $\sqrt p\,X$ & $(r_x,qr_y,qr_z)$\\
+Bit-phase & $\sqrt{1-p}\,\id$, $\sqrt p\,Y$ & $(qr_x,r_y,qr_z)$\\
+Phase flip & $\sqrt{1-p}\,\id$, $\sqrt p\,Z$ & $(qr_x,qr_y,r_z)$\\
+Depolarizing & $\sqrt{1-\frac34p}\,\id$, $\frac{\sqrt p}2\sigma_{x,y,z}$ & $(1-p)\,\bm r$
+\end{tabular}}
+\begin{itemize}
+\item Bit flip: $\rho'=(1-p)\rho+pX\rho X$, sphere $\to$ ellipsoid; $p=\frac12$: collapses onto the $x$ axis. 1st-partial convention $M_0=\sqrt p\,\id$ ($p$ = no-error prob.): factors $2p-1$.
+\item \textbf{Amplitude damping} (decay w.p.\ $p$): $F_0=\begin{pmatrix}1&0\\0&\sqrt{1-p}\end{pmatrix}$, $F_1=\begin{pmatrix}0&\sqrt p\\0&0\end{pmatrix}$: $\bm r'=(\sqrt{1-p}\,r_x,\sqrt{1-p}\,r_y,\,p+(1-p)r_z)$, contraction towards $\ket0=\ket g$. With $p=1-e^{-\Gamma_1t}$: Lindblad solution (\S18)\ext; phase flip with $1-2p=e^{-\Gamma_\phi t}$ likewise\ext.
+\item \textbf{Phase kick} $F_0=\sqrt{1-p}\,\id$, $F_1=\sqrt p\,\mathrm{diag}(1,e^{i\phi})$: $\rho_{01}\to\rho_{01}(1-p+pe^{-i\phi})$ ($\phi=\pi$: phase flip). Uniformly random $\phi\in[-\pi,\pi]$: coherences $\times\langle e^{-i\phi}\rangle=0$, $\ket+\to\id/2$, $F=\frac12$ (Ex.\,3.5.3).
+\item \textbf{Depolarizing} $\varepsilon(\rho)=p\frac\id2+(1-p)\rho$, using $\frac\id2=\frac14(\rho+X\rho X+Y\rho Y+Z\rho Z)$ ($\sigma_j\sigma_k\sigma_j=\pm\sigma_k$, $+$ iff $j=k$): $(1-\frac34p)\rho+\frac p4\sum_i\sigma_i\rho\sigma_i$.
+\item Pure input: $F=\frac{1+\bm r\cdot\bm r'}2$: bit flip $1-p(1-r_x^2)$ ($\ket0$: $1-p$); depolarizing $1-\frac p2$; damping on $\ket1$: $1-p$, on $\ket+$: $\frac{1+\sqrt{1-p}}2$\ext. Channel applied $n$ times: $q\to q^n$\ext.
+\end{itemize}
+
+%======================================================================
+\sect{Lindblad and Bloch equations}
+\[\partial_t\rho=-\tfrac i\hbar[H,\rho]+\textstyle\sum_i\gamma_i\big(L_i\rho L_i^\dagger-\frac12\{L_i^\dagger L_i,\rho\}\big)\]
+\begin{itemize}
+\item Markovian (memoryless) and time-independent: most general CPTP evolution. $L_i$ jump operators, $\gamma_i\ge0$ rates; 1st term coherent (von Neumann), 2nd dissipator.
+\item Short step $\Delta$: Kraus $F_0=\id+(-\frac i\hbar H+K)\Delta$, $F_i=\sqrt{\gamma_i\Delta}\,L_i$, $K=-\frac12\sum_i\gamma_iL_i^\dagger L_i$ (no jump: coherent + norm loss); jump $i$ w.p.\ $\gamma_i\Delta\tr[L_i^\dagger L_i\rho]$; $\sum F_k^\dagger F_k=\id+\mathcal O(\Delta^2)$; $\partial_t\rho=\lim_{\Delta\to0}\frac{\sum_kF_k\rho F_k^\dagger-\rho}\Delta$.
+\item Jumps (Ex.\,3.6.1): $\sqrt{\gamma_-}\sigma_-$: decay/relaxation (energy to environment); $\sqrt{\gamma_+}\sigma_+$: excitation/heating (absorption from a thermal bath); $\sqrt{\gamma_z}\sigma_z$: pure dephasing (no energy exchange). Decay + heating: $\dot r_z=(\gamma_--\gamma_+)-(\gamma_-+\gamma_+)r_z\Rightarrow r_z^{\rm ss}=\frac{\gamma_--\gamma_+}{\gamma_-+\gamma_+}$; detailed balance $\frac{\gamma_+}{\gamma_-}=e^{-\hbar\omega/k_BT}$ gives the thermal value $r_z^{\rm ss}=\tanh\frac{\hbar\omega}{2k_BT}$\ext.
+\end{itemize}
+\ssect{Bloch equations ($\sigma=\kb01$, $\ket0=\ket g$)}
+\begin{itemize}
+\item Coherent: $H=h_0\id+\bm h\cdot\bm\sigma\Rightarrow\dot{\bm r}=\frac2\hbar\bm h\times\bm r$ (Larmor precession, $|\bm r|$ conserved).
+\item \textbf{Dephasing} $\dot\rho=\frac{\Gamma_\phi}2(\sigma_z\rho\sigma_z-\rho)$: $\dot r_{x,y}=-\Gamma_\phi r_{x,y}$, $\dot r_z=0$: collapse onto the $z$ axis; no energy loss, superpositions destroyed ($\ket\pm,\ket{R/L}\to$ same point). \warn{Jump $\sigma_z$ at rate $\gamma$: coherences decay at $2\gamma$.}
+\item \textbf{Amplitude damping} $\dot\rho=\Gamma_1(\sigma\rho\sigma^\dagger-\frac12\{\sigma^\dagger\sigma,\rho\})$: $r_{x,y}(t)=r_{x,y}(0)e^{-\Gamma_1t/2}$, $r_z(t)=1+[r_z(0)-1]e^{-\Gamma_1t}$ $\to\ket0$.
+\item Both: $\Gamma_1=\frac1{T_1}$ (energy relaxation), $\Gamma_2=\frac{\Gamma_1}2+\Gamma_\phi=\frac1{T_2}$ (decoherence) $\Rightarrow\Gamma_2\ge\frac{\Gamma_1}2$, $T_2\le2T_1$ \warn{notes: ``$T_2<T_1/2$'' (typo)}; usually $\Gamma_2>\Gamma_1$.
+\[\dot{\bm r}=\tfrac2\hbar\bm h(t)\times\bm r+\big(-\Gamma_2r_x,\,-\Gamma_2r_y,\,-\Gamma_1(r_z-1)\big)\]
+\end{itemize}
+
+%======================================================================
+\sect{Photonic qubits}
+\begin{itemize}
+\item Mode = oscillator ($E$ like charge, $B$ like flux): $H=\hbar\omega(a^\dagger a+\frac12)$, $\hat E=\mathcal E_0(a+a^\dagger)$, $\mathcal E_0=\sqrt{\frac{\hbar\omega}{2\epsilon_0V}}$; Fock $\ket n=\frac{(a^\dagger)^n}{\sqrt{n!}}\ket0$, $a^\dagger\ket n=\sqrt{n+1}\ket{n+1}$, $a\ket n=\sqrt n\ket{n-1}$. Modes: $[a_i,a_j^\dagger]=\delta_{ij}$, $[a_i,a_j]=0$; $\ket H=a_H^\dagger\ket0$, path $\ket A=a^\dagger\ket0$.
+\item Wavepacket $a^\dagger[\psi]=\int d\omega\,\psi(\omega)a^\dagger(\omega)$, $\int|\psi|^2=1$; $[a[\psi],a^\dagger[\varphi]]=\braket{\psi|\varphi}=\int\psi^*\varphi\,d\omega$: overlap 0 $\to$ distinguishable, 1 $\to$ indistinguishable.
+\item \textbf{50:50 beam splitter} (lossless $\Rightarrow$ unitary, $|t|^2+|r|^2=1$; $t=\frac1{\sqrt2}$, $r=\frac i{\sqrt2}$): $\binom{\alpha_c}{\alpha_d}=\frac1{\sqrt2}\begin{pmatrix}1&i\\i&1\end{pmatrix}\binom{\alpha_a}{\alpha_b}$, $a^\dagger\to\frac{c^\dagger+id^\dagger}{\sqrt2}$, $b^\dagger\to\frac{ic^\dagger+d^\dagger}{\sqrt2}$. Reflection on higher index: $\pi$ shift; transmission: none.
+\item Both photons in $A$: $\frac{(a^\dagger)^2}{\sqrt2}\ket0\to\frac12\ket{2,0}+\frac i{\sqrt2}\ket{1,1}-\frac12\ket{0,2}$: $P=\frac14,\frac12,\frac14$ (binomial); $(c^\dagger)^2\ket0=\sqrt2\ket2$.
+\item \textbf{Hong--Ou--Mandel:} $a^\dagger b^\dagger\ket0\to\frac i2(c^{\dagger2}+d^{\dagger2})\ket0=\frac i{\sqrt2}(\ket{2,0}+\ket{0,2})$: both exit together, no coincidences ($[c^\dagger,d^\dagger]=0$; fermions always split). $H$ vs $V$ inputs: $P_{\rm coinc}=\frac12$. General: $P_{\rm coinc}=\frac12(1-|\braket{\psi|\varphi}|^2)$.
+\item Delay $\tau$: $|\braket{\psi|\varphi_\tau}|^2=|\int|\psi(\omega)|^2e^{i\omega\tau}d\omega|^2$ (FT of spectrum); Gaussian width $\sigma_\omega$: $P_{\rm coinc}(\tau)=\frac12(1-e^{-\sigma_\omega^2\tau^2})$: dip width $\sim1/\sigma_\omega$ (coherence time, $\ell_c=c/\sigma_\omega$), depth (visibility) = indistinguishability.
+\item \textbf{Polarization qubit} $\ket H\equiv\ket0$, $\ket V\equiv\ket1$ (also time-bin, path): room temperature, fibre-compatible. Malus $I=I_0\cos^2\theta$; polarizer at $\theta$ prepares $\cos\theta\ket H+\sin\theta\ket V$. $\ket{D/A}=\frac{\ket H\pm\ket V}{\sqrt2}$, $\ket{R/L}=\frac{\ket H\pm i\ket V}{\sqrt2}$. Path qubit $\ket{1,0}\equiv\ket0$, $\ket{0,1}\equiv\ket1$: 50:50 BS $=R_x(-\frac\pi2)$, phase shifter $\propto R_z$\ext.
+\item Wave plate $M_\delta=\mathrm{diag}(e^{-i\delta/2},e^{i\delta/2})$ (birefringent); HWP ($\delta=\pi$) at $\theta$: $R(\theta)M_\pi R(-\theta)=-i\begin{pmatrix}\cos2\theta&\sin2\theta\\\sin2\theta&-\cos2\theta\end{pmatrix}$ = reflection about its axis: $0^\circ$: $Z$; $22.5^\circ$: $H$; $45^\circ$: $X$ (up to $-i$). $R(\theta)=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$.
+\item \textbf{SPDC} (nonlinear crystal, BBO type II): UV pump photon $\to$ signal + idler (energy, momentum = phase matching); diagonal pump, cone intersections: $\frac{\ket H\ket V+e^{i\phi}\ket V\ket H}{\sqrt2}$; efficiency $\lesssim10^{-6}$.
+\item \textbf{Detectors:} ideal projects on $\hat n_c=c^\dagger c$; coincidences $\langle c^\dagger d^\dagger dc\rangle$; PBS splits $H/V$ into paths (measure $D/A$: HWP at $22.5^\circ$ + PBS\ext). Avalanche photodiodes: single photons, high efficiency, low dark counts (issues: dark counts, dead time).
+\end{itemize}
+
+%======================================================================
+\sect{Information, Bell, dense coding}
+\begin{itemize}
+\item \textbf{Shannon} $H(X)=-\sum_xp(x)\log_2p(x)$ bits ($0\log0=0$): mean surprise $-\log_2p$; $0\le H\le\log_2|\mathcal X|$ (max: equiprobable, $\log_2d$); fair coin 1, biased $h(p)$, certain 0; $(\frac12,\frac14,\frac14)$: 1.5 bits. = min.\ mean bits/symbol (optimal coding, long messages).
+\item \textbf{Holevo:} $n$ qubits carry $\le n$ reliably retrievable bits (despite the continuum of states).
+\item \textbf{Bell (EPR):} $\ket{\beta_{xy}}=\frac{\ket{0,y}+(-1)^x\ket{1,\bar y}}{\sqrt2}$\ext, $\tr_A=\tr_B=\frac\id2$ (max.\ entangled), ON basis. Prepare: $H_1$, CNOT. Detect: CNOT, $H_1$, measure $\to x,y$ ($\ket{\beta_{01}}\to01$ w.p.\ 1).
+\item On qubit 1: $X\ket{\beta_{00}}=\ket{\beta_{01}}$, $Z\ket{\beta_{00}}=\ket{\beta_{10}}$, $ZX\ket{\beta_{00}}=iY\ket{\beta_{00}}=\ket{\beta_{11}}$.
+\item \textbf{Superdense coding:} share $\ket{\beta_{00}}$ (A: qubit 1); Alice encodes $mn$ with $Z^mX^n$ ($00{:}\,\id$, $01{:}\,X$, $10{:}\,Z$, $11{:}\,ZX$) $\to\ket{\beta_{mn}}$, sends her qubit; Bob's Bell measurement gives $mn$ (orthogonal states, 100\%). $1\,\text{ebit}+1\,\text{qubit}\ge2\,\text{cbits}$ (no conflict with Holevo: 2 qubits reach Bob in total\ext).
+\item Hard part: sharing the pair (meet; decoherence). No FTL: Bob needs the qubit. $\rho_A=\rho_B=\frac\id2$ always: Eve stealing one qubit learns nothing (message in the entanglement). Local projective measurement kills it: $\ket{\beta_{00}}\to\ket{00}$ or $\ket{11}$.
+\end{itemize}
+
+%======================================================================
+\sect{No-cloning and teleportation}
+\begin{itemize}
+\item Classical copy: CNOT with target 0. Quantum: $(\alpha\ket0+\beta\ket1)\ket0\to\alpha\ket{00}+\beta\ket{11}\ne\ket\psi\ket\psi$ unless $\alpha\beta=0$.
+\item \textbf{No-cloning:} no $U$ with $U(\ket\psi\ket s)=\ket\psi\ket\psi\ \forall\psi$: inner product of two copies $\Rightarrow\braket{\varphi|\psi}=\braket{\varphi|\psi}^2\in\{0,1\}$ (only equal or orthogonal states). Even for 2 known non-orthogonal states; non-unitary maps too; approximate cloning has fidelity bounds.
+\item \textbf{Teleportation} (unknown $\ket\psi_1=\alpha\ket0+\beta\ket1$, $\ket{\beta_{00}}_{23}$; 1 ebit + 2 cbits): CNOT$_{12}$, $H_1$:
+\[\begin{aligned}\tfrac12\big[&\ket{00}(\alpha\ket0{+}\beta\ket1)+\ket{01}(\alpha\ket1{+}\beta\ket0)\\+&\ket{10}(\alpha\ket0{-}\beta\ket1)+\ket{11}(\alpha\ket1{-}\beta\ket0)\big]\end{aligned}\]
+measure $M_1M_2$ (each w.p.\ $\frac14$), send; Bob applies $Z^{M_1}X^{M_2}$: $00{:}\,\id$, $01{:}\,X$, $10{:}\,Z$, $11{:}\,ZX$.
+\item State moved, not copied (Alice's qubits collapse, no trace of $\alpha,\beta$); no FTL: before the bits $\rho_B=\frac14\sum(\cdot)=\frac\id2$; $1\,\text{ebit}+2\,\text{cbits}\ge1\,\text{qubit}$ (reverse of superdense; neither resource alone suffices). Works for entangled $\ket\psi$ $\to$ \textbf{entanglement swapping} (quantum repeaters): $\ket{\beta_{00}}_{12}\ket{\beta_{00}}_{34}=\frac12\sum_{xy}\ket{\beta_{xy}}_{14}\ket{\beta_{xy}}_{23}$\ext: Bell measurement on 2,3 projects 1,4 onto $\ket{\beta_{xy}}$. Needs a Bell-basis measurement. Done with photons, atoms, ions, SC; 143\,km (2012), ground--satellite (2017).
+\end{itemize}
+
+%======================================================================
+\sect{Classical cryptography}
+\begin{itemize}
+\item \textbf{Shift (Caesar):} $E(x)=x+s\pmod N$ (Latin $N=23$, no J,U,W; $s=3$): IACTA ALEA EST $\to$ MDFXD DOHD HXY; brute force: $N-1$ shifts. \textbf{Substitution:} $23!\approx10^{22}$ keys, but \textbf{frequency analysis}: E T A O I N S H R D (E 12.7, T 9.1, A 8.2, O 7.5, I 7.0, N 6.7\%).
+\item \textbf{One-time pad:} message $\oplus$ random key (XOR), key as long as the message, used once: the only proven-secure scheme; problem: sharing long secret keys $\to$ QKD. RSA relies on factoring (broken by Shor).
+\end{itemize}
+
+%======================================================================
+\sect{Quantum key distribution}
+\begin{itemize}
+\item Measuring disturbs (unless eigenstate): no perturbation $\Rightarrow$ no information. Needs non-orthogonal states; Eve is detected only afterwards $\Rightarrow$ use for keys (discard), not messages.
+\item \textbf{Session:} (1) authentication (vs man-in-the-middle); (2) quantum transmission $\to$ raw key; (3) sifting $\to$ sifted key; (4) error correction $\to$ reconciled key (QBER); (5) privacy amplification $\to$ secret key; (6) save bits for next authentication. Only (2) is quantum. Eve may do anything to qubits, listens to (can't alter) the classical channel.
+\item \textbf{BB84:} Alice random basis ($Z{=}0$, $X{=}1$) and bit: $\ket0,\ket1,\ket+,\ket-$ (e.g.\ $V,H,D,A$); Bob random basis, $b'=0$ for $\ket0,\ket+$. Same basis: correlated; else random $\Rightarrow$ raw keys differ 25\%. Announce bases (not bits), keep matches: sifted key ($\sim N/2$).
+\item Eve: steal (DoS, no info); intercept--resend in random basis: 50\% info, 25\% errors in sifted key ($\frac12\cdot\frac12$; on a fraction $f$: $\frac f4$\ext); copy-and-wait impossible (no-cloning).
+\item \textbf{B92} (2 states): $a=0\to\ket0$, $a=1\to\ket+$; Bob $Z$ ($b=0$) or $X$ ($b=1$); $b'=1$ (got $\ket1$/$\ket-$) $\Rightarrow$ his basis $\ne$ Alice's state basis: keys $a_i$ and $1-b_i$ where $b_i'=1$. Efficiency 25\%; easier for Alice; weak vs unambiguous discrimination by Eve.
+\item Ex.: $A{=}00001111$, $B{=}00110011$, $B'{=}00010100$: positions 4, 6 $\Rightarrow$ Alice $\{0,1\}$, Bob $\{1{-}1,1{-}0\}=\{0,1\}$.
+\item \textbf{BBM92} (entangled): share $\ket{\beta_{00}}=\frac{\ket{00}+\ket{11}}{\sqrt2}=\frac{\ket{++}+\ket{--}}{\sqrt2}$; both random $Z/X$, keep equal bases (50\%). $\ket{\beta_{01}}=\frac{\ket{++}-\ket{--}}{\sqrt2}$, $\ket{\beta_{10}}=\frac{\ket{+-}+\ket{-+}}{\sqrt2}$, $\ket{\beta_{11}}=\frac{\ket{-+}-\ket{+-}}{\sqrt2}$ (flip bits accordingly). Outcomes random until compared $\Rightarrow$ causality ok. Source may be Eve's: $\ket{00}=\frac12(\ket{++}+\ket{+-}+\ket{-+}+\ket{--})$ gives 25\% QBER.
+\end{itemize}
+{\fontsize{8.2}{9.3}\selectfont
+\begin{tabular}{@{}l l l l@{}}
+ & \textbf{States} & \textbf{Sift} & \textbf{Attack: QBER}\\\hline
+BB84 & 4 (2 bases) & 50\% & int.--resend: 25\%\\
+B92 & 2 non-orth. & 25\% & USD, $p_{\rm succ}=1-\frac1{\sqrt2}$\ext\\
+BBM92 & Bell pairs & 50\% & $\ket{00}$ source: 25\%
+\end{tabular}}
+\begin{itemize}
+\item \textbf{Error correction:} sacrifice bits to estimate QBER (assume all errors are Eve's); pairwise: Alice announces XOR of each pair; differ $\to$ discard pair, equal $\to$ keep 1st bit. $A'{=}01\,10\,00\,01$, $B'{=}01\,11\,00\,01$: XOR $1101$ vs $1001$ $\Rightarrow A''{=}B''{=}0\times00$.
+\item \textbf{Privacy amplification:} $c_i\to c_i\oplus c_j$, drop $c_j$; repeat. Eve knows each bit w.p.\ 0.6: $0.6^2+0.4^2=0.52\to\frac12$; Eve knows $T$ of $N$ bits $\Rightarrow$ secret key of $N-T$.
+\item \textbf{Experiment:} free space (satellites, aircraft; polarization; SNR, atmosphere); attenuated laser: $P(n)=e^{-\mu}\mu^n/n!$ $\Rightarrow$ photon-number-splitting attack if $n\ge2$ ($\mu=0.1$: $P_0\approx0.905$, $P_1\approx0.090$, $P_{\ge2}\approx\frac{\mu^2}2\approx0.005$\ext); fibre: polarization drifts $\to$ path/time-bin qubits. Quantum RNG for the basis choices (QuSide).
+\end{itemize}
+
+%======================================================================
+\sect{Constants}
+$h=6.626\cdot10^{-34}$\,J\,s, $\hbar=1.055\cdot10^{-34}$\,J\,s, $k_B=1.381\cdot10^{-23}$\,J/K, $e=1.602\cdot10^{-19}$\,C, $\Phi_0=\frac h{2e}=2.068\cdot10^{-15}$\,Wb, $\epsilon_0=8.854\cdot10^{-12}$\,F/m, $c=2.998\cdot10^8$\,m/s; $h\cdot1\,\text{GHz}/k_B=48$\,mK.
+
+\end{multicols}
+\end{document}
